@@ -4,8 +4,8 @@ body{width:1920px;height:1080px;font-family:"Segoe UI",Inter,Roboto,sans-serif;c
 .it{position:absolute;inset:0;opacity:0;transform:translate(var(--dx,0),var(--dy,0));transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .it.on{opacity:1;transform:none}.it img{position:absolute;inset:0;width:1920px;height:1080px}
 @media (prefers-reduced-motion:reduce){.it{transition:opacity .2s;transform:none}}
-.box{position:absolute;background:color-mix(in srgb,var(--bg) 93%,transparent);border-left:8px solid var(--accent);border-radius:12px;padding:16px 26px 18px;box-sizing:border-box}
-.rival{left:512px;width:1072px;bottom:206px}.card{right:40px;top:40px;width:600px}
+.box{position:absolute;font-size:16px;line-height:normal;color:var(--text);background:color-mix(in srgb,var(--bg) 93%,transparent);border-left:8px solid var(--accent);border-radius:12px;padding:16px 26px 18px;box-sizing:border-box}
+.low{left:512px;width:1072px;bottom:206px}.side{right:40px;top:40px;width:600px}
 .t{font-weight:700;font-size:19px;letter-spacing:.06em;color:var(--head);text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:6px}
 .t span:last-child{color:var(--muted)}
 .vs{display:grid;grid-template-columns:1fr 190px 1fr;align-items:center}
@@ -18,7 +18,20 @@ body{width:1920px;height:1080px;font-family:"Segoe UI",Inter,Roboto,sans-serif;c
 .st b{display:block;font-size:30px;font-weight:800}.st span{font-size:15px;color:var(--muted)}
 .rd{display:flex;gap:6px;margin-top:8px}.rd div{flex:1;background:var(--panel);border-radius:8px;text-align:center;padding:6px 2px;min-width:0}
 .rd b{display:block;font-size:22px}.rd span{font-size:13px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-</style></head><body><script src="data.js"></script><script>
+.row{display:grid;align-items:center;background:var(--panel);border-radius:8px;padding:7px 14px;margin-top:6px;font-size:24px;font-weight:700;column-gap:14px}
+.row .p{color:var(--muted)}.row .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .v{text-align:right;font-variant-numeric:tabular-nums}
+.row .gp{text-align:right;color:var(--muted);font-weight:400;font-size:19px;font-variant-numeric:tabular-nums}.row.me{box-shadow:inset 4px 0 0 var(--accent)}
+.stand .row{grid-template-columns:48px 1fr 70px 66px}.what .row{grid-template-columns:30px 1fr 58px 70px 60px}.what.noplace .row{grid-template-columns:1fr 58px 70px 60px}
+.chip{background:var(--accent);color:var(--ink);border-radius:6px;padding:1px 0;text-align:center;font-size:20px;font-weight:800}.mv{text-align:right;font-size:19px;color:var(--muted)}.mv.ug{color:#7fe08a}.mv.dn{color:#ff7d7d}
+.foot{color:var(--muted);font-size:17px;margin-top:10px}
+.cols{display:grid;gap:10px;margin-top:4px}.cols>div{background:var(--panel);border-radius:10px;padding:12px 16px;min-width:0}.n2{font-size:28px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kv{display:flex;justify-content:space-between;align-items:baseline;font-size:21px;margin-top:4px}.kv i{font-style:normal;color:var(--muted);font-size:18px}
+.form .row,.hd{grid-template-columns:1fr repeat(var(--n),58px);column-gap:6px}.hd{display:grid;padding:0 14px;color:var(--muted);font-size:15px;text-align:center}
+.sq{text-align:center;border-radius:6px;padding:3px 0;font-size:21px;background:#ffffff12}.sq.w{background:var(--accent);color:var(--ink)}.sq.pod{background:color-mix(in srgb,var(--accent) 30%,transparent)}.sq.no{color:var(--muted)}
+.res .row{grid-template-columns:52px 1fr auto}.res .row.p1{font-size:32px}
+.tag{width:auto;max-width:1072px;padding:12px 26px 14px;display:flex;gap:26px;align-items:center}.tag>div{min-width:0}.big{font-size:52px;font-weight:800;color:var(--accent);line-height:1}
+.say{font-size:38px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+</style></head><body><script>document.write('<script src="data.js?t=' + Date.now() + '"><\/script>')</script><script>
 
 const KEY = 'grid-ledger-overlay';
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch (e) { return {} } };
@@ -26,6 +39,29 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const champ = k => (GL.champs.find(c => c.key === k) || GL.champs[0]);
 const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
 const short = n => { const p = n.split(' '); return p.length < 2 || p[0].length < 2 ? n : p[0][0] + '. ' + p.slice(1).join(' ') };
+// the relay, for a control page on another device. on: {state(s), overlays(n), control(ok), up(bool)}
+function relay(as, key, on) {
+  let ws = null, heard = 0, wait = 1000, retry = 0;
+  const open = () => {
+    clearTimeout(retry); let w; try { w = new WebSocket(GL.relay.url + '/room/' + GL.relay.room + '?as=' + as) } catch (e) { return }
+    ws = w; heard = Date.now();
+    w.onopen = () => { wait = 1000; if (key) w.send(JSON.stringify({ key })); on.up && on.up(true) };
+    w.onmessage = e => { heard = Date.now(); if (e.data === 'pong') return; const m = JSON.parse(e.data);
+      if ('overlays' in m && on.overlays) on.overlays(m.overlays); if (m.state) on.state(m.state); if ('control' in m && on.control) on.control(m.control) };
+    w.onclose = () => { if (ws !== w) return; ws = null; on.up && on.up(false); retry = setTimeout(open, wait); wait = Math.min(wait * 2, 15000) };
+  };
+  const drop = () => { const w = ws; if (!w) return open(); w.onclose = w.onmessage = null; ws = null; try { w.close() } catch (e) {} on.up && on.up(false); open() };
+  // a line can die without a word (phone asleep, router): no answer to a ping means start over
+  setInterval(() => { if (ws && ws.readyState === 1) { if (Date.now() - heard > 45000) drop(); else ws.send('ping') } else if (ws && Date.now() - heard > 20000) drop() }, 20000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (!ws) return open(); const t = Date.now(); if (ws.readyState === 1) ws.send('ping'); setTimeout(() => { if (heard < t) drop() }, 3000) });
+  open(); return { send: m => { if (!ws || ws.readyState !== 1) return false; ws.send(JSON.stringify(m)); return true } };
+}
+// published again: reload, once the newer data is really there (a web host can answer with the old for a while)
+function watch(free) {
+  const mine = GL;
+  setInterval(() => { const s = document.createElement('script'); s.src = 'data.js?t=' + Date.now(); s.onerror = () => s.remove();
+    s.onload = () => { s.remove(); const newer = GL.stamp > mine.stamp; GL = mine; if (newer && free()) location.reload() }; document.head.append(s) }, 20000);
+}
 // two drivers of a championship: [label, left, right, 1 left better / -1 right / 0 level]
 function rivalry(c, a, b) {
   const ahead = f => { let x = 0, y = 0; a[f].forEach((p, i) => { const q = b[f][i]; if (p && q) p < q ? x++ : y++ }); return [x, y] };
@@ -36,16 +72,15 @@ function rivalry(c, a, b) {
     ['Podiums', a.pod, b.pod, cmp(a.pod, b.pod)], ['Average finish', av[0].toFixed(1), av[1].toFixed(1), cmp(+av[0].toFixed(1), +av[1].toFixed(1), 1)],
     ['Ahead in qualifying', q[0], q[1], cmp(q[0], q[1])], ['Rating', a.rating, b.rating, cmp(a.rating, b.rating)]] };
 }
-
-for (const [k, v] of Object.entries(GL.colors)) document.documentElement.style.setProperty('--' + k, v);
-const only = (location.hash.match(/show=([^&]+)/) || location.search.match(/show=([^&]+)/) || [])[1];
-const from = { left: ['-60px', 0], right: ['60px', 0], top: [0, '-50px'], bottom: [0, '50px'] };
-const nodes = {};
+// ---- the live cards: drawn here from data.js and what the control page picked ----
+// s: {type, champ, d: [driver ids], and the card's own choices}. The same code draws the preview.
+const box = (cls, left, right) => { const x = el('div', 'box ' + cls), t = el('div', 't'); t.append(el('span', '', left), el('span', '', right || '')); x.append(t); return x };
+const line = (cls, cells) => { const r = el('div', 'row ' + cls); cells.forEach(([c, v]) => r.append(el('span', c, v))); return r };
+const picked = (c, s) => (s.d || []).map(id => c.drivers.find(d => d.id === id)).filter(Boolean);
+const many = (n, one, more) => n + ' ' + (n === 1 ? one : more || one + 's');
 function rivalCard(s) {
-  const c = champ(s.champ), a = c.drivers.find(d => d.id === s.a), b = c.drivers.find(d => d.id === s.b);
-  if (!a || !b || a === b) return null;
-  const m = rivalry(c, a, b), x = el('div', 'box rival'), t = el('div', 't');
-  t.append(el('span', '', 'Rivalry'), el('span', '', c.label + ' · ' + c.season));
+  const c = champ(s.champ), [a, b] = picked(c, s); if (!a || !b || a === b) return null;
+  const m = rivalry(c, a, b), x = box('low', 'Rivalry', c.label + ' · ' + c.season);
   const vs = el('div', 'vs'), l = el('div'), mid = el('div', 'sc'), r = el('div', 'r');
   l.append(el('div', 'nm', a.name), el('div', 'pl', 'P' + a.place + ' · ' + a.points + ' pts'));
   mid.append(el('b', '', m.race[0] + ' – ' + m.race[1]), el('small', '', 'ahead at the flag'));
@@ -54,21 +89,96 @@ function rivalCard(s) {
   const g = el('div', 'g');
   m.rows.filter(w => w[0] !== 'Points').concat([['Best finish', 'P' + Math.min(...a.races.filter(Boolean)), 'P' + Math.min(...b.races.filter(Boolean)), Math.sign(Math.min(...b.races.filter(Boolean)) - Math.min(...a.races.filter(Boolean)))]]).slice(0, 6).forEach(w => {
     const k = el('div', 'k'); k.append(el('b', w[3] > 0 ? 'up' : '', w[1]), el('i', '', w[0]), el('b', w[3] < 0 ? 'up' : '', w[2])); g.append(k) });
-  x.append(t, vs, g); return x;
+  x.append(vs, g); return x;
 }
 function driverCard(s) {
-  const c = champ(s.champ), d = c.drivers.find(d => d.id === s.a); if (!d) return null;
-  const x = el('div', 'box card'), t = el('div', 't'); t.append(el('span', '', c.label), el('span', '', c.season));
+  const c = champ(s.champ), [d] = picked(c, s); if (!d) return null;
+  const x = box('side', c.label, c.season);
   const st = el('div', 'st');
   [['P' + d.place, 'championship'], [d.points, 'points'], [d.wins, d.wins === 1 ? 'win' : 'wins'], [d.pod, d.pod === 1 ? 'podium' : 'podiums']].forEach(w => { const q = el('div'); q.append(el('b', '', w[0]), el('span', '', w[1])); st.append(q) });
   const rd = el('div', 'rd');
   d.races.forEach((p, i) => { const q = el('div'); q.append(el('b', p === 1 ? 'up' : '', p ? 'P' + p : '–'), el('span', '', c.rounds[i])); rd.append(q) });
-  x.append(t, el('div', 'nm', d.name), el('div', 'pl', 'Rating ' + d.rating + (d.rank ? ' · ' + d.rank : '')), st, rd); return x;
+  x.append(el('div', 'nm', d.name), el('div', 'pl', 'Rating ' + d.rating + (d.rank ? ' · ' + d.rank : '')), st, rd); return x;
 }
+
+function standingsCard(s) {
+  const c = champ(s.champ), a = c.drivers, x = box('side stand', c.label, c.season), me = s.show === 'near' ? picked(c, s)[0] : null;
+  if (s.show === 'near' && !me) return null;
+  const n = me ? 5 : +s.show || 5, i = me ? Math.max(0, Math.min(a.indexOf(me) - 2, a.length - n)) : 0, top = me || a[0];
+  a.slice(i, i + n).forEach(d => { const g = me ? d.points - me.points : d.points - a[0].points;
+    x.append(line(d === me ? 'me' : '', [['p', 'P' + d.place], ['n', d.name], ['v', d.points], ['gp', d === top ? '' : g ? (g > 0 ? '+' : '-') + Math.abs(g) : 'level']])) });
+  return x;
+}
+// Points if a round ends with these places. s.race: 'next' = one more round, 'last' = the latest round again.
+function season(c, d, rounds, place, n) {   // rounds: how many count as run before it; place undefined = without it
+  const pts = d.pts.slice(0, rounds), pos = d.races.slice(0, rounds);
+  if (place !== undefined) { pts.push(Math.round((c.table[place - 1] || 0) * (c.factor[n] || 1))); pos.push(place) }
+  const drop = pts.length <= c.drop_after || pts.length <= c.drop ? 0 : c.drop, sum = pts.sort((x, y) => x - y).slice(drop).reduce((x, y) => x + y, 0), of = p => pos.filter(q => q === p).length;
+  const ran = pos.filter(Boolean);
+  return { points: sum, dropped: drop, wins: of(1), p2: of(2), p3: of(3), p4: of(4), p5: of(5), p6: of(6), races: ran.length, last: ran.length ? 1000 - ran[ran.length - 1] : 0, poles: d.poles };   // the countback fields of LeagueRules, but for retirements
+}
+const before = (c, x, y) => { for (const f of ['points'].concat(c.tie)) if ((x[f] || 0) !== (y[f] || 0)) return (y[f] || 0) - (x[f] || 0); return 0 };
+function whatIf(c, s) {
+  const run = c.rounds.length - (s.race === 'last' ? 1 : 0);
+  const all = picked(c, s).map(d => { const place = +(s.p || {})[d.id] || 0; return { d, place, was: season(c, d, run), now: season(c, d, run, place, run + 1) } });
+  const was = [...all].sort((x, y) => before(c, x.was, y.was) || x.d.place - y.d.place), now = [...all].sort((x, y) => before(c, x.now, y.now) || was.indexOf(x) - was.indexOf(y));
+  now.forEach((o, i) => o.move = was.indexOf(o) - i);
+  // the numbers are championship places only when nobody ahead of the lowest one is left out
+  const ahead = c.drivers.filter(d => !all.some(o => o.d === d)).map(d => season(c, d, run));
+  return { rows: now, top: ahead.every(o => all.every(q => before(c, q.was, o) < 0)), drop: all.length ? all[0].now.dropped : 0 };
+}
+function whatifCard(s) {
+  const c = champ(s.champ), m = whatIf(c, s); if (m.rows.length < 2) return null;
+  const x = box('side what' + (m.top ? '' : ' noplace'), 'If it ends like this', c.label);
+  m.rows.forEach((o, i) => x.append(line('', (m.top ? [['p', i + 1]] : []).concat([['n', o.d.name], ['chip', o.place ? 'P' + o.place : 'out'], ['v', o.now.points], ['mv' + (o.move > 0 ? ' ug' : o.move < 0 ? ' dn' : ''), o.move > 0 ? '▲ ' + o.move : o.move < 0 ? '▼ ' + -o.move : '–']]))));
+  x.append(el('div', 'foot', 'Points with these places' + (m.drop ? ', worst ' + (m.drop === 1 ? 'round' : m.drop + ' rounds') + ' dropped' : '') + '.' + (c.extra ? ' Bonus points not counted.' : '')));
+  return x;
+}
+function battleCard(s) {
+  const c = champ(s.champ), a = picked(c, s); if (a.length < 3) return null;
+  const x = box('low', 'The battle', c.label + ' · ' + c.season), g = el('div', 'cols'); g.style.gridTemplateColumns = 'repeat(' + a.length + ',minmax(0,1fr))';
+  const rows = [['Wins', d => d.wins], ['Podiums', d => d.pod], ['Avg finish', d => +avg(d.races.filter(Boolean)).toFixed(1), 1], ['Rating', d => d.rating]].map(([t, f, low]) => { const v = a.map(f), best = low ? Math.min(...v) : Math.max(...v); return [t, v, v.every(q => q === v[0]) ? null : best, low] });
+  a.forEach((d, i) => { const q = el('div'); q.append(el('div', 'n2', short(d.name)), el('div', 'pl', 'P' + d.place + ' · ' + many(d.points, 'pt')));
+    rows.forEach(([t, v, best, low]) => { const k = el('div', 'kv'); k.append(el('i', '', t), el('b', v[i] === best ? 'up' : '', low ? v[i].toFixed(1) : v[i])); q.append(k) }); g.append(q) });
+  x.append(g); return x;
+}
+function formCard(s) {
+  const c = champ(s.champ), a = picked(c, s), r = c.rounds.slice(-5); if (!a.length) return null;
+  const x = box('side form', r.length > 1 ? 'Last ' + ['', '', 'two', 'three', 'four', 'five'][r.length] + ' races' : 'Last race', c.label), h = el('div', 'hd'); x.style.setProperty('--n', r.length);
+  h.append(el('span'), ...r.map(t => el('span', '', t.replace(/\s/g, '').slice(0, 3).toUpperCase()))); x.append(h);
+  a.forEach(d => { const q = line('', [['n', short(d.name)]]); d.races.slice(-5).forEach(p => q.append(el('span', 'sq' + (p === 1 ? ' w' : p && p < 4 ? ' pod' : p ? '' : ' no'), p ? 'P' + p : '–'))); x.append(q) });
+  return x;
+}
+function resultCard(s) {
+  const c = champ(s.champ), i = Math.min(+s.round || 0, c.rounds.length - 1), x = box('side res', c.rounds[i] + ' · Round ' + (i + 1), c.label);
+  c.drivers.filter(d => d.races[i] && d.races[i] <= (+s.top || 5)).sort((a, b) => a.races[i] - b.races[i]).forEach(d => x.append(line('p' + d.races[i], [['p', 'P' + d.races[i]], ['n', d.name], ['gp', d.quali[i] ? 'qualified P' + d.quali[i] : '']])));
+  return x;
+}
+function tagCard(s) {
+  const c = champ(s.champ), [d] = picked(c, s); if (!d) return null;
+  const x = el('div', 'box low tag'), m = el('div');
+  m.append(el('div', 'nm', d.name), el('div', 'pl', s.line || c.label + ' · ' + many(d.points, 'pt') + (d.wins ? ' · ' + many(d.wins, 'win') : '') + (d.pod ? ' · ' + many(d.pod, 'podium') : '')));
+  x.append(el('div', 'big', 'P' + d.place), m); return x;
+}
+function textCard(s) { if (!s.say) return null; const x = box('low', s.title || ''); if (!s.title) x.firstChild.remove(); x.append(el('div', 'say', s.say)); if (s.line) x.append(el('div', 'pl', s.line)); return x }
+// name, place (one overlay a place), how many drivers, and the function that draws it
+const CARDS = {
+  rivalry: { name: 'Rivalry', place: 'battle', min: 2, max: 2, draw: rivalCard }, battle: { name: 'Battle', place: 'battle', min: 3, max: 4, draw: battleCard },
+  driver: { name: 'Driver', place: 'top_right', min: 1, max: 1, draw: driverCard }, tag: { name: 'Name tag', place: 'battle', min: 1, max: 1, draw: tagCard },
+  standings: { name: 'Standings', place: 'top_right', min: 0, max: 0, draw: standingsCard }, whatif: { name: 'If it ends like this', place: 'top_right', min: 2, max: 6, draw: whatifCard },
+  form: { name: 'Last five', place: 'top_right', min: 1, max: 4, draw: formCard }, result: { name: 'Past race', place: 'top_right', min: 0, max: 0, draw: resultCard }, text: { name: 'Text', place: 'battle', min: 0, max: 0, draw: textCard }
+};
+const card = s => { const k = CARDS[s.type]; if (!k || (s.type !== 'text' && !GL.champs.length)) return null; return k.draw(s) };
+const keyOf = s => s.type ? 'card:' + s.type : s.id;
+
+for (const [k, v] of Object.entries(GL.colors)) document.documentElement.style.setProperty('--' + k, v);
+const only = (location.hash.match(/show=([^&]+)/) || location.search.match(/show=([^&]+)/) || [])[1];
+const from = { left: ['-60px', 0], right: ['60px', 0], top: [0, '-50px'], bottom: [0, '50px'] };
+const nodes = {};
 function make(s) {
   const n = el('div', 'it'); let side = 'right';
-  if (s.type === 'rivalry' || s.type === 'driver') {
-    const x = s.type === 'rivalry' ? rivalCard(s) : driverCard(s); if (!x) return null; n.append(x); side = s.type === 'rivalry' ? 'bottom' : 'right';
+  if (s.type) {
+    const x = card(s); if (!x) return null; n.append(x); side = CARDS[s.type].place === 'battle' ? 'bottom' : 'right';
   } else {
     const o = GL.overlays.find(o => o.id === s.id); if (!o) return null;
     const i = el('img'); i.src = o.file + '?t=' + GL.stamp; i.alt = ''; n.append(i); side = o.side;
@@ -77,16 +187,21 @@ function make(s) {
 }
 function draw(state) {
   const want = only ? [{ id: decodeURIComponent(only) }] : (state.shown || []);
-  const keys = want.map(s => JSON.stringify(s));
-  for (const k in nodes) if (!keys.includes(k)) { const n = nodes[k]; delete nodes[k]; n.classList.remove('on'); setTimeout(() => n.remove(), 500) }
-  want.forEach((s, i) => { if (nodes[keys[i]]) return; const n = make(s); if (!n) return; nodes[keys[i]] = n; document.body.append(n); const im = n.querySelector('img');
+  const keys = want.map(keyOf), out = k => { const n = nodes[k].n; delete nodes[k]; n.classList.remove('on'); setTimeout(() => n.remove(), 500) };
+  for (const k in nodes) if (!keys.includes(k)) out(k);
+  want.forEach((s, i) => { const k = keys[i], json = JSON.stringify(s), was = nodes[k]; if (was && was.json === json) return;
+    const n = make(s); if (!n) { if (was) out(k); return }
+    if (was) { was.n.replaceChildren(...n.childNodes); was.json = json; return }   // the same card with other choices: changes where it stands
+    nodes[k] = { n, json }; document.body.append(n); const im = n.querySelector('img');
     const go = () => { void n.offsetWidth; n.classList.add('on') };   // no waiting for a frame: OBS may not draw a hidden source
     im && !im.complete ? im.onload = go : go() });
 }
 let last = '';
-const tick = () => { const s = localStorage.getItem(KEY) || '{}'; if (s !== last) { last = s; draw(read()) } };
+// the storage can lag behind the direct message for a moment: an older state read there is not drawn again
+let seen = 0;
+const tick = () => { const s = localStorage.getItem(KEY) || '{}'; if (s === last) return; const w = read(); if ((w.at || 0) < seen) return; last = s; seen = w.at || 0; draw(w) };
 draw(read()); last = localStorage.getItem(KEY) || '{}';
-if (!only) { addEventListener('storage', tick); setInterval(tick, 300); try { new BroadcastChannel(KEY).onmessage = e => { last = JSON.stringify(e.data); draw(e.data) } } catch (e) {} }
-// published again: reload by itself
-setInterval(() => { const s = document.createElement('script'), was = GL.stamp; s.src = 'data.js?t=' + Date.now(); s.onload = () => { s.remove(); if (GL.stamp !== was) location.reload() }; s.onerror = () => s.remove(); document.head.append(s) }, 20000);
+if (!only) { addEventListener('storage', tick); setInterval(tick, 300); try { new BroadcastChannel(KEY).onmessage = e => { last = JSON.stringify(e.data); seen = e.data.at || 0; draw(e.data) } } catch (e) {} }
+if (GL.relay && !only && location.hash !== '#preview') relay('overlay', '', { state: s => { try { localStorage.setItem(KEY, JSON.stringify(s)); last = localStorage.getItem(KEY) } catch (e) {} seen = s.at || 0; draw(s) } });
+watch(() => true);
 </script></body></html>

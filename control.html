@@ -1,24 +1,72 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Overlay control</title><style>
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 "Segoe UI",Inter,Roboto,sans-serif;padding:14px}
-h1{font-size:18px;margin:0}h2{font-size:12px;letter-spacing:.07em;color:var(--muted);margin:20px 0 8px;text-transform:uppercase}
-.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.top h1{flex:1}
-button,select,input{font:inherit;color:inherit;background:var(--panel);border:1px solid #ffffff22;border-radius:8px;padding:8px 12px;min-width:0}
-button{cursor:pointer;font-weight:600}button:hover{border-color:#ffffff55}:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
-button.on{background:var(--accent);color:var(--ink);border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
-.o{background:var(--panel);border:2px solid transparent;border-radius:10px;padding:8px;display:grid;gap:8px}.o.on{border-color:var(--accent)}
-.o .pic{aspect-ratio:16/9;background:#56635c;border-radius:6px;overflow:hidden}.o img{width:100%;height:100%;display:block}
-.o b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.o .b{display:grid;grid-template-columns:1fr auto;gap:6px}.o small button,.link{font-size:12px;font-weight:400;color:var(--muted)}
-.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;align-items:end}.f label{display:grid;gap:3px;font-size:12px;color:var(--muted)}
-.f select,.f input{font-size:15px;color:var(--text);width:100%}
-.pre{position:relative;aspect-ratio:16/9;background:#56635c;border-radius:10px;overflow:hidden;max-width:720px}.pre iframe{border:0;width:1920px;height:1080px;transform-origin:0 0;position:absolute}
-p{color:var(--muted);margin:6px 0}#msg{min-height:1.4em}
-</style></head><body><script src="data.js"></script>
-<div class="top"><h1 id="name"></h1><label>Hide after <select id="auto"><option value="0">never</option><option value="8">8 s</option><option value="12">12 s</option><option value="20">20 s</option></select></label><button id="off">Hide everything</button></div>
-<p id="msg" role="status"></p>
-<h2>Rivalry</h2><div class="f"><label>Championship<select id="champ"></select></label><label>Driver<select id="a"></select></label><label>Against<select id="b"></select></label><button id="riv">Show rivalry</button><button id="drv">Show driver card</button></div>
-<h2>Overlays</h2><div class="list" id="list"></div>
-<h2>On stream now</h2><div class="pre" id="pre"><iframe src="overlay.html" title="What the overlay shows"></iframe></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>Overlay control</title><style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.35 "Segoe UI",Inter,Roboto,sans-serif;-webkit-text-size-adjust:100%}
+button,select,input{font:inherit;color:inherit;background:var(--panel);border:1px solid #ffffff1f;border-radius:10px;min-height:44px;padding:0 14px;min-width:0;width:auto}
+button{cursor:pointer;font-weight:600;touch-action:manipulation}:focus-visible{outline:2px solid var(--accent);outline-offset:1px}button:disabled{opacity:.45;cursor:default}
+@media (hover:hover){button:hover:enabled,select:hover{border-color:#ffffff55}}
+select{appearance:none;-webkit-appearance:none;padding-right:34px;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(-45deg,transparent 50%,var(--muted) 50%);background-size:6px 6px;background-position:right 19px center,right 13px center;background-repeat:no-repeat}select option{background:var(--panel);color:var(--text)}
+input::placeholder{color:var(--muted);opacity:.75}h2{font-size:13px;font-weight:400;color:var(--muted);margin:16px 0 7px}h2:first-child{margin-top:0}.c-note{color:var(--muted);font-size:14px;margin:12px 0 0}
+#head{position:sticky;top:0;z-index:5;background:var(--bg)}.c-top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #ffffff14}
+#link{flex:1;min-width:0}#link b{display:block;line-height:1.2}#link small{display:block;font-size:13px;color:var(--muted)}#dot{width:9px;height:9px;border-radius:9px;background:#ff7d7d;flex:none}#dot.ok{background:#7fe08a}#dot.half{background:#eac45a}
+#off{color:#ff9a9a;border-color:#ff7d7d66;background:none}
+#slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 14px}.c-slot{border:1px dashed #ffffff2b;border-radius:10px;min-height:56px;padding:5px;display:flex;align-items:center;gap:4px;color:var(--muted)}
+.c-slot .c-what{flex:1;text-align:left;border:0;background:none;padding:0 6px;font-weight:400;overflow:hidden;opacity:1}.c-what small{display:block;white-space:nowrap;font-size:12px;color:var(--muted)}.c-what span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.c-slot.on{border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}.c-slot.on span{color:var(--text);font-weight:700}.c-slot>button:last-child:not(.c-what){padding:0 11px;font-size:14px}
+#main{padding:4px 14px 90px}.c-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px}.c-pick button{padding:4px 8px;font-size:15px;line-height:1.15}.c-pick .live::before{content:'';display:inline-block;width:8px;height:8px;border-radius:8px;background:var(--accent);margin-right:8px;vertical-align:1px}
+.c-title{display:flex;align-items:center;gap:10px;margin:0 0 10px}.c-title b{flex:1;font-size:19px}#back{min-height:38px;font-size:14px}
+#fields{display:grid;gap:12px}#fields label,.c-lab{display:grid;gap:6px;font-size:13px;color:var(--muted)}#fields label select,#fields label input{font-size:16px;color:var(--text);width:100%}
+.c-drv{display:grid;gap:7px}.c-dr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}.c-dr>select{width:100%}.c-x{background:none;border-color:transparent;color:var(--muted);width:40px;padding:0}.c-add{justify-self:start}
+.c-step{display:grid;grid-template-columns:42px 50px 42px;background:var(--panel);border:1px solid #ffffff1f;border-radius:10px;overflow:hidden}.c-step>*{border:0;border-radius:0;background:none;min-height:42px;padding:0}.c-step button{color:var(--accent);font-size:14px}.c-step select{text-align:center;text-align-last:center;font-weight:700}
+.mini{position:relative;border-radius:10px;background:#56635c;overflow:hidden;margin:14px auto 0}.mini .box{left:0;right:auto;top:0;bottom:auto;transform-origin:0 0}#why{color:#eac45a;margin:10px 0 0}#why:empty{display:none}
+#act{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,#fff);border-top:1px solid #ffffff1c;padding:10px 14px calc(12px + env(safe-area-inset-bottom));display:grid;gap:9px}
+.c-seg{display:flex;align-items:center;font-size:14px;border:0;padding:0;margin:0;color:var(--muted)}.c-seg span{margin-right:10px;white-space:nowrap}.c-seg button{flex:1;min-height:38px;padding:0 4px;border-radius:0;margin-left:-1px;font-weight:400;background:none;color:var(--text)}.c-seg button:nth-of-type(1){border-radius:9px 0 0 9px}.c-seg button:last-child{border-radius:0 9px 9px 0}.c-seg .on{background:#ffffff24;font-weight:700}
+.c-go{display:flex;gap:8px}#go{flex:1;min-height:50px;font-size:17px;font-weight:700;background:var(--accent);color:var(--ink);border-color:var(--accent)}#hide{min-height:50px}#go.on{opacity:1;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}#go.on::before{content:'';display:inline-block;width:10px;height:10px;border-radius:10px;background:var(--accent);margin-right:9px}
+#nav{position:fixed;left:0;right:0;bottom:0;z-index:4;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-top:1px solid #ffffff1c;padding-bottom:env(safe-area-inset-bottom)}#nav button{border:0;border-radius:0;background:none;min-height:52px;font-size:14px;color:var(--muted)}#nav .on{color:var(--accent);box-shadow:inset 0 2px var(--accent)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;margin-top:12px}.o{position:relative}.o .go{display:block;width:100%;padding:0;border:2px solid transparent;overflow:hidden;text-align:left}.o.on .go{border-color:var(--accent)}.o img{display:block;width:100%;aspect-ratio:16/9;background:#56635c}
+.o .go span{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:9px 11px;font-size:15px}.o .go b{font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.o em{font-style:normal;font-size:13px;color:var(--muted)}.o.on em{color:var(--accent)}.link{display:none;position:absolute;left:7px;top:7px;min-height:28px;font-size:12px;padding:0 9px}
+.pre{position:relative;aspect-ratio:16/9;background:#56635c;border-radius:10px;overflow:hidden}.pre iframe{border:0;width:1920px;height:1080px;transform-origin:0 0;position:absolute}
+/* a phone or a narrow dock shows one part at a time */
+@media (max-width:979px){[data-view=pick] :is(#edit,#stream,#ready),[data-view=edit] :is(#pick,#stream,#ready),[data-view=ready] :is(#pick,#edit,#stream),[data-view=stream] :is(#pick,#edit,#ready){display:none}[data-view=edit] #nav{display:none}body:not([data-view=edit]) #act{display:none}[data-view=edit] #main{padding-bottom:150px}}
+@media (max-width:359px){.c-step{grid-template-columns:32px 42px 32px}.c-x{width:28px}#main,#slots{padding-left:10px;padding-right:10px}.c-dr{gap:4px}.c-dr>select{padding-left:9px;padding-right:24px}}
+@media (min-width:980px){button,select,input{min-height:40px}#head{display:contents}.c-top{position:sticky;top:0;z-index:5;background:var(--bg);grid-column:1/-1;padding:10px 16px}
+body{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(400px,38%);grid-template-rows:auto auto auto 1fr;grid-template-areas:'top top top' 'pick edit stream' 'pick edit slots' 'pick edit ready';min-height:100vh}#main{display:contents}
+.c-top{grid-area:top}#pick{grid-area:pick;padding:16px;border-right:1px solid #ffffff14}#edit{grid-area:edit;padding:16px;border-right:1px solid #ffffff14}#stream{grid-area:stream;padding:16px 16px 0}#slots{grid-area:slots;padding:10px 16px}#ready{grid-area:ready;padding:6px 16px 24px}
+.c-pick{grid-template-columns:1fr}.c-pick button{text-align:left;padding:4px 14px}.c-pick .on{box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent);color:var(--accent)}#pick .c-note,#back,#nav,#ready .c-seg{display:none}#fields,#act{max-width:640px}.mini{margin-left:0}
+#act{position:sticky;background:var(--bg);border:0;padding:12px 0}.link{display:block;opacity:0}.o:hover .link,.link:focus-visible{opacity:1}.list{margin-top:0}}
+.box{position:absolute;font-size:16px;line-height:normal;color:var(--text);background:color-mix(in srgb,var(--bg) 93%,transparent);border-left:8px solid var(--accent);border-radius:12px;padding:16px 26px 18px;box-sizing:border-box}
+.low{left:512px;width:1072px;bottom:206px}.side{right:40px;top:40px;width:600px}
+.t{font-weight:700;font-size:19px;letter-spacing:.06em;color:var(--head);text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:6px}
+.t span:last-child{color:var(--muted)}
+.vs{display:grid;grid-template-columns:1fr 190px 1fr;align-items:center}
+.nm{font-weight:800;font-size:40px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r{text-align:right}
+.pl{color:var(--muted);font-size:20px}.sc{text-align:center}.sc b{display:block;font-size:54px;font-weight:800;line-height:1}.sc small{color:var(--muted);font-size:17px}
+.g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px 26px;margin-top:14px}
+.k{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;font-size:24px;font-weight:700;background:var(--panel);border-radius:8px;padding:5px 14px}
+.k i{font-style:normal;font-weight:400;font-size:16px;color:var(--muted)}.k b:last-child{text-align:right}.up{color:var(--accent)}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.st div{background:var(--panel);border-radius:8px;padding:8px 12px}
+.st b{display:block;font-size:30px;font-weight:800}.st span{font-size:15px;color:var(--muted)}
+.rd{display:flex;gap:6px;margin-top:8px}.rd div{flex:1;background:var(--panel);border-radius:8px;text-align:center;padding:6px 2px;min-width:0}
+.rd b{display:block;font-size:22px}.rd span{font-size:13px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:grid;align-items:center;background:var(--panel);border-radius:8px;padding:7px 14px;margin-top:6px;font-size:24px;font-weight:700;column-gap:14px}
+.row .p{color:var(--muted)}.row .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .v{text-align:right;font-variant-numeric:tabular-nums}
+.row .gp{text-align:right;color:var(--muted);font-weight:400;font-size:19px;font-variant-numeric:tabular-nums}.row.me{box-shadow:inset 4px 0 0 var(--accent)}
+.stand .row{grid-template-columns:48px 1fr 70px 66px}.what .row{grid-template-columns:30px 1fr 58px 70px 60px}.what.noplace .row{grid-template-columns:1fr 58px 70px 60px}
+.chip{background:var(--accent);color:var(--ink);border-radius:6px;padding:1px 0;text-align:center;font-size:20px;font-weight:800}.mv{text-align:right;font-size:19px;color:var(--muted)}.mv.ug{color:#7fe08a}.mv.dn{color:#ff7d7d}
+.foot{color:var(--muted);font-size:17px;margin-top:10px}
+.cols{display:grid;gap:10px;margin-top:4px}.cols>div{background:var(--panel);border-radius:10px;padding:12px 16px;min-width:0}.n2{font-size:28px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kv{display:flex;justify-content:space-between;align-items:baseline;font-size:21px;margin-top:4px}.kv i{font-style:normal;color:var(--muted);font-size:18px}
+.form .row,.hd{grid-template-columns:1fr repeat(var(--n),58px);column-gap:6px}.hd{display:grid;padding:0 14px;color:var(--muted);font-size:15px;text-align:center}
+.sq{text-align:center;border-radius:6px;padding:3px 0;font-size:21px;background:#ffffff12}.sq.w{background:var(--accent);color:var(--ink)}.sq.pod{background:color-mix(in srgb,var(--accent) 30%,transparent)}.sq.no{color:var(--muted)}
+.res .row{grid-template-columns:52px 1fr auto}.res .row.p1{font-size:32px}
+.tag{width:auto;max-width:1072px;padding:12px 26px 14px;display:flex;gap:26px;align-items:center}.tag>div{min-width:0}.big{font-size:52px;font-weight:800;color:var(--accent);line-height:1}
+.say{font-size:38px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
+</style></head><body><script>document.write('<script src="data.js?t=' + Date.now() + '"><\/script>')</script>
+<div id="head"><div class="c-top"><i id="dot"></i><div id="link" role="status"><b></b><small></small></div><button id="off">Hide all</button></div><div id="slots"></div></div>
+<div id="main">
+<section id="pick"></section>
+<section id="edit"><div class="c-title"><b id="title"></b><button id="back">All cards</button></div><div id="fields"></div><div class="mini" id="mini"></div><p id="why" role="status"></p><div id="act"><div class="c-seg"></div><div class="c-go"><button id="go"></button><button id="hide">Hide</button></div></div></section>
+<section id="stream"><h2>On stream now</h2><div class="pre" id="pre"><iframe src="overlay.html#preview" title="What the overlay shows"></iframe></div></section>
+<section id="ready"><h2>Overlays</h2><div class="c-seg"></div><div class="list" id="list"></div><p class="c-note" id="msg" role="status"></p></section>
+</div>
+<div id="nav"><button data-v="pick">Cards</button><button data-v="ready">Overlays</button><button data-v="stream">Stream view</button></div>
 <script>
 
 const KEY = 'grid-ledger-overlay';
@@ -27,6 +75,29 @@ const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls)
 const champ = k => (GL.champs.find(c => c.key === k) || GL.champs[0]);
 const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
 const short = n => { const p = n.split(' '); return p.length < 2 || p[0].length < 2 ? n : p[0][0] + '. ' + p.slice(1).join(' ') };
+// the relay, for a control page on another device. on: {state(s), overlays(n), control(ok), up(bool)}
+function relay(as, key, on) {
+  let ws = null, heard = 0, wait = 1000, retry = 0;
+  const open = () => {
+    clearTimeout(retry); let w; try { w = new WebSocket(GL.relay.url + '/room/' + GL.relay.room + '?as=' + as) } catch (e) { return }
+    ws = w; heard = Date.now();
+    w.onopen = () => { wait = 1000; if (key) w.send(JSON.stringify({ key })); on.up && on.up(true) };
+    w.onmessage = e => { heard = Date.now(); if (e.data === 'pong') return; const m = JSON.parse(e.data);
+      if ('overlays' in m && on.overlays) on.overlays(m.overlays); if (m.state) on.state(m.state); if ('control' in m && on.control) on.control(m.control) };
+    w.onclose = () => { if (ws !== w) return; ws = null; on.up && on.up(false); retry = setTimeout(open, wait); wait = Math.min(wait * 2, 15000) };
+  };
+  const drop = () => { const w = ws; if (!w) return open(); w.onclose = w.onmessage = null; ws = null; try { w.close() } catch (e) {} on.up && on.up(false); open() };
+  // a line can die without a word (phone asleep, router): no answer to a ping means start over
+  setInterval(() => { if (ws && ws.readyState === 1) { if (Date.now() - heard > 45000) drop(); else ws.send('ping') } else if (ws && Date.now() - heard > 20000) drop() }, 20000);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) return; if (!ws) return open(); const t = Date.now(); if (ws.readyState === 1) ws.send('ping'); setTimeout(() => { if (heard < t) drop() }, 3000) });
+  open(); return { send: m => { if (!ws || ws.readyState !== 1) return false; ws.send(JSON.stringify(m)); return true } };
+}
+// published again: reload, once the newer data is really there (a web host can answer with the old for a while)
+function watch(free) {
+  const mine = GL;
+  setInterval(() => { const s = document.createElement('script'); s.src = 'data.js?t=' + Date.now(); s.onerror = () => s.remove();
+    s.onload = () => { s.remove(); const newer = GL.stamp > mine.stamp; GL = mine; if (newer && free()) location.reload() }; document.head.append(s) }, 20000);
+}
 // two drivers of a championship: [label, left, right, 1 left better / -1 right / 0 level]
 function rivalry(c, a, b) {
   const ahead = f => { let x = 0, y = 0; a[f].forEach((p, i) => { const q = b[f][i]; if (p && q) p < q ? x++ : y++ }); return [x, y] };
@@ -37,34 +108,245 @@ function rivalry(c, a, b) {
     ['Podiums', a.pod, b.pod, cmp(a.pod, b.pod)], ['Average finish', av[0].toFixed(1), av[1].toFixed(1), cmp(+av[0].toFixed(1), +av[1].toFixed(1), 1)],
     ['Ahead in qualifying', q[0], q[1], cmp(q[0], q[1])], ['Rating', a.rating, b.rating, cmp(a.rating, b.rating)]] };
 }
+// ---- the live cards: drawn here from data.js and what the control page picked ----
+// s: {type, champ, d: [driver ids], and the card's own choices}. The same code draws the preview.
+const box = (cls, left, right) => { const x = el('div', 'box ' + cls), t = el('div', 't'); t.append(el('span', '', left), el('span', '', right || '')); x.append(t); return x };
+const line = (cls, cells) => { const r = el('div', 'row ' + cls); cells.forEach(([c, v]) => r.append(el('span', c, v))); return r };
+const picked = (c, s) => (s.d || []).map(id => c.drivers.find(d => d.id === id)).filter(Boolean);
+const many = (n, one, more) => n + ' ' + (n === 1 ? one : more || one + 's');
+function rivalCard(s) {
+  const c = champ(s.champ), [a, b] = picked(c, s); if (!a || !b || a === b) return null;
+  const m = rivalry(c, a, b), x = box('low', 'Rivalry', c.label + ' · ' + c.season);
+  const vs = el('div', 'vs'), l = el('div'), mid = el('div', 'sc'), r = el('div', 'r');
+  l.append(el('div', 'nm', a.name), el('div', 'pl', 'P' + a.place + ' · ' + a.points + ' pts'));
+  mid.append(el('b', '', m.race[0] + ' – ' + m.race[1]), el('small', '', 'ahead at the flag'));
+  r.append(el('div', 'nm', b.name), el('div', 'pl', 'P' + b.place + ' · ' + b.points + ' pts'));
+  vs.append(l, mid, r);
+  const g = el('div', 'g');
+  m.rows.filter(w => w[0] !== 'Points').concat([['Best finish', 'P' + Math.min(...a.races.filter(Boolean)), 'P' + Math.min(...b.races.filter(Boolean)), Math.sign(Math.min(...b.races.filter(Boolean)) - Math.min(...a.races.filter(Boolean)))]]).slice(0, 6).forEach(w => {
+    const k = el('div', 'k'); k.append(el('b', w[3] > 0 ? 'up' : '', w[1]), el('i', '', w[0]), el('b', w[3] < 0 ? 'up' : '', w[2])); g.append(k) });
+  x.append(vs, g); return x;
+}
+function driverCard(s) {
+  const c = champ(s.champ), [d] = picked(c, s); if (!d) return null;
+  const x = box('side', c.label, c.season);
+  const st = el('div', 'st');
+  [['P' + d.place, 'championship'], [d.points, 'points'], [d.wins, d.wins === 1 ? 'win' : 'wins'], [d.pod, d.pod === 1 ? 'podium' : 'podiums']].forEach(w => { const q = el('div'); q.append(el('b', '', w[0]), el('span', '', w[1])); st.append(q) });
+  const rd = el('div', 'rd');
+  d.races.forEach((p, i) => { const q = el('div'); q.append(el('b', p === 1 ? 'up' : '', p ? 'P' + p : '–'), el('span', '', c.rounds[i])); rd.append(q) });
+  x.append(el('div', 'nm', d.name), el('div', 'pl', 'Rating ' + d.rating + (d.rank ? ' · ' + d.rank : '')), st, rd); return x;
+}
+
+function standingsCard(s) {
+  const c = champ(s.champ), a = c.drivers, x = box('side stand', c.label, c.season), me = s.show === 'near' ? picked(c, s)[0] : null;
+  if (s.show === 'near' && !me) return null;
+  const n = me ? 5 : +s.show || 5, i = me ? Math.max(0, Math.min(a.indexOf(me) - 2, a.length - n)) : 0, top = me || a[0];
+  a.slice(i, i + n).forEach(d => { const g = me ? d.points - me.points : d.points - a[0].points;
+    x.append(line(d === me ? 'me' : '', [['p', 'P' + d.place], ['n', d.name], ['v', d.points], ['gp', d === top ? '' : g ? (g > 0 ? '+' : '-') + Math.abs(g) : 'level']])) });
+  return x;
+}
+// Points if a round ends with these places. s.race: 'next' = one more round, 'last' = the latest round again.
+function season(c, d, rounds, place, n) {   // rounds: how many count as run before it; place undefined = without it
+  const pts = d.pts.slice(0, rounds), pos = d.races.slice(0, rounds);
+  if (place !== undefined) { pts.push(Math.round((c.table[place - 1] || 0) * (c.factor[n] || 1))); pos.push(place) }
+  const drop = pts.length <= c.drop_after || pts.length <= c.drop ? 0 : c.drop, sum = pts.sort((x, y) => x - y).slice(drop).reduce((x, y) => x + y, 0), of = p => pos.filter(q => q === p).length;
+  const ran = pos.filter(Boolean);
+  return { points: sum, dropped: drop, wins: of(1), p2: of(2), p3: of(3), p4: of(4), p5: of(5), p6: of(6), races: ran.length, last: ran.length ? 1000 - ran[ran.length - 1] : 0, poles: d.poles };   // the countback fields of LeagueRules, but for retirements
+}
+const before = (c, x, y) => { for (const f of ['points'].concat(c.tie)) if ((x[f] || 0) !== (y[f] || 0)) return (y[f] || 0) - (x[f] || 0); return 0 };
+function whatIf(c, s) {
+  const run = c.rounds.length - (s.race === 'last' ? 1 : 0);
+  const all = picked(c, s).map(d => { const place = +(s.p || {})[d.id] || 0; return { d, place, was: season(c, d, run), now: season(c, d, run, place, run + 1) } });
+  const was = [...all].sort((x, y) => before(c, x.was, y.was) || x.d.place - y.d.place), now = [...all].sort((x, y) => before(c, x.now, y.now) || was.indexOf(x) - was.indexOf(y));
+  now.forEach((o, i) => o.move = was.indexOf(o) - i);
+  // the numbers are championship places only when nobody ahead of the lowest one is left out
+  const ahead = c.drivers.filter(d => !all.some(o => o.d === d)).map(d => season(c, d, run));
+  return { rows: now, top: ahead.every(o => all.every(q => before(c, q.was, o) < 0)), drop: all.length ? all[0].now.dropped : 0 };
+}
+function whatifCard(s) {
+  const c = champ(s.champ), m = whatIf(c, s); if (m.rows.length < 2) return null;
+  const x = box('side what' + (m.top ? '' : ' noplace'), 'If it ends like this', c.label);
+  m.rows.forEach((o, i) => x.append(line('', (m.top ? [['p', i + 1]] : []).concat([['n', o.d.name], ['chip', o.place ? 'P' + o.place : 'out'], ['v', o.now.points], ['mv' + (o.move > 0 ? ' ug' : o.move < 0 ? ' dn' : ''), o.move > 0 ? '▲ ' + o.move : o.move < 0 ? '▼ ' + -o.move : '–']]))));
+  x.append(el('div', 'foot', 'Points with these places' + (m.drop ? ', worst ' + (m.drop === 1 ? 'round' : m.drop + ' rounds') + ' dropped' : '') + '.' + (c.extra ? ' Bonus points not counted.' : '')));
+  return x;
+}
+function battleCard(s) {
+  const c = champ(s.champ), a = picked(c, s); if (a.length < 3) return null;
+  const x = box('low', 'The battle', c.label + ' · ' + c.season), g = el('div', 'cols'); g.style.gridTemplateColumns = 'repeat(' + a.length + ',minmax(0,1fr))';
+  const rows = [['Wins', d => d.wins], ['Podiums', d => d.pod], ['Avg finish', d => +avg(d.races.filter(Boolean)).toFixed(1), 1], ['Rating', d => d.rating]].map(([t, f, low]) => { const v = a.map(f), best = low ? Math.min(...v) : Math.max(...v); return [t, v, v.every(q => q === v[0]) ? null : best, low] });
+  a.forEach((d, i) => { const q = el('div'); q.append(el('div', 'n2', short(d.name)), el('div', 'pl', 'P' + d.place + ' · ' + many(d.points, 'pt')));
+    rows.forEach(([t, v, best, low]) => { const k = el('div', 'kv'); k.append(el('i', '', t), el('b', v[i] === best ? 'up' : '', low ? v[i].toFixed(1) : v[i])); q.append(k) }); g.append(q) });
+  x.append(g); return x;
+}
+function formCard(s) {
+  const c = champ(s.champ), a = picked(c, s), r = c.rounds.slice(-5); if (!a.length) return null;
+  const x = box('side form', r.length > 1 ? 'Last ' + ['', '', 'two', 'three', 'four', 'five'][r.length] + ' races' : 'Last race', c.label), h = el('div', 'hd'); x.style.setProperty('--n', r.length);
+  h.append(el('span'), ...r.map(t => el('span', '', t.replace(/\s/g, '').slice(0, 3).toUpperCase()))); x.append(h);
+  a.forEach(d => { const q = line('', [['n', short(d.name)]]); d.races.slice(-5).forEach(p => q.append(el('span', 'sq' + (p === 1 ? ' w' : p && p < 4 ? ' pod' : p ? '' : ' no'), p ? 'P' + p : '–'))); x.append(q) });
+  return x;
+}
+function resultCard(s) {
+  const c = champ(s.champ), i = Math.min(+s.round || 0, c.rounds.length - 1), x = box('side res', c.rounds[i] + ' · Round ' + (i + 1), c.label);
+  c.drivers.filter(d => d.races[i] && d.races[i] <= (+s.top || 5)).sort((a, b) => a.races[i] - b.races[i]).forEach(d => x.append(line('p' + d.races[i], [['p', 'P' + d.races[i]], ['n', d.name], ['gp', d.quali[i] ? 'qualified P' + d.quali[i] : '']])));
+  return x;
+}
+function tagCard(s) {
+  const c = champ(s.champ), [d] = picked(c, s); if (!d) return null;
+  const x = el('div', 'box low tag'), m = el('div');
+  m.append(el('div', 'nm', d.name), el('div', 'pl', s.line || c.label + ' · ' + many(d.points, 'pt') + (d.wins ? ' · ' + many(d.wins, 'win') : '') + (d.pod ? ' · ' + many(d.pod, 'podium') : '')));
+  x.append(el('div', 'big', 'P' + d.place), m); return x;
+}
+function textCard(s) { if (!s.say) return null; const x = box('low', s.title || ''); if (!s.title) x.firstChild.remove(); x.append(el('div', 'say', s.say)); if (s.line) x.append(el('div', 'pl', s.line)); return x }
+// name, place (one overlay a place), how many drivers, and the function that draws it
+const CARDS = {
+  rivalry: { name: 'Rivalry', place: 'battle', min: 2, max: 2, draw: rivalCard }, battle: { name: 'Battle', place: 'battle', min: 3, max: 4, draw: battleCard },
+  driver: { name: 'Driver', place: 'top_right', min: 1, max: 1, draw: driverCard }, tag: { name: 'Name tag', place: 'battle', min: 1, max: 1, draw: tagCard },
+  standings: { name: 'Standings', place: 'top_right', min: 0, max: 0, draw: standingsCard }, whatif: { name: 'If it ends like this', place: 'top_right', min: 2, max: 6, draw: whatifCard },
+  form: { name: 'Last five', place: 'top_right', min: 1, max: 4, draw: formCard }, result: { name: 'Past race', place: 'top_right', min: 0, max: 0, draw: resultCard }, text: { name: 'Text', place: 'battle', min: 0, max: 0, draw: textCard }
+};
+const card = s => { const k = CARDS[s.type]; if (!k || (s.type !== 'text' && !GL.champs.length)) return null; return k.draw(s) };
+const keyOf = s => s.type ? 'card:' + s.type : s.id;
 
 for (const [k, v] of Object.entries(GL.colors)) document.documentElement.style.setProperty('--' + k, v);
 const $ = id => document.getElementById(id); let ch = null; try { ch = new BroadcastChannel(KEY) } catch (e) {}
-let timers = {}, state = read();
-const same = (x, y) => JSON.stringify(x) === JSON.stringify(y), place = s => s.type === 'rivalry' ? 'battle' : s.type === 'driver' ? 'top_right' : (GL.overlays.find(o => o.id === s.id) || {}).place;
-function send(shown) { state = { shown, at: Date.now() }; try { localStorage.setItem(KEY, JSON.stringify(state)) } catch (e) { $('msg').textContent = 'This browser blocks storage, so the overlay cannot hear this page.' } if (ch) ch.postMessage(state); paint() }
-const isOn = s => (state.shown || []).some(x => same(x, s));
-function toggle(s) {
-  const k = JSON.stringify(s); clearTimeout(timers[k]);
-  if (isOn(s)) return send(state.shown.filter(x => !same(x, s)));
-  send((state.shown || []).filter(x => place(x) !== place(s)).concat([s]));   // one overlay a place
-  const n = +$('auto').value; if (n) timers[k] = setTimeout(() => isOn(s) && send(state.shown.filter(x => !same(x, s))), n * 1000);
+let timers = {}, pending = 0, state = read();
+const place = s => s.type ? (CARDS[s.type] || {}).place : (GL.overlays.find(o => o.id === s.id) || {}).place;
+const store = () => { try { localStorage.setItem(KEY, JSON.stringify(state)) } catch (e) { $('msg').textContent = 'This browser blocks storage, so the overlay cannot hear this page.' } if (ch) ch.postMessage(state) };
+// hide: seconds per card or overlay, for the relay, which then does the hiding (0 = stays)
+function send(shown, hide) { state = { shown, at: Math.max(Date.now(), (state.at || 0) + 1) }; store(); if (far) unsent = !(mayControl && far.send({ shown, hide: hide || {} })); paint() }
+// ---- the relay: this page controls an overlay on another device
+let far = null, unsent = false, mayControl = false, up = false, streams = 0, refused = false;
+const KEYS = KEY + '-key', given = (location.hash.match(/key=([0-9a-f]+)/) || [])[1]; let key = given || ''; try { if (given) localStorage.setItem(KEYS, given); else key = localStorage.getItem(KEYS) || '' } catch (e) {}
+function linkLine() {
+  const ok = up && mayControl, many = streams > 1 ? streams + ' overlays open' : 'Overlay open in OBS';
+  const [cls, title, small] = !GL.relay ? ['', GL.name || 'Overlays', 'Same browser as the overlay'] : !key ? ['', 'Not linked', 'This link has no key. Ask for the full control link.'] : refused ? ['', 'Out of date', 'This control link no longer works. Ask for the new one.']
+    : !ok ? ['', 'Connecting...', 'Looking for the stream'] : streams ? ['ok', 'Connected', many] : ['half', 'Connected', 'The overlay is not open in OBS'];
+  $('dot').hidden = !GL.relay; $('dot').className = cls; const [b, s] = $('link').children; if (b.textContent !== title) b.textContent = title; if (s.textContent !== small) s.textContent = small;
 }
-const riv = () => ({ type: 'rivalry', champ: $('champ').value, a: $('a').value, b: $('b').value }), drv = () => ({ type: 'driver', champ: $('champ').value, a: $('a').value });
-function fill() { const c = champ($('champ').value); ['a', 'b'].forEach((k, n) => { const s = $(k), was = s.value; s.replaceChildren(...c.drivers.map(d => { const o = el('option', '', 'P' + d.place + '  ' + d.name); o.value = d.id; return o })); s.value = c.drivers.some(d => d.id === was) ? was : (c.drivers[n] || c.drivers[0]).id }); paint() }
+function connect() {
+  linkLine(); if (!GL.relay || !key) return;
+  far = relay('control', key, { up: v => { up = v; if (!v) mayControl = false; linkLine() }, overlays: n => { streams = n; linkLine() },
+    control: ok => { mayControl = ok; refused = !ok; linkLine(); if (ok && unsent) { Object.keys(timers).forEach(stop); unsent = !far.send({ shown: state.shown || [], hide: {} }) } },
+    state: s => { if (unsent) return; state = s; store(); follow() } });
+}
+const now = s => (state.shown || []).find(x => keyOf(x) === keyOf(s)), without = s => (state.shown || []).filter(x => keyOf(x) !== keyOf(s));
+function stop(k) { if (timers[k]) { clearTimeout(timers[k]); delete timers[k]; pending-- } }
+function show(s) {
+  const k = keyOf(s); stop(k); if (s.type) { F.of[s.type].mine = false; keep() }
+  const n = +F.hide || 0;
+  send(without(s).filter(x => place(x) !== place(s)).concat([s]), { [k]: n });   // one overlay a place
+  if (n && !(far && !unsent)) { pending++; timers[k] = setTimeout(() => { delete timers[k]; pending--; if (now(s)) send(without(s)) }, n * 1000) }
+}
+function hide(s) { stop(keyOf(s)); send(without(s)) }
+// ---- live cards: what is filled in is kept in this browser, so publishing again loses nothing
+const FORM = KEY + '-form'; let F = {}; try { F = JSON.parse(localStorage.getItem(FORM)) || {} } catch (e) {}
+F.of = F.of || {}; if (!CARDS[F.tab]) F.tab = 'rivalry';
+const keep = () => { try { localStorage.setItem(FORM, JSON.stringify(F)) } catch (e) {} };
+const option = (v, t) => { const o = el('option', '', t); o.value = v; return o };
+function select(title, list, value, change) { const s = el('select'); s.append(...list.map(x => option(x[0], x[1]))); s.value = value; s.setAttribute('aria-label', title); s.onchange = () => { change(s.value); edited(); form() }; return s }
+const labelled = (t, e) => { const l = el('label', '', t); l.append(e); return l };
+function typed(title, w, k, hint) { const i = el('input'); i.value = w[k] || ''; i.placeholder = hint || ''; i.maxLength = 90; i.oninput = () => { w[k] = i.value; edited(); preview() }; return labelled(title, i) }
+// the choices of a card, made to fit the championship: drivers who are in it, as many as it takes
+function choices(type) {
+  const w = F.of[type] = F.of[type] || {}, k = CARDS[type], c = champ(F.champ); if (!c) return w;
+  F.champ = c.key; w.d = (w.d || []).filter(id => c.drivers.some(d => d.id === id)).slice(0, Math.max(k.max, 1));
+  const least = Math.min(type === 'standings' ? 1 : type === 'whatif' ? Math.max(k.min, w.d.length || 3) : type === 'form' ? w.d.length || 3 : k.min, c.drivers.length);
+  for (const d of c.drivers) if (w.d.length < least && !w.d.includes(d.id)) w.d.push(d.id);
+  if (type === 'standings') w.show = w.show || '5';
+  if (type === 'result') { w.top = w.top || '5'; if (!(+w.round < c.rounds.length)) w.round = String(c.rounds.length - 1) }
+  if (type === 'whatif') { const open = !c.total || c.rounds.length < c.total; w.race = open && w.race !== 'last' ? 'next' : 'last'; w.p = w.p || {}; w.d.forEach((id, i) => { if (w.p[id] === undefined) w.p[id] = String(free(w, i + 1, id)) }) }
+  return w;
+}
+const free = (w, from, but) => { let n = from; while (w.d.some(id => id !== but && +w.p[id] === n)) n++; return n };
+// the driver goes to a place; whoever of the others is there takes the place he left
+function move(w, id, to) { const other = to && w.d.find(x => x !== id && +w.p[x] === to), left = +w.p[id]; w.p[id] = String(to); if (other) w.p[other] = String(left || free(w, to + 1, other)) }
+// another driver in a row: he takes over its place; one who is listed already changes rows
+function change(w, i, id) { const j = w.d.indexOf(id), was = w.d[i]; if (j >= 0) w.d[j] = was; else if (w.p) { w.p[id] = w.p[was]; delete w.p[was] } w.d[i] = id }
+// what is on stream is what a form shows (also when another control page put it there), unless it was changed here since
+const edited = () => { F.of[F.tab].mine = true; keep() };
+function adopt(type) {
+  const s = now({ type }), w = F.of[type] = F.of[type] || {}; if (!s || w.mine || (s.champ && !GL.champs.some(c => c.key === s.champ))) return false;
+  if (JSON.stringify(spec(type)) === JSON.stringify(s)) return false;
+  const { type: t, champ, ...rest } = JSON.parse(JSON.stringify(s)); if (champ) F.champ = champ; Object.assign(w, rest); keep(); return true;
+}
+function follow() { if (adopt(F.tab)) form(); else paint() }
+function spec(type) {
+  const w = choices(type), s = { type }; if (type !== 'text') s.champ = F.champ;
+  if (CARDS[type].min || (type === 'standings' && w.show === 'near')) s.d = [...w.d];
+  if (type === 'standings') s.show = w.show; if (type === 'result') { s.round = w.round; s.top = w.top }
+  if (type === 'whatif') { s.race = w.race; s.p = Object.fromEntries(w.d.map(id => [id, w.p[id]])) }
+  if (type === 'text') { s.title = (w.title || '').trim(); s.say = (w.say || '').trim(); s.line = (w.line || '').trim() } if (type === 'tag') s.line = (w.line || '').trim();
+  return s;
+}
+function wrong(s) {
+  if (s.type === 'text') return s.say ? '' : 'Type the text to show.';
+  if (!GL.champs.length) return 'No championship results published yet.';
+  if (s.d && new Set(s.d).size < s.d.length) return 'The same driver is in twice.';
+  if (s.d && s.d.length < CARDS[s.type].min) return 'This card needs ' + CARDS[s.type].min + ' drivers.';
+  if (s.p) { const p = Object.values(s.p).filter(x => +x); if (new Set(p).size < p.length) return 'Two drivers have the same place.' }
+  return '';
+}
+function form() {
+  const t = F.tab, k = CARDS[t], w = choices(t), c = champ(F.champ), box = $('fields'), held = box.contains(document.activeElement) ? document.activeElement.getAttribute('aria-label') : null; box.replaceChildren(); $('title').textContent = k.name;
+  if (t === 'text') box.append(typed('Small title', w, 'title', 'Race control'), typed('Text', w, 'say', 'Contact at Turn 4 under investigation'), typed('Second line', w, 'line', 'can stay empty'));
+  else if (c) {
+    box.append(labelled('Championship', select('Championship', GL.champs.map(x => [x.key, x.label + ' · ' + x.season]), c.key, v => F.champ = v)));
+    if (t === 'standings') box.append(labelled('Show', select('Show', [['5', 'Top 5'], ['10', 'Top 10'], ['near', 'Around a driver']], w.show, v => w.show = v)));
+    if (t === 'result') box.append(labelled('Race', select('Race', c.rounds.map((r, i) => [String(i), 'Round ' + (i + 1) + ' · ' + r]), w.round, v => w.round = v)), labelled('Show', select('Show', [['3', 'Podium'], ['5', 'Top 5'], ['10', 'Top 10']], w.top, v => w.top = v)));
+    if (t === 'whatif') { const last = ['last', 'Round ' + c.rounds.length + ' again · ' + c.rounds[c.rounds.length - 1]]; box.append(labelled('Race on now', select('Race on now', !c.total || c.rounds.length < c.total ? [['next', 'Round ' + (c.rounds.length + 1) + (c.total ? ' of ' + c.total : '')], last] : [last], w.race, v => w.race = v))) }
+    if (k.min || w.show === 'near') {
+      const all = el('div', 'c-drv'), last = Math.max(c.drivers.length, 20); all.append(el('div', 'c-lab', t === 'whatif' ? 'Drivers and where they are running' : k.max > 1 ? 'Drivers' : 'Driver'));
+      const go = (id, to) => { move(w, id, to); edited(); form(); const s = spec(t); if (now(s) && !wrong(s)) { w.mine = false; keep(); send(state.shown.map(x => keyOf(x) === keyOf(s) ? s : x)) } };
+      w.d.forEach((id, i) => { const r = el('div', 'c-dr'), name = c.drivers.find(d => d.id === id).name; r.append(select('Driver ' + (i + 1), c.drivers.map(d => [d.id, (t === 'whatif' ? '' : 'P' + d.place + '  ') + d.name]), id, v => change(w, i, v)));
+        if (t === 'whatif') { const q = el('div', 'c-step'), at = +w.p[id], up = el('button', '', '▲'), down = el('button', '', '▼'), s = el('select');
+          up.setAttribute('aria-label', name + ' up a place'); down.setAttribute('aria-label', name + ' down a place'); s.setAttribute('aria-label', 'Place of driver ' + (i + 1));
+          s.append(...Array.from({ length: last }, (_, n) => option(String(n + 1), 'P' + (n + 1))), option('0', 'out')); s.value = w.p[id]; s.onchange = () => go(id, +s.value);
+          up.disabled = at === 1; down.disabled = !at || at === last; up.onclick = () => go(id, at ? at - 1 : free(w, 1, id)); down.onclick = () => go(id, at + 1); q.append(up, s, down); r.append(q) }
+        if (w.d.length > k.min && k.max > 1) { const x = el('button', 'c-x', '✕'); x.setAttribute('aria-label', 'Take ' + name + ' out'); x.onclick = () => { if (w.p) delete w.p[id]; w.d.splice(i, 1); edited(); form() }; r.append(x) } all.append(r) });
+      if (w.d.length < Math.min(k.max, c.drivers.length)) { const x = el('button', 'c-add', '+ Driver'); x.onclick = () => { w.d.push(c.drivers.find(d => !w.d.includes(d.id)).id); edited(); form() }; all.append(x) }
+      box.append(all);
+    }
+    if (t === 'tag') box.append(typed('Line under the name', w, 'line', 'empty: championship, points, wins'));
+  }
+  if (held) { const e = [...box.querySelectorAll('[aria-label]')].find(e => e.getAttribute('aria-label') === held); if (e && !e.disabled) e.focus() }
+  preview();
+}
+function preview() {
+  const s = spec(F.tab), bad = wrong(s), m = $('mini'), x = bad ? null : card(s); m.replaceChildren(); m.hidden = !x;
+  if (x) { m.style.width = ''; m.append(x); const w = Math.min($('edit').clientWidth - (wide.matches ? 32 : 0), 640) - 20; if (w > 0) { const z = Math.min(w / x.offsetWidth, wide.matches ? .75 : .52 * Math.max(1, x.offsetWidth / 700)); x.style.transform = 'translate(10px,10px) scale(' + z + ')'; m.style.height = x.offsetHeight * z + 20 + 'px'; m.style.width = x.offsetWidth * z + 20 + 'px' } }
+  $('why').textContent = bad; paint();
+}
+const SPOT = { top_left: 'Top left', top: 'Top centre', top_right: 'Top right', left: 'Left', center: 'Middle', right: 'Right', bottom_left: 'Bottom left', bottom: 'Bottom', bottom_right: 'Bottom right', battle: 'Bottom centre', full: 'Whole screen' };
+function slots() {
+  const list = state.shown || [], spots = ['top_right', 'battle'].concat(list.map(place).filter(p => p && p !== 'top_right' && p !== 'battle')), json = JSON.stringify([spots, list]); if ($('slots').dataset.is === json) return; $('slots').dataset.is = json;
+  $('slots').replaceChildren(...[...new Set(spots)].map(p => { const s = list.find(x => place(x) === p), n = el('div', 'c-slot' + (s ? ' on' : '')), w = el('button', 'c-what'), name = !s ? 'empty' : s.type ? CARDS[s.type].name : GL.overlays.find(o => o.id === s.id).name;
+    w.append(el('small', '', SPOT[p] || p), el('span', '', name)); w.disabled = !s; n.append(w); if (s) { w.onclick = () => s.type ? open(s.type) : view('ready'); const h = el('button', '', 'Hide'); h.setAttribute('aria-label', 'Hide ' + name); h.onclick = () => hide(s); n.append(h) } return n }));
+}
 function paint() {
-  document.querySelectorAll('.o').forEach(n => { const on = isOn({ id: n.dataset.id }), b = n.querySelector('.go'); n.classList.toggle('on', on); b.classList.toggle('on', on); b.textContent = on ? 'Hide' : 'Show' });
-  if (GL.champs.length) { const r = isOn(riv()), d = isOn(drv()); $('riv').classList.toggle('on', r); $('riv').textContent = r ? 'Hide rivalry' : 'Show rivalry'; $('riv').disabled = $('a').value === $('b').value; $('drv').classList.toggle('on', d); $('drv').textContent = d ? 'Hide driver card' : 'Show driver card' }
+  slots();
+  document.querySelectorAll('.o').forEach(n => { const on = !!now({ id: n.dataset.id }); n.classList.toggle('on', on); n.querySelector('.go').setAttribute('aria-pressed', on); n.querySelector('em').textContent = on ? 'Hide' : 'Show' });
+  document.querySelectorAll('#pick button').forEach(b => { b.classList.toggle('on', b.dataset.t === F.tab); b.classList.toggle('live', !!now({ type: b.dataset.t })) });
+  document.querySelectorAll('.c-seg button').forEach(b => { const on = +b.dataset.s === (+F.hide || 0); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) });
+  const s = spec(F.tab), on = now(s), same = on && JSON.stringify(on) === JSON.stringify(s);
+  $('go').textContent = !on ? 'Show on stream' : same ? 'On stream' : 'Update on stream'; $('go').classList.toggle('on', !!same); $('go').disabled = !!same || !!wrong(s); $('hide').disabled = !on;
 }
-$('name').textContent = (GL.name ? GL.name + ' · ' : '') + 'Overlays'; $('msg').textContent = 'Published ' + GL.published;
-$('off').onclick = () => send([]);
-GL.overlays.forEach(o => { const n = el('div', 'o'); n.dataset.id = o.id; const p = el('div', 'pic'), i = el('img'); i.src = o.file + '?t=' + GL.stamp; i.alt = ''; p.append(i);
-  const go = el('button', 'go', 'Show'); go.onclick = () => toggle({ id: o.id }); const cp = el('button', 'link', 'Link'); cp.title = 'Copy a link that always shows only this overlay, for its own OBS source';
+$('go').onclick = () => show(spec(F.tab)); $('hide').onclick = () => hide({ type: F.tab });
+// ---- one part at a time on a phone, all of them side by side on a wide screen
+const wide = matchMedia('(min-width:980px)');
+function view(v) { F.view = document.body.dataset.view = v; keep(); document.querySelectorAll('#nav button').forEach(b => { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-current', b.dataset.v === v) }); if (!wide.matches) scrollTo(0, 0); fit(); preview() }
+function open(t) { F.tab = t; adopt(t); view('edit'); form() }
+document.querySelectorAll('#nav button').forEach(b => b.onclick = () => view(b.dataset.v)); $('back').onclick = () => view('pick');
+[['top_right', 'Top right'], ['battle', 'Bottom centre']].forEach(([p, t]) => { const l = el('div', 'c-pick'); l.append(...Object.keys(CARDS).filter(k => CARDS[k].place === p).map(k => { const b = el('button', '', CARDS[k].name); b.dataset.t = k; b.onclick = () => open(k); return b })); $('pick').append(el('h2', '', t), l) });
+$('pick').append(el('p', 'c-note', 'Tap a card to fill it in. A new card replaces the one in the same place.'));
+document.querySelectorAll('.c-seg').forEach(g => g.append(el('span', '', 'Hide after'), ...[[0, 'Never'], [8, '8 s'], [12, '12 s'], [20, '20 s']].map(([n, t]) => { const b = el('button', '', t); b.dataset.s = n; b.onclick = () => { F.hide = n; keep(); paint() }; return b })));
+$('msg').textContent = 'Published ' + GL.published;
+$('off').onclick = () => { Object.keys(timers).forEach(stop); send([]) };
+GL.overlays.forEach(o => { const n = el('div', 'o'), go = el('button', 'go'), i = el('img'), t = el('span'); n.dataset.id = o.id; i.src = o.file + '?t=' + GL.stamp; i.alt = ''; t.append(el('b', '', o.name), el('em', '', 'Show')); go.append(i, t);
+  go.onclick = () => now({ id: o.id }) ? hide({ id: o.id }) : show({ id: o.id }); const cp = el('button', 'link', 'Copy link'); cp.title = 'A link that always shows only this overlay, for its own OBS source';
   cp.onclick = async () => { const u = new URL('overlay.html#show=' + encodeURIComponent(o.id), location.href).href; try { await navigator.clipboard.writeText(u); $('msg').textContent = 'Link copied: ' + o.name } catch (e) { prompt('Copy this link', u) } };
-  const b = el('div', 'b'); b.append(go, cp); n.append(p, el('b', '', o.name), b); $('list').append(n) });
-if (!GL.overlays.length) $('list').append(el('p', '', 'No overlays published yet: make one in Grid Ledger, Overlays.'));
-if (GL.champs.length) { $('champ').append(...GL.champs.map(c => { const o = el('option', '', c.label + ' · ' + c.season); o.value = c.key; return o })); ['champ', 'a', 'b'].forEach(k => $(k).onchange = k === 'champ' ? fill : paint); $('riv').onclick = () => toggle(riv()); $('drv').onclick = () => toggle(drv()); fill() }
-else ['riv', 'drv', 'champ', 'a', 'b'].forEach(k => $(k).disabled = true);
-const fit = () => { document.querySelector('.pre iframe').style.transform = 'scale(' + $('pre').clientWidth / 1920 + ')' }; addEventListener('resize', fit); fit(); paint();
-addEventListener('storage', () => { state = read(); paint() });
+  n.append(go, cp); $('list').append(n) });
+if (!GL.overlays.length) $('list').append(el('p', 'c-note', 'No overlays published yet: make one in Grid Ledger, Overlays.'));
+const fit = () => { document.querySelector('.pre iframe').style.transform = 'scale(' + $('pre').clientWidth / 1920 + ')' }; addEventListener('resize', () => { fit(); preview() }); adopt(F.tab); form(); view(['pick', 'edit', 'ready', 'stream'].includes(F.view) ? F.view : 'pick'); connect();
+addEventListener('storage', e => { if (e.key !== KEY) return; state = read(); follow() });
+watch(() => !pending);   // not while an overlay waits to be hidden: its timer would be lost
 </script></body></html>
