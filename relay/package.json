@@ -1,0 +1,7 @@
+{
+  "name": "grid-ledger-relay",
+  "private": true,
+  "description": "Passes what the Grid Ledger control page shows on to the overlay on another device.",
+  "scripts": { "deploy": "wrangler deploy" },
+  "devDependencies": { "wrangler": "^4" }
+}
