@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Grid Ledger overlay</title><style>
+html,body{margin:0;background:transparent;overflow:hidden}
+body{width:1920px;height:1080px;font-family:"Segoe UI",Inter,Roboto,sans-serif;color:var(--text);position:relative}
+.it{position:absolute;inset:0;opacity:0;transform:translate(var(--dx,0),var(--dy,0));transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.it.on{opacity:1;transform:none}.it img{position:absolute;inset:0;width:1920px;height:1080px}
+@media (prefers-reduced-motion:reduce){.it{transition:opacity .2s;transform:none}}
+.box{position:absolute;background:color-mix(in srgb,var(--bg) 93%,transparent);border-left:8px solid var(--accent);border-radius:12px;padding:16px 26px 18px;box-sizing:border-box}
+.rival{left:512px;width:1072px;bottom:206px}.card{right:40px;top:40px;width:600px}
+.t{font-weight:700;font-size:19px;letter-spacing:.06em;color:var(--head);text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:6px}
+.t span:last-child{color:var(--muted)}
+.vs{display:grid;grid-template-columns:1fr 190px 1fr;align-items:center}
+.nm{font-weight:800;font-size:40px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r{text-align:right}
+.pl{color:var(--muted);font-size:20px}.sc{text-align:center}.sc b{display:block;font-size:54px;font-weight:800;line-height:1}.sc small{color:var(--muted);font-size:17px}
+.g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px 26px;margin-top:14px}
+.k{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;font-size:24px;font-weight:700;background:var(--panel);border-radius:8px;padding:5px 14px}
+.k i{font-style:normal;font-weight:400;font-size:16px;color:var(--muted)}.k b:last-child{text-align:right}.up{color:var(--accent)}
+.st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.st div{background:var(--panel);border-radius:8px;padding:8px 12px}
+.st b{display:block;font-size:30px;font-weight:800}.st span{font-size:15px;color:var(--muted)}
+.rd{display:flex;gap:6px;margin-top:8px}.rd div{flex:1;background:var(--panel);border-radius:8px;text-align:center;padding:6px 2px;min-width:0}
+.rd b{display:block;font-size:22px}.rd span{font-size:13px;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style></head><body><script src="data.js"></script><script>
+
+const KEY = 'grid-ledger-overlay';
+const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch (e) { return {} } };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e };
+const champ = k => (GL.champs.find(c => c.key === k) || GL.champs[0]);
+const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const short = n => { const p = n.split(' '); return p.length < 2 || p[0].length < 2 ? n : p[0][0] + '. ' + p.slice(1).join(' ') };
+// two drivers of a championship: [label, left, right, 1 left better / -1 right / 0 level]
+function rivalry(c, a, b) {
+  const ahead = f => { let x = 0, y = 0; a[f].forEach((p, i) => { const q = b[f][i]; if (p && q) p < q ? x++ : y++ }); return [x, y] };
+  const cmp = (x, y, low) => x === y ? 0 : ((x < y) === !!low ? 1 : -1);
+  const r = ahead('races'), q = ahead('quali'), av = [avg(a.races.filter(Boolean)), avg(b.races.filter(Boolean))];
+  return { race: r, rows: [
+    ['Points', a.points, b.points, cmp(a.points, b.points)], ['Wins', a.wins, b.wins, cmp(a.wins, b.wins)],
+    ['Podiums', a.pod, b.pod, cmp(a.pod, b.pod)], ['Average finish', av[0].toFixed(1), av[1].toFixed(1), cmp(+av[0].toFixed(1), +av[1].toFixed(1), 1)],
+    ['Ahead in qualifying', q[0], q[1], cmp(q[0], q[1])], ['Rating', a.rating, b.rating, cmp(a.rating, b.rating)]] };
+}
+
+for (const [k, v] of Object.entries(GL.colors)) document.documentElement.style.setProperty('--' + k, v);
+const only = (location.hash.match(/show=([^&]+)/) || location.search.match(/show=([^&]+)/) || [])[1];
+const from = { left: ['-60px', 0], right: ['60px', 0], top: [0, '-50px'], bottom: [0, '50px'] };
+const nodes = {};
+function rivalCard(s) {
+  const c = champ(s.champ), a = c.drivers.find(d => d.id === s.a), b = c.drivers.find(d => d.id === s.b);
+  if (!a || !b || a === b) return null;
+  const m = rivalry(c, a, b), x = el('div', 'box rival'), t = el('div', 't');
+  t.append(el('span', '', 'Rivalry'), el('span', '', c.label + ' · ' + c.season));
+  const vs = el('div', 'vs'), l = el('div'), mid = el('div', 'sc'), r = el('div', 'r');
+  l.append(el('div', 'nm', a.name), el('div', 'pl', 'P' + a.place + ' · ' + a.points + ' pts'));
+  mid.append(el('b', '', m.race[0] + ' – ' + m.race[1]), el('small', '', 'ahead at the flag'));
+  r.append(el('div', 'nm', b.name), el('div', 'pl', 'P' + b.place + ' · ' + b.points + ' pts'));
+  vs.append(l, mid, r);
+  const g = el('div', 'g');
+  m.rows.filter(w => w[0] !== 'Points').concat([['Best finish', 'P' + Math.min(...a.races.filter(Boolean)), 'P' + Math.min(...b.races.filter(Boolean)), Math.sign(Math.min(...b.races.filter(Boolean)) - Math.min(...a.races.filter(Boolean)))]]).slice(0, 6).forEach(w => {
+    const k = el('div', 'k'); k.append(el('b', w[3] > 0 ? 'up' : '', w[1]), el('i', '', w[0]), el('b', w[3] < 0 ? 'up' : '', w[2])); g.append(k) });
+  x.append(t, vs, g); return x;
+}
+function driverCard(s) {
+  const c = champ(s.champ), d = c.drivers.find(d => d.id === s.a); if (!d) return null;
+  const x = el('div', 'box card'), t = el('div', 't'); t.append(el('span', '', c.label), el('span', '', c.season));
+  const st = el('div', 'st');
+  [['P' + d.place, 'championship'], [d.points, 'points'], [d.wins, d.wins === 1 ? 'win' : 'wins'], [d.pod, d.pod === 1 ? 'podium' : 'podiums']].forEach(w => { const q = el('div'); q.append(el('b', '', w[0]), el('span', '', w[1])); st.append(q) });
+  const rd = el('div', 'rd');
+  d.races.forEach((p, i) => { const q = el('div'); q.append(el('b', p === 1 ? 'up' : '', p ? 'P' + p : '–'), el('span', '', c.rounds[i])); rd.append(q) });
+  x.append(t, el('div', 'nm', d.name), el('div', 'pl', 'Rating ' + d.rating + (d.rank ? ' · ' + d.rank : '')), st, rd); return x;
+}
+function make(s) {
+  const n = el('div', 'it'); let side = 'right';
+  if (s.type === 'rivalry' || s.type === 'driver') {
+    const x = s.type === 'rivalry' ? rivalCard(s) : driverCard(s); if (!x) return null; n.append(x); side = s.type === 'rivalry' ? 'bottom' : 'right';
+  } else {
+    const o = GL.overlays.find(o => o.id === s.id); if (!o) return null;
+    const i = el('img'); i.src = o.file + '?t=' + GL.stamp; i.alt = ''; n.append(i); side = o.side;
+  }
+  const [dx, dy] = from[side] || from.bottom; n.style.setProperty('--dx', dx); n.style.setProperty('--dy', dy); return n;
+}
+function draw(state) {
+  const want = only ? [{ id: decodeURIComponent(only) }] : (state.shown || []);
+  const keys = want.map(s => JSON.stringify(s));
+  for (const k in nodes) if (!keys.includes(k)) { const n = nodes[k]; delete nodes[k]; n.classList.remove('on'); setTimeout(() => n.remove(), 500) }
+  want.forEach((s, i) => { if (nodes[keys[i]]) return; const n = make(s); if (!n) return; nodes[keys[i]] = n; document.body.append(n); const im = n.querySelector('img');
+    const go = () => { void n.offsetWidth; n.classList.add('on') };   // no waiting for a frame: OBS may not draw a hidden source
+    im && !im.complete ? im.onload = go : go() });
+}
+let last = '';
+const tick = () => { const s = localStorage.getItem(KEY) || '{}'; if (s !== last) { last = s; draw(read()) } };
+draw(read()); last = localStorage.getItem(KEY) || '{}';
+if (!only) { addEventListener('storage', tick); setInterval(tick, 300); try { new BroadcastChannel(KEY).onmessage = e => { last = JSON.stringify(e.data); draw(e.data) } } catch (e) {} }
+// published again: reload by itself
+setInterval(() => { const s = document.createElement('script'), was = GL.stamp; s.src = 'data.js?t=' + Date.now(); s.onload = () => { s.remove(); if (GL.stamp !== was) location.reload() }; s.onerror = () => s.remove(); document.head.append(s) }, 20000);
+</script></body></html>

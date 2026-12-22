@@ -1,0 +1,70 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Overlay control</title><style>
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 "Segoe UI",Inter,Roboto,sans-serif;padding:14px}
+h1{font-size:18px;margin:0}h2{font-size:12px;letter-spacing:.07em;color:var(--muted);margin:20px 0 8px;text-transform:uppercase}
+.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.top h1{flex:1}
+button,select,input{font:inherit;color:inherit;background:var(--panel);border:1px solid #ffffff22;border-radius:8px;padding:8px 12px;min-width:0}
+button{cursor:pointer;font-weight:600}button:hover{border-color:#ffffff55}:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+button.on{background:var(--accent);color:var(--ink);border-color:var(--accent)}button:disabled{opacity:.45;cursor:default}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.o{background:var(--panel);border:2px solid transparent;border-radius:10px;padding:8px;display:grid;gap:8px}.o.on{border-color:var(--accent)}
+.o .pic{aspect-ratio:16/9;background:#56635c;border-radius:6px;overflow:hidden}.o img{width:100%;height:100%;display:block}
+.o b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.o .b{display:grid;grid-template-columns:1fr auto;gap:6px}.o small button,.link{font-size:12px;font-weight:400;color:var(--muted)}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;align-items:end}.f label{display:grid;gap:3px;font-size:12px;color:var(--muted)}
+.f select,.f input{font-size:15px;color:var(--text);width:100%}
+.pre{position:relative;aspect-ratio:16/9;background:#56635c;border-radius:10px;overflow:hidden;max-width:720px}.pre iframe{border:0;width:1920px;height:1080px;transform-origin:0 0;position:absolute}
+p{color:var(--muted);margin:6px 0}#msg{min-height:1.4em}
+</style></head><body><script src="data.js"></script>
+<div class="top"><h1 id="name"></h1><label>Hide after <select id="auto"><option value="0">never</option><option value="8">8 s</option><option value="12">12 s</option><option value="20">20 s</option></select></label><button id="off">Hide everything</button></div>
+<p id="msg" role="status"></p>
+<h2>Rivalry</h2><div class="f"><label>Championship<select id="champ"></select></label><label>Driver<select id="a"></select></label><label>Against<select id="b"></select></label><button id="riv">Show rivalry</button><button id="drv">Show driver card</button></div>
+<h2>Overlays</h2><div class="list" id="list"></div>
+<h2>On stream now</h2><div class="pre" id="pre"><iframe src="overlay.html" title="What the overlay shows"></iframe></div>
+<script>
+
+const KEY = 'grid-ledger-overlay';
+const read = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {} } catch (e) { return {} } };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e };
+const champ = k => (GL.champs.find(c => c.key === k) || GL.champs[0]);
+const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+const short = n => { const p = n.split(' '); return p.length < 2 || p[0].length < 2 ? n : p[0][0] + '. ' + p.slice(1).join(' ') };
+// two drivers of a championship: [label, left, right, 1 left better / -1 right / 0 level]
+function rivalry(c, a, b) {
+  const ahead = f => { let x = 0, y = 0; a[f].forEach((p, i) => { const q = b[f][i]; if (p && q) p < q ? x++ : y++ }); return [x, y] };
+  const cmp = (x, y, low) => x === y ? 0 : ((x < y) === !!low ? 1 : -1);
+  const r = ahead('races'), q = ahead('quali'), av = [avg(a.races.filter(Boolean)), avg(b.races.filter(Boolean))];
+  return { race: r, rows: [
+    ['Points', a.points, b.points, cmp(a.points, b.points)], ['Wins', a.wins, b.wins, cmp(a.wins, b.wins)],
+    ['Podiums', a.pod, b.pod, cmp(a.pod, b.pod)], ['Average finish', av[0].toFixed(1), av[1].toFixed(1), cmp(+av[0].toFixed(1), +av[1].toFixed(1), 1)],
+    ['Ahead in qualifying', q[0], q[1], cmp(q[0], q[1])], ['Rating', a.rating, b.rating, cmp(a.rating, b.rating)]] };
+}
+
+for (const [k, v] of Object.entries(GL.colors)) document.documentElement.style.setProperty('--' + k, v);
+const $ = id => document.getElementById(id); let ch = null; try { ch = new BroadcastChannel(KEY) } catch (e) {}
+let timers = {}, state = read();
+const same = (x, y) => JSON.stringify(x) === JSON.stringify(y), place = s => s.type === 'rivalry' ? 'battle' : s.type === 'driver' ? 'top_right' : (GL.overlays.find(o => o.id === s.id) || {}).place;
+function send(shown) { state = { shown, at: Date.now() }; try { localStorage.setItem(KEY, JSON.stringify(state)) } catch (e) { $('msg').textContent = 'This browser blocks storage, so the overlay cannot hear this page.' } if (ch) ch.postMessage(state); paint() }
+const isOn = s => (state.shown || []).some(x => same(x, s));
+function toggle(s) {
+  const k = JSON.stringify(s); clearTimeout(timers[k]);
+  if (isOn(s)) return send(state.shown.filter(x => !same(x, s)));
+  send((state.shown || []).filter(x => place(x) !== place(s)).concat([s]));   // one overlay a place
+  const n = +$('auto').value; if (n) timers[k] = setTimeout(() => isOn(s) && send(state.shown.filter(x => !same(x, s))), n * 1000);
+}
+const riv = () => ({ type: 'rivalry', champ: $('champ').value, a: $('a').value, b: $('b').value }), drv = () => ({ type: 'driver', champ: $('champ').value, a: $('a').value });
+function fill() { const c = champ($('champ').value); ['a', 'b'].forEach((k, n) => { const s = $(k), was = s.value; s.replaceChildren(...c.drivers.map(d => { const o = el('option', '', 'P' + d.place + '  ' + d.name); o.value = d.id; return o })); s.value = c.drivers.some(d => d.id === was) ? was : (c.drivers[n] || c.drivers[0]).id }); paint() }
+function paint() {
+  document.querySelectorAll('.o').forEach(n => { const on = isOn({ id: n.dataset.id }), b = n.querySelector('.go'); n.classList.toggle('on', on); b.classList.toggle('on', on); b.textContent = on ? 'Hide' : 'Show' });
+  if (GL.champs.length) { const r = isOn(riv()), d = isOn(drv()); $('riv').classList.toggle('on', r); $('riv').textContent = r ? 'Hide rivalry' : 'Show rivalry'; $('riv').disabled = $('a').value === $('b').value; $('drv').classList.toggle('on', d); $('drv').textContent = d ? 'Hide driver card' : 'Show driver card' }
+}
+$('name').textContent = (GL.name ? GL.name + ' · ' : '') + 'Overlays'; $('msg').textContent = 'Published ' + GL.published;
+$('off').onclick = () => send([]);
+GL.overlays.forEach(o => { const n = el('div', 'o'); n.dataset.id = o.id; const p = el('div', 'pic'), i = el('img'); i.src = o.file + '?t=' + GL.stamp; i.alt = ''; p.append(i);
+  const go = el('button', 'go', 'Show'); go.onclick = () => toggle({ id: o.id }); const cp = el('button', 'link', 'Link'); cp.title = 'Copy a link that always shows only this overlay, for its own OBS source';
+  cp.onclick = async () => { const u = new URL('overlay.html#show=' + encodeURIComponent(o.id), location.href).href; try { await navigator.clipboard.writeText(u); $('msg').textContent = 'Link copied: ' + o.name } catch (e) { prompt('Copy this link', u) } };
+  const b = el('div', 'b'); b.append(go, cp); n.append(p, el('b', '', o.name), b); $('list').append(n) });
+if (!GL.overlays.length) $('list').append(el('p', '', 'No overlays published yet: make one in Grid Ledger, Overlays.'));
+if (GL.champs.length) { $('champ').append(...GL.champs.map(c => { const o = el('option', '', c.label + ' · ' + c.season); o.value = c.key; return o })); ['champ', 'a', 'b'].forEach(k => $(k).onchange = k === 'champ' ? fill : paint); $('riv').onclick = () => toggle(riv()); $('drv').onclick = () => toggle(drv()); fill() }
+else ['riv', 'drv', 'champ', 'a', 'b'].forEach(k => $(k).disabled = true);
+const fit = () => { document.querySelector('.pre iframe').style.transform = 'scale(' + $('pre').clientWidth / 1920 + ')' }; addEventListener('resize', fit); fit(); paint();
+addEventListener('storage', () => { state = read(); paint() });
+</script></body></html>
