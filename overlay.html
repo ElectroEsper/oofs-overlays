@@ -135,7 +135,7 @@ function whatifCard(s) {
   return x;
 }
 function battleCard(s) {
-  const c = champ(s.champ), a = picked(c, s); if (a.length < 3) return null;
+  const c = champ(s.champ), a = picked(c, s); if (a.length < 2) return null;
   const x = box('low', 'The battle', c.label + ' · ' + c.season), g = el('div', 'cols'); g.style.gridTemplateColumns = 'repeat(' + a.length + ',minmax(0,1fr))';
   const rows = [['Wins', d => d.wins], ['Podiums', d => d.pod], ['Avg finish', d => +avg(d.races.filter(Boolean)).toFixed(1), 1], ['Rating', d => d.rating]].map(([t, f, low]) => { const v = a.map(f), best = low ? Math.min(...v) : Math.max(...v); return [t, v, v.every(q => q === v[0]) ? null : best, low] });
   a.forEach((d, i) => { const q = el('div'); q.append(el('div', 'n2', short(d.name)), el('div', 'pl', 'P' + d.place + ' · ' + many(d.points, 'pt')));
@@ -163,7 +163,7 @@ function tagCard(s) {
 function textCard(s) { if (!s.say) return null; const x = box('low', s.title || ''); if (!s.title) x.firstChild.remove(); x.append(el('div', 'say', s.say)); if (s.line) x.append(el('div', 'pl', s.line)); return x }
 // name, place (one overlay a place), how many drivers, and the function that draws it
 const CARDS = {
-  rivalry: { name: 'Rivalry', place: 'battle', min: 2, max: 2, draw: rivalCard }, battle: { name: 'Battle', place: 'battle', min: 3, max: 4, draw: battleCard },
+  rivalry: { name: 'Rivalry', place: 'battle', min: 2, max: 2, draw: rivalCard }, battle: { name: 'Battle', place: 'battle', min: 2, max: 4, draw: battleCard },
   driver: { name: 'Driver', place: 'top_right', min: 1, max: 1, draw: driverCard }, tag: { name: 'Name tag', place: 'battle', min: 1, max: 1, draw: tagCard },
   standings: { name: 'Standings', place: 'top_right', min: 0, max: 0, draw: standingsCard }, whatif: { name: 'If it ends like this', place: 'top_right', min: 2, max: 6, draw: whatifCard },
   form: { name: 'Last five', place: 'top_right', min: 1, max: 4, draw: formCard }, result: { name: 'Past race', place: 'top_right', min: 0, max: 0, draw: resultCard }, text: { name: 'Text', place: 'battle', min: 0, max: 0, draw: textCard }

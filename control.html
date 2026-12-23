@@ -13,7 +13,7 @@ input::placeholder{color:var(--muted);opacity:.75}h2{font-size:13px;font-weight:
 #main{padding:4px 14px 90px}.c-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px}.c-pick button{padding:4px 8px;font-size:15px;line-height:1.15}.c-pick .live::before{content:'';display:inline-block;width:8px;height:8px;border-radius:8px;background:var(--accent);margin-right:8px;vertical-align:1px}
 .c-title{display:flex;align-items:center;gap:10px;margin:0 0 10px}.c-title b{flex:1;font-size:19px}#back{min-height:38px;font-size:14px}
 #fields{display:grid;gap:12px}#fields label,.c-lab{display:grid;gap:6px;font-size:13px;color:var(--muted)}#fields label select,#fields label input{font-size:16px;color:var(--text);width:100%}
-.c-drv{display:grid;gap:7px}.c-dr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}.c-dr>select{width:100%}.c-x{background:none;border-color:transparent;color:var(--muted);width:40px;padding:0}.c-add{justify-self:start}
+.c-drv{display:grid;gap:7px}.c-dr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:7px}.c-dr>select{width:100%}.c-x{background:none;border-color:transparent;color:var(--muted);width:40px;padding:0}.c-add{justify-self:start}.c-chips{display:flex;flex-wrap:wrap;gap:7px}.c-chips button{font-size:15px;padding:0 12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.c-chips .own{border-style:dashed;border-color:#ffffff55}.c-chips .on{border-color:var(--accent);color:var(--accent)}
 .c-step{display:grid;grid-template-columns:42px 50px 42px;background:var(--panel);border:1px solid #ffffff1f;border-radius:10px;overflow:hidden}.c-step>*{border:0;border-radius:0;background:none;min-height:42px;padding:0}.c-step button{color:var(--accent);font-size:14px}.c-step select{text-align:center;text-align-last:center;font-weight:700}
 .mini{position:relative;border-radius:10px;background:#56635c;overflow:hidden;margin:14px auto 0}.mini .box{left:0;right:auto;top:0;bottom:auto;transform-origin:0 0}#why{color:#eac45a;margin:10px 0 0}#why:empty{display:none}
 #act{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,#fff);border-top:1px solid #ffffff1c;padding:10px 14px calc(12px + env(safe-area-inset-bottom));display:grid;gap:9px}
@@ -171,7 +171,7 @@ function whatifCard(s) {
   return x;
 }
 function battleCard(s) {
-  const c = champ(s.champ), a = picked(c, s); if (a.length < 3) return null;
+  const c = champ(s.champ), a = picked(c, s); if (a.length < 2) return null;
   const x = box('low', 'The battle', c.label + ' · ' + c.season), g = el('div', 'cols'); g.style.gridTemplateColumns = 'repeat(' + a.length + ',minmax(0,1fr))';
   const rows = [['Wins', d => d.wins], ['Podiums', d => d.pod], ['Avg finish', d => +avg(d.races.filter(Boolean)).toFixed(1), 1], ['Rating', d => d.rating]].map(([t, f, low]) => { const v = a.map(f), best = low ? Math.min(...v) : Math.max(...v); return [t, v, v.every(q => q === v[0]) ? null : best, low] });
   a.forEach((d, i) => { const q = el('div'); q.append(el('div', 'n2', short(d.name)), el('div', 'pl', 'P' + d.place + ' · ' + many(d.points, 'pt')));
@@ -199,7 +199,7 @@ function tagCard(s) {
 function textCard(s) { if (!s.say) return null; const x = box('low', s.title || ''); if (!s.title) x.firstChild.remove(); x.append(el('div', 'say', s.say)); if (s.line) x.append(el('div', 'pl', s.line)); return x }
 // name, place (one overlay a place), how many drivers, and the function that draws it
 const CARDS = {
-  rivalry: { name: 'Rivalry', place: 'battle', min: 2, max: 2, draw: rivalCard }, battle: { name: 'Battle', place: 'battle', min: 3, max: 4, draw: battleCard },
+  rivalry: { name: 'Rivalry', place: 'battle', min: 2, max: 2, draw: rivalCard }, battle: { name: 'Battle', place: 'battle', min: 2, max: 4, draw: battleCard },
   driver: { name: 'Driver', place: 'top_right', min: 1, max: 1, draw: driverCard }, tag: { name: 'Name tag', place: 'battle', min: 1, max: 1, draw: tagCard },
   standings: { name: 'Standings', place: 'top_right', min: 0, max: 0, draw: standingsCard }, whatif: { name: 'If it ends like this', place: 'top_right', min: 2, max: 6, draw: whatifCard },
   form: { name: 'Last five', place: 'top_right', min: 1, max: 4, draw: formCard }, result: { name: 'Past race', place: 'top_right', min: 0, max: 0, draw: resultCard }, text: { name: 'Text', place: 'battle', min: 0, max: 0, draw: textCard }
@@ -250,7 +250,7 @@ function typed(title, w, k, hint) { const i = el('input'); i.value = w[k] || '';
 function choices(type) {
   const w = F.of[type] = F.of[type] || {}, k = CARDS[type], c = champ(F.champ); if (!c) return w;
   F.champ = c.key; w.d = (w.d || []).filter(id => c.drivers.some(d => d.id === id)).slice(0, Math.max(k.max, 1));
-  const least = Math.min(type === 'standings' ? 1 : type === 'whatif' ? Math.max(k.min, w.d.length || 3) : type === 'form' ? w.d.length || 3 : k.min, c.drivers.length);
+  const least = Math.min(type === 'standings' ? 1 : type === 'whatif' || type === 'battle' ? Math.max(k.min, w.d.length || 3) : type === 'form' ? w.d.length || 3 : k.min, c.drivers.length);
   for (const d of c.drivers) if (w.d.length < least && !w.d.includes(d.id)) w.d.push(d.id);
   if (type === 'standings') w.show = w.show || '5';
   if (type === 'result') { w.top = w.top || '5'; if (!(+w.round < c.rounds.length)) w.round = String(c.rounds.length - 1) }
@@ -270,6 +270,25 @@ function adopt(type) {
   const { type: t, champ, ...rest } = JSON.parse(JSON.stringify(s)); if (champ) F.champ = champ; Object.assign(w, rest); keep(); return true;
 }
 function follow() { if (adopt(F.tab)) form(); else paint() }
+// ready-made texts: tapping one fills the fields in, nothing goes on stream before Show
+const TEXTS = [
+  ['Under investigation', 'Race control', 'Incident under investigation', ''], ['No action', 'Race control', 'No further action', 'Incident reviewed'], ['Penalty', 'Race control', 'Penalty: driver name', ''],
+  ['After the race', 'Race control', 'Incident to be reviewed after the race', ''], ['Starting soon', 'Coming up', 'The race starts soon', ''], ['Final laps', 'Race', 'Final laps', ''],
+  ['Interview', 'Interview', 'Driver name', ''], ['Back soon', 'Technical problem', 'We will be right back', ''], ['Thanks', 'Race over', 'Thanks for watching', '']
+];
+const texts = () => TEXTS.map(([name, title, say, line]) => ({ name, title, say, line })).concat((F.own || []).map(t => ({ ...t, name: t.say, own: true })));
+const sameText = (x, y) => ['title', 'say', 'line'].every(k => (x[k] || '').trim() === (y[k] || '').trim());
+function presets(w) {
+  const all = el('div', 'c-drv'), row = el('div', 'c-chips'), save = el('button', 'c-add'); all.append(el('div', 'c-lab', 'Presets'), row, save); save.id = 'save';
+  row.append(...texts().map(t => { const b = el('button', t.own ? 'own' : '', t.name); b.setAttribute('aria-label', 'Preset ' + t.name); b.onclick = () => { w.title = t.title; w.say = t.say; w.line = t.line; edited(); form() }; return b }));
+  save.onclick = () => { const own = F.own || []; F.own = own.some(t => sameText(t, w)) ? own.filter(t => !sameText(t, w)) : own.concat([{ title: (w.title || '').trim(), say: w.say.trim(), line: (w.line || '').trim() }]); keep(); form() };
+  return all;
+}
+function presetState() {
+  const b = $('save'); if (!b) return; const w = F.of.text || {}, t = texts(), own = t.some(x => x.own && sameText(x, w));
+  b.hidden = !(w.say || '').trim() || (!own && (t.some(x => sameText(x, w)) || (F.own || []).length >= 12)); b.textContent = own ? 'Remove this preset' : 'Save as preset';
+  document.querySelectorAll('.c-chips button').forEach((c, i) => { const on = sameText(t[i], w); c.classList.toggle('on', on); c.setAttribute('aria-pressed', on) });
+}
 function spec(type) {
   const w = choices(type), s = { type }; if (type !== 'text') s.champ = F.champ;
   if (CARDS[type].min || (type === 'standings' && w.show === 'near')) s.d = [...w.d];
@@ -279,7 +298,7 @@ function spec(type) {
   return s;
 }
 function wrong(s) {
-  if (s.type === 'text') return s.say ? '' : 'Type the text to show.';
+  if (s.type === 'text') return !s.say ? 'Type the text to show.' : /driver name/i.test(s.say) ? 'Put the name in place of "driver name".' : '';
   if (!GL.champs.length) return 'No championship results published yet.';
   if (s.d && new Set(s.d).size < s.d.length) return 'The same driver is in twice.';
   if (s.d && s.d.length < CARDS[s.type].min) return 'This card needs ' + CARDS[s.type].min + ' drivers.';
@@ -288,7 +307,7 @@ function wrong(s) {
 }
 function form() {
   const t = F.tab, k = CARDS[t], w = choices(t), c = champ(F.champ), box = $('fields'), held = box.contains(document.activeElement) ? document.activeElement.getAttribute('aria-label') : null; box.replaceChildren(); $('title').textContent = k.name;
-  if (t === 'text') box.append(typed('Small title', w, 'title', 'Race control'), typed('Text', w, 'say', 'Contact at Turn 4 under investigation'), typed('Second line', w, 'line', 'can stay empty'));
+  if (t === 'text') box.append(presets(w), typed('Small title', w, 'title', 'Race control'), typed('Text', w, 'say', 'Contact at Turn 4 under investigation'), typed('Second line', w, 'line', 'can stay empty'));
   else if (c) {
     box.append(labelled('Championship', select('Championship', GL.champs.map(x => [x.key, x.label + ' · ' + x.season]), c.key, v => F.champ = v)));
     if (t === 'standings') box.append(labelled('Show', select('Show', [['5', 'Top 5'], ['10', 'Top 10'], ['near', 'Around a driver']], w.show, v => w.show = v)));
@@ -314,7 +333,7 @@ function form() {
 function preview() {
   const s = spec(F.tab), bad = wrong(s), m = $('mini'), x = bad ? null : card(s); m.replaceChildren(); m.hidden = !x;
   if (x) { m.style.width = ''; m.append(x); const w = Math.min($('edit').clientWidth - (wide.matches ? 32 : 0), 640) - 20; if (w > 0) { const z = Math.min(w / x.offsetWidth, wide.matches ? .75 : .52 * Math.max(1, x.offsetWidth / 700)); x.style.transform = 'translate(10px,10px) scale(' + z + ')'; m.style.height = x.offsetHeight * z + 20 + 'px'; m.style.width = x.offsetWidth * z + 20 + 'px' } }
-  $('why').textContent = bad; paint();
+  presetState(); $('why').textContent = bad; paint();
 }
 const SPOT = { top_left: 'Top left', top: 'Top centre', top_right: 'Top right', left: 'Left', center: 'Middle', right: 'Right', bottom_left: 'Bottom left', bottom: 'Bottom', bottom_right: 'Bottom right', battle: 'Bottom centre', full: 'Whole screen' };
 function slots() {
