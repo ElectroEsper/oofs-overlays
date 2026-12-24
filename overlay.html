@@ -5,7 +5,9 @@ body{width:1920px;height:1080px;font-family:"Segoe UI",Inter,Roboto,sans-serif;c
 .it.on{opacity:1;transform:none}.it img{position:absolute;inset:0;width:1920px;height:1080px}
 @media (prefers-reduced-motion:reduce){.it{transition:opacity .2s;transform:none}}
 .box{position:absolute;font-size:16px;line-height:normal;color:var(--text);background:color-mix(in srgb,var(--bg) 93%,transparent);border-left:8px solid var(--accent);border-radius:12px;padding:16px 26px 18px;box-sizing:border-box}
-.low{left:512px;width:1072px;bottom:206px}.side{right:40px;top:40px;width:600px}
+.low{left:512px;width:1072px;bottom:206px}.side{right:40px;top:40px;width:600px}.corner{right:30px;bottom:40px;width:max-content;min-width:270px;max-width:296px;padding:12px 18px 14px}
+.cr{display:flex;align-items:center;gap:14px}.cr>div:last-child{min-width:0}.cr .big{font-size:64px;font-variant-numeric:tabular-nums}.cr .n2{font-size:21px}.cr .pl{font-size:15px;margin:0}.cr .mic{color:var(--head);display:flex;flex:none}.cr .mic svg{width:32px;height:43px}
+.tick .big{animation:tick .7s cubic-bezier(.2,.9,.3,1.3)}.tick .mic{animation:jinx .6s linear}@keyframes tick{0%{transform:scale(1)}30%{transform:scale(1.7) rotate(-6deg)}100%{transform:none}}@keyframes jinx{20%{transform:rotate(-16deg)}40%{transform:rotate(14deg)}60%{transform:rotate(-10deg)}80%{transform:rotate(6deg)}}@media (prefers-reduced-motion:reduce){.tick *{animation:none!important}}
 .t{font-weight:700;font-size:19px;letter-spacing:.06em;color:var(--head);text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:6px}
 .t span:last-child{color:var(--muted)}
 .vs{display:grid;grid-template-columns:1fr 190px 1fr;align-items:center}
@@ -22,12 +24,12 @@ body{width:1920px;height:1080px;font-family:"Segoe UI",Inter,Roboto,sans-serif;c
 .row .p{color:var(--muted)}.row .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row .v{text-align:right;font-variant-numeric:tabular-nums}
 .row .gp{text-align:right;color:var(--muted);font-weight:400;font-size:19px;font-variant-numeric:tabular-nums}.row.me{box-shadow:inset 4px 0 0 var(--accent)}
 .stand .row{grid-template-columns:48px 1fr 70px 66px}.what .row{grid-template-columns:30px 1fr 58px 70px 60px}.what.noplace .row{grid-template-columns:1fr 58px 70px 60px}
-.chip{background:var(--accent);color:var(--ink);border-radius:6px;padding:1px 0;text-align:center;font-size:20px;font-weight:800}.mv{text-align:right;font-size:19px;color:var(--muted)}.mv.ug{color:#7fe08a}.mv.dn{color:#ff7d7d}
+.chip{background:var(--accent);color:var(--ink);border-radius:6px;padding:1px 0;text-align:center;font-size:20px;font-weight:800}.mv{text-align:right;font-size:19px;color:var(--muted)}.mv.ug{color:var(--up)}.mv.dn{color:var(--dn)}
 .foot{color:var(--muted);font-size:17px;margin-top:10px}
 .cols{display:grid;gap:10px;margin-top:4px}.cols>div{background:var(--panel);border-radius:10px;padding:12px 16px;min-width:0}.n2{font-size:28px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .kv{display:flex;justify-content:space-between;align-items:baseline;font-size:21px;margin-top:4px}.kv i{font-style:normal;color:var(--muted);font-size:18px}
 .form .row,.hd{grid-template-columns:1fr repeat(var(--n),58px);column-gap:6px}.hd{display:grid;padding:0 14px;color:var(--muted);font-size:15px;text-align:center}
-.sq{text-align:center;border-radius:6px;padding:3px 0;font-size:21px;background:#ffffff12}.sq.w{background:var(--accent);color:var(--ink)}.sq.pod{background:color-mix(in srgb,var(--accent) 30%,transparent)}.sq.no{color:var(--muted)}
+.sq{text-align:center;border-radius:6px;padding:3px 0;font-size:21px;background:color-mix(in srgb,var(--text) 7%,transparent)}.sq.w{background:var(--accent);color:var(--ink)}.sq.pod{background:color-mix(in srgb,var(--accent) 30%,transparent)}.sq.no{color:var(--muted)}
 .res .row{grid-template-columns:52px 1fr auto}.res .row.p1{font-size:32px}
 .tag{width:auto;max-width:1072px;padding:12px 26px 14px;display:flex;gap:26px;align-items:center}.tag>div{min-width:0}.big{font-size:52px;font-weight:800;color:var(--accent);line-height:1}
 .say{font-size:38px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
@@ -161,17 +163,30 @@ function tagCard(s) {
   x.append(el('div', 'big', 'P' + d.place), m); return x;
 }
 function textCard(s) { if (!s.say) return null; const x = box('low', s.title || ''); if (!s.title) x.firstChild.remove(); x.append(el('div', 'say', s.say)); if (s.line) x.append(el('div', 'pl', s.line)); return x }
+// the commentator's curse: how often somebody got into trouble just as he was being talked about
+const MIC = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 64" width="48" height="64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="4" width="20" height="34" rx="10"/><path d="M6 28v2a18 18 0 0 0 36 0v-2M24 48v12M14 60h20"/><path d="M27 10l-7 10h8l-7 11" stroke-width="3"/></svg>';
+function curseCard(s) {
+  const n = +s.n || 0, x = box('corner curse', s.title || 'Curse counter'), r = el('div', 'cr'), i = el('span', 'mic'), m = el('div');
+  i.append(document.importNode(new DOMParser().parseFromString(MIC, 'image/svg+xml').documentElement, true)); m.append(el('div', 'pl', s.who ? 'Latest victim' : n ? (n === 1 ? 'victim so far' : 'victims so far') : 'Nobody jinxed yet')); if (s.who) m.append(el('div', 'n2', short(s.who)));
+  r.append(i, el('div', 'big', n), m); x.append(r); return x;
+}
 // name, place (one overlay a place), how many drivers, and the function that draws it
 const CARDS = {
   rivalry: { name: 'Rivalry', place: 'battle', min: 2, max: 2, draw: rivalCard }, battle: { name: 'Battle', place: 'battle', min: 2, max: 4, draw: battleCard },
   driver: { name: 'Driver', place: 'top_right', min: 1, max: 1, draw: driverCard }, tag: { name: 'Name tag', place: 'battle', min: 1, max: 1, draw: tagCard },
   standings: { name: 'Standings', place: 'top_right', min: 0, max: 0, draw: standingsCard }, whatif: { name: 'If it ends like this', place: 'top_right', min: 2, max: 6, draw: whatifCard },
-  form: { name: 'Last five', place: 'top_right', min: 1, max: 4, draw: formCard }, result: { name: 'Past race', place: 'top_right', min: 0, max: 0, draw: resultCard }, text: { name: 'Text', place: 'battle', min: 0, max: 0, draw: textCard }
+  form: { name: 'Last five', place: 'top_right', min: 1, max: 4, draw: formCard }, result: { name: 'Past race', place: 'top_right', min: 0, max: 0, draw: resultCard }, text: { name: 'Text', place: 'battle', min: 0, max: 0, draw: textCard },
+  curse: { name: 'Curse counter', place: 'bottom_right', min: 0, max: 0, stays: true, draw: curseCard }
 };
-const card = s => { const k = CARDS[s.type]; if (!k || (s.type !== 'text' && !GL.champs.length)) return null; return k.draw(s) };
+const card = s => { const k = CARDS[s.type]; if (!k || (s.type !== 'text' && s.type !== 'curse' && !GL.champs.length)) return null; return k.draw(s) };
+// colour sets: which one is worn travels with what is shown, as an entry {type: 'theme', id} that draws nothing
+let worn = '';
+function wear(id) { const t = (GL.themes || []).find(t => t.id === id); worn = t ? id : ''; for (const [k, v] of Object.entries(t ? t.colors : GL.colors)) document.documentElement.style.setProperty('--' + k, v) }
+const themeOf = state => ((state.shown || []).find(s => s.type === 'theme') || {}).id || '';
+const picture = o => ((o.files || {})[worn] || o.file) + '?t=' + GL.stamp;
 const keyOf = s => s.type ? 'card:' + s.type : s.id;
 
-for (const [k, v] of Object.entries(GL.colors)) document.documentElement.style.setProperty('--' + k, v);
+wear('');
 const only = (location.hash.match(/show=([^&]+)/) || location.search.match(/show=([^&]+)/) || [])[1];
 const from = { left: ['-60px', 0], right: ['60px', 0], top: [0, '-50px'], bottom: [0, '50px'] };
 const nodes = {};
@@ -181,17 +196,19 @@ function make(s) {
     const x = card(s); if (!x) return null; n.append(x); side = CARDS[s.type].place === 'battle' ? 'bottom' : 'right';
   } else {
     const o = GL.overlays.find(o => o.id === s.id); if (!o) return null;
-    const i = el('img'); i.src = o.file + '?t=' + GL.stamp; i.alt = ''; n.append(i); side = o.side;
+    const i = el('img'); i.src = picture(o); i.alt = ''; n.append(i); side = o.side;
   }
   const [dx, dy] = from[side] || from.bottom; n.style.setProperty('--dx', dx); n.style.setProperty('--dy', dy); return n;
 }
 function draw(state) {
-  const want = only ? [{ id: decodeURIComponent(only) }] : (state.shown || []);
+  const want = only ? [{ id: decodeURIComponent(only) }] : (state.shown || []).filter(s => s.type !== 'theme'), id = only ? '' : themeOf(state);
+  if (id !== worn) { wear(id);   // the pictures on stream change once the new ones are there
+    for (const k in nodes) { const im = nodes[k].n.querySelector('img'), o = im && GL.overlays.find(o => o.id === k); if (o) { const src = picture(o), next = new Image(); im.dataset.next = src; next.onload = () => { if (im.dataset.next === src) im.src = src }; next.src = src } } }
   const keys = want.map(keyOf), out = k => { const n = nodes[k].n; delete nodes[k]; n.classList.remove('on'); setTimeout(() => n.remove(), 500) };
   for (const k in nodes) if (!keys.includes(k)) out(k);
   want.forEach((s, i) => { const k = keys[i], json = JSON.stringify(s), was = nodes[k]; if (was && was.json === json) return;
     const n = make(s); if (!n) { if (was) out(k); return }
-    if (was) { was.n.replaceChildren(...n.childNodes); was.json = json; return }   // the same card with other choices: changes where it stands
+    if (was) { if (s.type === 'curse' && s.n > JSON.parse(was.json).n) n.firstChild.classList.add('tick'); was.n.replaceChildren(...n.childNodes); was.json = json; return }   // the same card with other choices: changes where it stands
     nodes[k] = { n, json }; document.body.append(n); const im = n.querySelector('img');
     const go = () => { void n.offsetWidth; n.classList.add('on') };   // no waiting for a frame: OBS may not draw a hidden source
     im && !im.complete ? im.onload = go : go() });
