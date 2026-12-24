@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>Overlay control</title><style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.35 "Segoe UI",Inter,Roboto,sans-serif;-webkit-text-size-adjust:100%}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" href="data:,"><title>Overlay control</title><style>*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.35 var(--font);-webkit-text-size-adjust:100%}
 button,select,input{font:inherit;color:inherit;background:var(--panel);border:1px solid color-mix(in srgb,var(--text) 12%,transparent);border-radius:10px;min-height:44px;padding:0 14px;min-width:0;width:auto}
 button{cursor:pointer;font-weight:600;touch-action:manipulation}:focus-visible{outline:2px solid var(--accent);outline-offset:1px}button:disabled{opacity:.45;cursor:default}
 @media (hover:hover){button:hover:enabled,select:hover{border-color:color-mix(in srgb,var(--text) 33%,transparent)}}
@@ -13,7 +13,7 @@ input::placeholder{color:var(--muted);opacity:.75}h2{font-size:13px;font-weight:
 #main{padding:4px 14px 90px}.c-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px}.c-pick button{padding:4px 8px;font-size:15px;line-height:1.15}.c-pick .live::before{content:'';display:inline-block;width:8px;height:8px;border-radius:8px;background:var(--accent);margin-right:8px;vertical-align:1px}
 .c-title{display:flex;align-items:center;gap:10px;margin:0 0 10px}.c-title b{flex:1;font-size:19px}#back{min-height:38px;font-size:14px}
 #fields{display:grid;gap:12px}#fields label,.c-lab{display:grid;gap:6px;font-size:13px;color:var(--muted)}#fields label select,#fields label input{font-size:16px;color:var(--text);width:100%}
-.c-drv{display:grid;gap:7px}.c-dr{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:auto;gap:7px}.c-dr>select{width:100%}.c-x{background:none;border-color:transparent;color:var(--muted);width:40px;padding:0}.c-slot.wide{grid-column:1/-1}.more{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:700}.c-slot .more{min-width:76px;font-size:17px}.c-curse{display:grid;grid-template-columns:auto 1fr auto;gap:8px}.c-curse button{min-height:64px}.c-curse .more{font-size:21px;touch-action:manipulation}#act.stays .c-seg{display:none}.c-add{justify-self:start}.c-chips{display:flex;flex-wrap:wrap;gap:7px}.c-chips button{font-size:15px;padding:0 12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#look h2{margin-top:16px}.c-theme{display:flex;align-items:center;gap:9px}.c-dots{display:flex;gap:3px;padding:5px 6px;border-radius:7px;border:1px solid color-mix(in srgb,var(--text) 25%,transparent)}.c-dots i{width:10px;height:10px;border-radius:10px}.c-chips .own{border-style:dashed;border-color:color-mix(in srgb,var(--text) 33%,transparent)}.c-chips .on{border-color:var(--accent);color:var(--accent)}
+.c-drv{display:grid;gap:7px}.c-dr{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:auto;gap:7px}.c-dr>select{width:100%}.c-x{background:none;border-color:transparent;color:var(--muted);width:40px;padding:0}.c-slot.wide{grid-column:1/-1}.more{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:700}.c-slot .more{min-width:76px;font-size:17px}.c-curse{display:grid;grid-template-columns:auto 1fr auto;gap:8px}.c-curse button{min-height:64px}.c-curse .more{font-size:21px;touch-action:manipulation}#act.stays .c-seg{display:none}.c-add{justify-self:start}.c-chips{display:flex;flex-wrap:wrap;gap:7px}.c-chips button{font-size:15px;padding:0 12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#look h2,#where h2{margin-top:16px}.c-theme{display:flex;align-items:center;gap:9px}.c-dots{display:flex;gap:3px;padding:5px 6px;border-radius:7px;border:1px solid color-mix(in srgb,var(--text) 25%,transparent)}.c-dots i{width:10px;height:10px;border-radius:10px}.c-chips .own{border-style:dashed;border-color:color-mix(in srgb,var(--text) 33%,transparent)}.c-chips .on{border-color:var(--accent);color:var(--accent)}
 .c-step{display:grid;grid-template-columns:42px 50px 42px;background:var(--panel);border:1px solid color-mix(in srgb,var(--text) 12%,transparent);border-radius:10px;overflow:hidden}.c-step>*{border:0;border-radius:0;background:none;min-height:42px;padding:0}.c-step button{color:var(--accent);font-size:14px}.c-step select{text-align:center;text-align-last:center;font-weight:700}
 .mini{position:relative;border-radius:10px;background:#56635c;overflow:hidden;margin:14px auto 0}.mini .box{left:0;right:auto;top:0;bottom:auto;transform-origin:0 0}#why{color:var(--warn);margin:10px 0 0}#why:empty{display:none}
 #act{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,var(--text));border-top:1px solid color-mix(in srgb,var(--text) 11%,transparent);padding:10px 14px calc(12px + env(safe-area-inset-bottom));display:grid;gap:9px}
@@ -31,8 +31,14 @@ body{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(400px,38%);gr
 .c-top{grid-area:top}#pick{grid-area:pick;padding:16px;border-right:1px solid color-mix(in srgb,var(--text) 8%,transparent)}#edit{grid-area:edit;padding:16px;border-right:1px solid color-mix(in srgb,var(--text) 8%,transparent)}#stream{grid-area:stream;padding:16px 16px 0}#slots{grid-area:slots;padding:10px 16px}#ready{grid-area:ready;padding:6px 16px 24px}
 .c-pick{grid-template-columns:1fr}.c-pick button{text-align:left;padding:4px 14px}.c-pick .on{box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent);color:var(--accent)}#pick .c-note,#back,#nav,#ready .c-seg{display:none}#fields,#act{max-width:640px}.mini{margin-left:0}
 #act{position:sticky;background:var(--bg);border:0;padding:12px 0}.link{display:block;opacity:0}.o:hover .link,.link:focus-visible{opacity:1}.list{margin-top:0}}
-.box{position:absolute;font-size:16px;line-height:normal;color:var(--text);background:color-mix(in srgb,var(--bg) 93%,transparent);border-left:8px solid var(--accent);border-radius:12px;padding:16px 26px 18px;box-sizing:border-box}
-.low{left:512px;width:1072px;bottom:206px}.side{right:40px;top:40px;width:600px}.corner{right:30px;bottom:40px;width:max-content;min-width:270px;max-width:296px;padding:12px 18px 14px}
+@font-face{font-family:'GL Barlow';font-weight:400 500;font-display:swap;src:url(fonts/barlow-400.woff2) format('woff2')}
+@font-face{font-family:'GL Barlow Ext';font-weight:400 500;font-display:swap;src:url(fonts/barlow-400-ext.woff2) format('woff2')}
+@font-face{font-family:'GL Barlow';font-weight:600 700;font-display:swap;src:url(fonts/barlow-700.woff2) format('woff2')}
+@font-face{font-family:'GL Barlow Ext';font-weight:600 700;font-display:swap;src:url(fonts/barlow-700-ext.woff2) format('woff2')}
+@font-face{font-family:'GL Barlow';font-weight:800;font-display:swap;src:url(fonts/barlow-800.woff2) format('woff2')}
+@font-face{font-family:'GL Barlow Ext';font-weight:800;font-display:swap;src:url(fonts/barlow-800-ext.woff2) format('woff2')}
+.box{position:absolute;font-size:16px;line-height:normal;color:var(--text);background:color-mix(in srgb,var(--bg) 93%,transparent);border-left:8px solid var(--bar,var(--accent));border-radius:12px;padding:16px 26px 18px;box-sizing:border-box}
+.low{left:512px;width:1072px;bottom:264px}.side{right:40px;top:40px;width:600px}.corner{right:30px;bottom:40px;width:max-content;min-width:270px;max-width:296px;padding:12px 18px 14px}
 .cr{display:flex;align-items:center;gap:14px}.cr>div:last-child{min-width:0}.cr .big{font-size:64px;font-variant-numeric:tabular-nums}.cr .n2{font-size:21px}.cr .pl{font-size:15px;margin:0}.cr .mic{color:var(--head);display:flex;flex:none}.cr .mic svg{width:32px;height:43px}
 .tick .big{animation:tick .7s cubic-bezier(.2,.9,.3,1.3)}.tick .mic{animation:jinx .6s linear}@keyframes tick{0%{transform:scale(1)}30%{transform:scale(1.7) rotate(-6deg)}100%{transform:none}}@keyframes jinx{20%{transform:rotate(-16deg)}40%{transform:rotate(14deg)}60%{transform:rotate(-10deg)}80%{transform:rotate(6deg)}}@media (prefers-reduced-motion:reduce){.tick *{animation:none!important}}
 .t{font-weight:700;font-size:19px;letter-spacing:.06em;color:var(--head);text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:6px}
@@ -40,8 +46,9 @@ body{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(400px,38%);gr
 .vs{display:grid;grid-template-columns:1fr 190px 1fr;align-items:center}
 .nm{font-weight:800;font-size:40px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.r{text-align:right}
 .pl{color:var(--muted);font-size:20px}.sc{text-align:center}.sc b{display:block;font-size:54px;font-weight:800;line-height:1}.sc small{color:var(--muted);font-size:17px}
-.g{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px 26px;margin-top:14px}
-.k{display:grid;grid-template-columns:1fr auto 1fr;align-items:baseline;font-size:24px;font-weight:700;background:var(--panel);border-radius:8px;padding:5px 14px}
+.g{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
+.k{display:grid;grid-template-columns:1fr 1fr;font-size:24px;line-height:1.15;font-weight:700;background:var(--panel);border-radius:8px;padding:5px 12px 6px}.k i{grid-row:2;grid-column:1/-1;text-align:center;white-space:nowrap}
+.box.plain{--accent:var(--text);border-left:0;padding-left:26px}
 .k i{font-style:normal;font-weight:400;font-size:16px;color:var(--muted)}.k b:last-child{text-align:right}.up{color:var(--accent)}
 .st{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}.st div{background:var(--panel);border-radius:8px;padding:8px 12px}
 .st b{display:block;font-size:30px;font-weight:800}.st span{font-size:15px;color:var(--muted)}
@@ -54,7 +61,7 @@ body{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(400px,38%);gr
 .chip{background:var(--accent);color:var(--ink);border-radius:6px;padding:1px 0;text-align:center;font-size:20px;font-weight:800}.mv{text-align:right;font-size:19px;color:var(--muted)}.mv.ug{color:var(--up)}.mv.dn{color:var(--dn)}
 .foot{color:var(--muted);font-size:17px;margin-top:10px}
 .cols{display:grid;gap:10px;margin-top:4px}.cols>div{background:var(--panel);border-radius:10px;padding:12px 16px;min-width:0}.n2{font-size:28px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.kv{display:flex;justify-content:space-between;align-items:baseline;font-size:21px;margin-top:4px}.kv i{font-style:normal;color:var(--muted);font-size:18px}
+.two .kvs{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}.kv{display:flex;justify-content:space-between;align-items:baseline;font-size:21px;margin-top:4px}.kv i{font-style:normal;color:var(--muted);font-size:18px}
 .form .row,.hd{grid-template-columns:1fr repeat(var(--n),58px);column-gap:6px}.hd{display:grid;padding:0 14px;color:var(--muted);font-size:15px;text-align:center}
 .sq{text-align:center;border-radius:6px;padding:3px 0;font-size:21px;background:color-mix(in srgb,var(--text) 7%,transparent)}.sq.w{background:var(--accent);color:var(--ink)}.sq.pod{background:color-mix(in srgb,var(--accent) 30%,transparent)}.sq.no{color:var(--muted)}
 .res .row{grid-template-columns:52px 1fr auto}.res .row.p1{font-size:32px}
@@ -65,7 +72,7 @@ body{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(400px,38%);gr
 <div id="main">
 <section id="pick"></section>
 <section id="edit"><div class="c-title"><b id="title"></b><button id="back">All cards</button></div><div id="fields"></div><div class="mini" id="mini"></div><p id="why" role="status"></p><div id="act"><div class="c-seg"></div><div class="c-go"><button id="go"></button><button id="hide">Hide</button></div></div></section>
-<section id="stream"><h2>On stream now</h2><div class="pre" id="pre"><iframe src="overlay.html#preview" title="What the overlay shows"></iframe></div><div id="look"><h2>Colours on stream</h2><div class="c-chips" id="themes"></div></div></section>
+<section id="stream"><h2>On stream now</h2><div class="pre" id="pre"><iframe src="overlay.html#preview" title="What the overlay shows"></iframe></div><div id="look"><h2>Colours on stream</h2><div class="c-chips" id="themes"></div></div><div id="where"><h2>Bottom cards</h2><div class="c-chips"><button data-low="">Above the battle box</button><button data-low="1">At the bottom</button></div><p class="c-note">At the bottom is for when Broadcast Control's battle box is off.</p></div></section>
 <section id="ready"><h2>Overlays</h2><div class="c-seg"></div><div class="list" id="list"></div><p class="c-note" id="msg" role="status"></p></section>
 </div>
 <div id="nav"><button data-v="pick">Cards</button><button data-v="ready">Overlays</button><button data-v="stream">Stream view</button></div>
@@ -126,7 +133,7 @@ function rivalCard(s) {
   vs.append(l, mid, r);
   const g = el('div', 'g');
   m.rows.filter(w => w[0] !== 'Points').concat([['Best finish', 'P' + Math.min(...a.races.filter(Boolean)), 'P' + Math.min(...b.races.filter(Boolean)), Math.sign(Math.min(...b.races.filter(Boolean)) - Math.min(...a.races.filter(Boolean)))]]).slice(0, 6).forEach(w => {
-    const k = el('div', 'k'); k.append(el('b', w[3] > 0 ? 'up' : '', w[1]), el('i', '', w[0]), el('b', w[3] < 0 ? 'up' : '', w[2])); g.append(k) });
+    const k = el('div', 'k'); k.append(el('b', w[3] > 0 ? 'up' : '', w[1]), el('i', '', w[0].replace('Ahead in qualifying', 'Qualifying')), el('b', w[3] < 0 ? 'up' : '', w[2])); g.append(k) });
   x.append(vs, g); return x;
 }
 function driverCard(s) {
@@ -174,10 +181,10 @@ function whatifCard(s) {
 }
 function battleCard(s) {
   const c = champ(s.champ), a = picked(c, s); if (a.length < 2) return null;
-  const x = box('low', 'The battle', c.label + ' · ' + c.season), g = el('div', 'cols'); g.style.gridTemplateColumns = 'repeat(' + a.length + ',minmax(0,1fr))';
+  const x = box('low', 'The battle', c.label + ' · ' + c.season), g = el('div', 'cols' + (a.length < 4 ? ' two' : '')); g.style.gridTemplateColumns = 'repeat(' + a.length + ',minmax(0,1fr))';
   const rows = [['Wins', d => d.wins], ['Podiums', d => d.pod], ['Avg finish', d => +avg(d.races.filter(Boolean)).toFixed(1), 1], ['Rating', d => d.rating]].map(([t, f, low]) => { const v = a.map(f), best = low ? Math.min(...v) : Math.max(...v); return [t, v, v.every(q => q === v[0]) ? null : best, low] });
-  a.forEach((d, i) => { const q = el('div'); q.append(el('div', 'n2', short(d.name)), el('div', 'pl', 'P' + d.place + ' · ' + many(d.points, 'pt')));
-    rows.forEach(([t, v, best, low]) => { const k = el('div', 'kv'); k.append(el('i', '', t), el('b', v[i] === best ? 'up' : '', low ? v[i].toFixed(1) : v[i])); q.append(k) }); g.append(q) });
+  a.forEach((d, i) => { const q = el('div'), ks = el('div', 'kvs'); q.append(el('div', 'n2', short(d.name)), el('div', 'pl', 'P' + d.place + ' · ' + many(d.points, 'pt')));
+    rows.forEach(([t, v, best, low]) => { const k = el('div', 'kv'); k.append(el('i', '', t), el('b', v[i] === best ? 'up' : '', low ? v[i].toFixed(1) : v[i])); ks.append(k) }); q.append(ks); g.append(q) });
   x.append(g); return x;
 }
 function formCard(s) {
@@ -214,10 +221,16 @@ const CARDS = {
   form: { name: 'Last five', place: 'top_right', min: 1, max: 4, draw: formCard }, result: { name: 'Past race', place: 'top_right', min: 0, max: 0, draw: resultCard }, text: { name: 'Text', place: 'battle', min: 0, max: 0, draw: textCard },
   curse: { name: 'Curse counter', place: 'bottom_right', min: 0, max: 0, stays: true, draw: curseCard }
 };
-const card = s => { const k = CARDS[s.type]; if (!k || (s.type !== 'text' && s.type !== 'curse' && !GL.champs.length)) return null; return k.draw(s) };
+const card = s => { const k = CARDS[s.type]; if (!k || (s.type !== 'text' && s.type !== 'curse' && !GL.champs.length)) return null; const x = k.draw(s); if (x) dress(x, s); return x };
+// a card about one class has that class's colour as its accent, in every colour set
+// (what is about no class, a text or the counter, goes without an accent)
+function dress(x, s) { if (s.type === 'text' || s.type === 'curse') return x.classList.add('plain'); const t = (GL.themes || []).find(t => t.id === worn), a = ((t || GL).cls || {})[champ(s.champ).cls]; if (a) for (const [k, v] of Object.entries(a)) x.style.setProperty('--' + k, v) }
 // colour sets: which one is worn travels with what is shown, as an entry {type: 'theme', id} that draws nothing
 let worn = '';
-function wear(id) { const t = (GL.themes || []).find(t => t.id === id); worn = t ? id : ''; for (const [k, v] of Object.entries(t ? t.colors : GL.colors)) document.documentElement.style.setProperty('--' + k, v) }
+function wear(id) { const t = (GL.themes || []).find(t => t.id === id); worn = t ? id : ''; for (const [k, v] of Object.entries(t ? t.colors : GL.colors)) document.documentElement.style.setProperty('--' + k, v);
+  document.documentElement.style.setProperty('--font', ((t ? t.font : GL.font) === 'barlow' ? "'GL Barlow','GL Barlow Ext'," : '') + '"Segoe UI",Inter,Roboto,sans-serif') }
+// entries that draw nothing: the colour set, and 'low' = the bottom cards go down to where the battle box would be
+const quiet = s => s.type === 'theme' || s.type === 'low', isLow = state => (state.shown || []).some(s => s.type === 'low');
 const themeOf = state => ((state.shown || []).find(s => s.type === 'theme') || {}).id || '';
 const picture = o => ((o.files || {})[worn] || o.file) + '?t=' + GL.stamp;
 const keyOf = s => s.type ? 'card:' + s.type : s.id;
@@ -259,6 +272,21 @@ F.of = F.of || {}; if (!CARDS[F.tab]) F.tab = 'rivalry';
 const keep = () => { try { localStorage.setItem(FORM, JSON.stringify(F)) } catch (e) {} };
 const option = (v, t) => { const o = el('option', '', t); o.value = v; return o };
 function select(title, list, value, change) { const s = el('select'); s.append(...list.map(x => option(x[0], x[1]))); s.value = value; s.setAttribute('aria-label', title); s.onchange = () => { change(s.value); edited(); form() }; return s }
+const optgroup = (name, list) => { const g = el('optgroup'); g.label = name; g.append(...list.map(x => option(x[0], x[1]))); return g };
+// the championships of the series the form is about, one per class
+const mates = c => GL.champs.filter(x => x.series === c.series);
+// every driver of the series, class by class and by name
+function driverSelect(title, c, w, i, plain) {
+  const s = el('select'), all = mates(c), id = w.d[i]; s.setAttribute('aria-label', title);
+  const list = x => [...x.drivers].sort((a, b) => a.name.localeCompare(b.name)).map(d => [x.key + '|' + d.id, d.name + (plain ? '' : ' · P' + d.place)]);
+  s.append(...(all.length > 1 ? all.map(x => optgroup(x.class, list(x))) : list(c).map(x => option(x[0], x[1])))); s.value = c.key + '|' + id;
+  s.onchange = () => { const at = s.value.lastIndexOf('|'), key = s.value.slice(0, at), to = s.value.slice(at + 1);
+    if (key === c.key) change(w, i, to); else {   // the card is about one class: it goes along, with those closest to him in the points
+      const x = GL.champs.find(x => x.key === key), me = x.drivers.find(d => d.id === to), near = x.drivers.filter(d => d !== me).sort((a, b) => Math.abs(a.place - me.place) - Math.abs(b.place - me.place) || a.place - b.place).map(d => d.id);
+      near.length = Math.min(near.length, w.d.length - 1); near.splice(Math.min(i, near.length), 0, to); w.d = near; w.p = {}; F.champ = key }
+    edited(); form() };
+  return s;
+}
 const labelled = (t, e) => { const l = el('label', '', t); l.append(e); return l };
 function typed(title, w, k, hint) { const i = el('input'); i.value = w[k] || ''; i.placeholder = hint || ''; i.maxLength = 90; i.oninput = () => { w[k] = i.value; edited(); preview() }; return labelled(title, i) }
 // the choices of a card, made to fit the championship: drivers who are in it, as many as it takes
@@ -339,14 +367,16 @@ function form() {
   if (t === 'text') box.append(presets(w), typed('Small title', w, 'title', 'Race control'), typed('Text', w, 'say', 'Contact at Turn 4 under investigation'), typed('Second line', w, 'line', 'can stay empty'));
   else if (t === 'curse') box.append(...curseForm(w));
   else if (c) {
-    box.append(labelled('Championship', select('Championship', GL.champs.map(x => [x.key, x.label + ' · ' + x.season]), c.key, v => F.champ = v)));
+    const all = mates(c), series = [...new Set(GL.champs.map(x => x.series))], own = k.min || w.show === 'near';
+    box.append(labelled('Series', select('Series', series.map(x => [x, x + ' · ' + c.season]), c.series, v => { const of = GL.champs.filter(x => x.series === v); F.champ = (of.find(x => x.cls === c.cls) || of[0]).key })));
+    if (!own && all.length > 1) box.append(labelled('Class', select('Class', all.map(x => [x.key, x.class]), c.key, v => F.champ = v)));
     if (t === 'standings') box.append(labelled('Show', select('Show', [['5', 'Top 5'], ['10', 'Top 10'], ['near', 'Around a driver']], w.show, v => w.show = v)));
     if (t === 'result') box.append(labelled('Race', select('Race', c.rounds.map((r, i) => [String(i), 'Round ' + (i + 1) + ' · ' + r]), w.round, v => w.round = v)), labelled('Show', select('Show', [['3', 'Podium'], ['5', 'Top 5'], ['10', 'Top 10']], w.top, v => w.top = v)));
     if (t === 'whatif') { const last = ['last', 'Round ' + c.rounds.length + ' again · ' + c.rounds[c.rounds.length - 1]]; box.append(labelled('Race on now', select('Race on now', !c.total || c.rounds.length < c.total ? [['next', 'Round ' + (c.rounds.length + 1) + (c.total ? ' of ' + c.total : '')], last] : [last], w.race, v => w.race = v))) }
     if (k.min || w.show === 'near') {
-      const all = el('div', 'c-drv'), last = Math.max(c.drivers.length, 20); all.append(el('div', 'c-lab', t === 'whatif' ? 'Drivers and where they are running' : k.max > 1 ? 'Drivers' : 'Driver'));
+      const all = el('div', 'c-drv'), last = Math.max(c.drivers.length, 20); all.append(el('div', 'c-lab', (t === 'whatif' ? 'Drivers and where they are running' : k.max > 1 ? 'Drivers' : 'Driver') + (mates(c).length > 1 ? ' · ' + c.class : '')));
       const go = (id, to) => { move(w, id, to); edited(); form(); const s = spec(t); if (now(s) && !wrong(s)) { w.mine = false; keep(); send(state.shown.map(x => keyOf(x) === keyOf(s) ? s : x)) } };
-      w.d.forEach((id, i) => { const r = el('div', 'c-dr'), name = c.drivers.find(d => d.id === id).name; r.append(select('Driver ' + (i + 1), c.drivers.map(d => [d.id, (t === 'whatif' ? '' : 'P' + d.place + '  ') + d.name]), id, v => change(w, i, v)));
+      w.d.forEach((id, i) => { const r = el('div', 'c-dr'), name = c.drivers.find(d => d.id === id).name; r.append(driverSelect('Driver ' + (i + 1), c, w, i, t === 'whatif'));
         if (t === 'whatif') { const q = el('div', 'c-step'), at = +w.p[id], up = el('button', '', '▲'), down = el('button', '', '▼'), s = el('select');
           up.setAttribute('aria-label', name + ' up a place'); down.setAttribute('aria-label', name + ' down a place'); s.setAttribute('aria-label', 'Place of driver ' + (i + 1));
           s.append(...Array.from({ length: last }, (_, n) => option(String(n + 1), 'P' + (n + 1))), option('0', 'out')); s.value = w.p[id]; s.onchange = () => go(id, +s.value);
@@ -367,13 +397,14 @@ function preview() {
 }
 const SPOT = { top_left: 'Top left', top: 'Top centre', top_right: 'Top right', left: 'Left', center: 'Middle', right: 'Right', bottom_left: 'Bottom left', bottom: 'Bottom', bottom_right: 'Bottom right', battle: 'Bottom centre', full: 'Whole screen' };
 function slots() {
-  const list = (state.shown || []).filter(s => s.type !== 'theme'), spots = ['top_right', 'battle'].concat(list.map(place).filter(p => p && p !== 'top_right' && p !== 'battle')), json = JSON.stringify([spots, list]); if ($('slots').dataset.is === json) return; $('slots').dataset.is = json;
+  const list = (state.shown || []).filter(s => !quiet(s)), spots = ['top_right', 'battle'].concat(list.map(place).filter(p => p && p !== 'top_right' && p !== 'battle')), json = JSON.stringify([spots, list]); if ($('slots').dataset.is === json) return; $('slots').dataset.is = json;
   $('slots').replaceChildren(...[...new Set(spots)].map(p => { const s = list.find(x => place(x) === p), n = el('div', 'c-slot' + (s ? ' on' : '') + (s && s.type === 'curse' ? ' wide' : '')), w = el('button', 'c-what'), name = !s ? 'empty' : s.type === 'curse' ? 'Curses: ' + s.n : s.type ? CARDS[s.type].name : GL.overlays.find(o => o.id === s.id).name;
     w.append(el('small', '', SPOT[p] || p), el('span', '', name)); w.disabled = !s; n.append(w); if (s) { w.onclick = () => s.type ? open(s.type) : view('ready'); if (s.type === 'curse') { const m = el('button', 'more', '+1'); m.setAttribute('aria-label', 'One more curse'); m.onclick = jinx; n.append(m) } const h = el('button', '', 'Hide'); h.setAttribute('aria-label', 'Hide ' + name); h.onclick = () => hide(s); n.append(h) } return n }));
 }
 function paint() {
   if (themeOf(state) !== worn) { wear(themeOf(state)); document.querySelectorAll('.o').forEach(n => n.querySelector('img').src = picture(GL.overlays.find(o => o.id === n.dataset.id))) }
   document.querySelectorAll('#themes button').forEach(b => { const on = b.dataset.theme === worn; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) });
+  document.querySelectorAll('#where button').forEach(b => { const on = !!b.dataset.low === isLow(state); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) });
   slots();
   document.querySelectorAll('.o').forEach(n => { const on = !!now({ id: n.dataset.id }); n.classList.toggle('on', on); n.querySelector('.go').setAttribute('aria-pressed', on); n.querySelector('em').textContent = on ? 'Hide' : 'Show' });
   document.querySelectorAll('#pick button').forEach(b => { b.classList.toggle('on', b.dataset.t === F.tab); b.classList.toggle('live', !!now({ type: b.dataset.t })) });
@@ -391,7 +422,8 @@ document.querySelectorAll('#nav button').forEach(b => b.onclick = () => view(b.d
 $('pick').append(el('p', 'c-note', 'Tap a card to fill it in. A new card replaces the one in the same place.'));
 document.querySelectorAll('.c-seg').forEach(g => g.append(el('span', '', 'Hide after'), ...[[0, 'Never'], [8, '8 s'], [12, '12 s'], [20, '20 s']].map(([n, t]) => { const b = el('button', '', t); b.dataset.s = n; b.onclick = () => { F.hide = n; keep(); paint() }; return b })));
 $('msg').textContent = 'Published ' + GL.published;
-$('off').onclick = () => { Object.keys(timers).forEach(stop); send((state.shown || []).filter(s => s.type === 'theme')) };
+$('off').onclick = () => { Object.keys(timers).forEach(stop); send((state.shown || []).filter(quiet)) };
+document.querySelectorAll('#where button').forEach(b => b.onclick = () => send(without({ type: 'low' }).concat(b.dataset.low ? [{ type: 'low' }] : [])));
 // ---- the colour sets, on stream and here at once
 $('look').hidden = !(GL.themes || []).length;
 $('themes').append(...[{ id: '', name: 'Standard', colors: GL.colors }, ...(GL.themes || [])].map(t => { const b = el('button', 'c-theme'), d = el('span', 'c-dots'); b.dataset.theme = t.id; d.style.background = t.colors.bg;
