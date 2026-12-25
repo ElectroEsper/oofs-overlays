@@ -214,6 +214,9 @@ function layout(state, eye) {
 }
 // ---- what Broadcast Control shows, from OBS itself (its WebSocket server, on the same PC; read only)
 const OBS = KEY + '-obs';
+// the connection inside the overlay's own address (#obs=...), for when the control page is not in the same browser as OBS
+const pack = c => btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(c)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unpack = t => { try { return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))) } catch (e) { return null } };
 const b64 = async t => btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))));
 // on: ready(), closed(why): 'password', 'none' = never answered, 'lost'
 function obsLine(cfg, on) {
@@ -250,11 +253,12 @@ const nodes = {};
 // ---- making room for Broadcast Control: this page asks OBS itself, as it is always there while streaming
 let drawn = {}, eye = null, tap = null, cfg = null, again = 0, said = '', bus = null; const real = !only && location.hash !== '#preview';
 const arrange = () => { for (const [k, v] of Object.entries(layout(only ? {} : drawn, eye))) document.body.style.setProperty(k, v) };
-const tell = s => { said = s || said; if (bus) bus.postMessage({ said, eye }) };
+const tell = s => { said = s || said; if (bus) bus.postMessage({ said, eye, obs: !!window.obsstudio }) };
+const given = () => unpack((location.hash.match(/obs=([\w-]+)/) || [])[1] || '');
 if (!only) try { bus = new BroadcastChannel(OBS); bus.onmessage = ({ data: m }) => {
   if (!real) { if ('eye' in m) { eye = m.eye; arrange() } return }
   if ('cfg' in m) { cfg = m.cfg; again = 0; stopObs(); watchObs(); if (!cfg) tell('setup') } if (m.hello) tell() } } catch (e) {}
-if (real) { try { cfg = JSON.parse(localStorage.getItem(OBS)) } catch (e) {} said = cfg ? '' : 'setup'; if (!cfg && bus) bus.postMessage({ need: true }) } else if (bus) bus.postMessage({ hello: true });
+if (real) { cfg = given(); try { cfg = cfg || JSON.parse(localStorage.getItem(OBS)) } catch (e) {} addEventListener('hashchange', () => { if (given()) { cfg = given(); again = 0; stopObs(); watchObs() } }); said = cfg ? '' : 'setup'; if (!cfg && bus) bus.postMessage({ need: true }) } else if (bus) bus.postMessage({ hello: true });
 function stopObs() { if (tap) tap.close(); tap = null; if (eye) { eye = null; arrange() } }
 function watchObs() {
   if (!real) return; if (!cfg || !has(drawn, 'auto')) { if (tap) { stopObs(); tell(cfg ? 'off' : 'setup') } return } if (tap || Date.now() < again) return;
