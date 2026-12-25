@@ -38,8 +38,8 @@ body{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(400px,38%);gr
 @font-face{font-family:'GL Barlow';font-weight:800;font-display:swap;src:url(fonts/barlow-800.woff2) format('woff2')}
 @font-face{font-family:'GL Barlow Ext';font-weight:800;font-display:swap;src:url(fonts/barlow-800-ext.woff2) format('woff2')}
 .box{position:absolute;font-size:16px;line-height:normal;color:var(--text);background:color-mix(in srgb,var(--bg) 93%,transparent);border-left:8px solid var(--bar,var(--accent));border-radius:12px;padding:16px 26px 18px;box-sizing:border-box}
-.low{left:512px;width:1072px;bottom:264px}.side{right:40px;top:40px;width:600px}.corner{right:30px;bottom:40px;width:max-content;min-width:270px;max-width:296px;padding:12px 18px 14px}
-.cr{display:flex;align-items:center;gap:14px}.cr>div:last-child{min-width:0}.cr .big{font-size:64px;font-variant-numeric:tabular-nums}.cr .n2{font-size:21px}.cr .pl{font-size:15px;margin:0}.cr .mic{color:var(--head);display:flex;flex:none}.cr .mic svg{width:32px;height:43px}
+.low{left:512px;width:1072px;bottom:264px}.side{right:40px;top:134px;width:600px}.corner{right:30px;bottom:40px;width:162px;padding:11px 12px 13px}
+.box.corner{padding-left:14px}.corner .t{font-size:13px;letter-spacing:1px}.cr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px}.cr>div:last-child{min-width:0;width:100%}.cr .big{font-size:52px;font-variant-numeric:tabular-nums}.cr .n2{font-size:19px}.cr .pl{font-size:14px;margin:0}.cr .mic{color:var(--head);display:flex;flex:none}.cr .mic svg{width:32px;height:43px}
 .tick .big{animation:tick .7s cubic-bezier(.2,.9,.3,1.3)}.tick .mic{animation:jinx .6s linear}@keyframes tick{0%{transform:scale(1)}30%{transform:scale(1.7) rotate(-6deg)}100%{transform:none}}@keyframes jinx{20%{transform:rotate(-16deg)}40%{transform:rotate(14deg)}60%{transform:rotate(-10deg)}80%{transform:rotate(6deg)}}@media (prefers-reduced-motion:reduce){.tick *{animation:none!important}}
 .t{font-weight:700;font-size:19px;letter-spacing:.06em;color:var(--head);text-transform:uppercase;display:flex;justify-content:space-between;margin-bottom:6px}
 .t span:last-child{color:var(--muted)}
@@ -64,7 +64,7 @@ body{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(400px,38%);gr
 .two .kvs{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}.kv{display:flex;justify-content:space-between;align-items:baseline;font-size:21px;margin-top:4px}.kv i{font-style:normal;color:var(--muted);font-size:18px}
 .form .row,.hd{grid-template-columns:1fr repeat(var(--n),58px);column-gap:6px}.hd{display:grid;padding:0 14px;color:var(--muted);font-size:15px;text-align:center}
 .sq{text-align:center;border-radius:6px;padding:3px 0;font-size:21px;background:color-mix(in srgb,var(--text) 7%,transparent)}.sq.w{background:var(--accent);color:var(--ink)}.sq.pod{background:color-mix(in srgb,var(--accent) 30%,transparent)}.sq.no{color:var(--muted)}
-.res .row{grid-template-columns:52px 1fr auto}.res .row.p1{font-size:32px}
+.res .row{grid-template-columns:52px 1fr auto}.res>.row.p1{font-size:32px}.ten{display:grid;grid-template-rows:repeat(var(--r),auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:8px}.ten .row{font-size:22px;padding:7px 12px;column-gap:8px;grid-template-columns:42px minmax(0,1fr) auto}.ten .gp{display:none}.tight .row{padding:3px 14px;margin-top:4px;font-size:22px}
 .tag{width:auto;max-width:1072px;padding:12px 26px 14px;display:flex;gap:26px;align-items:center}.tag>div{min-width:0}.big{font-size:52px;font-weight:800;color:var(--accent);line-height:1}
 .say{font-size:38px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
 </style></head><body><script>document.write('<script src="data.js?t=' + Date.now() + '"><\/script>')</script>
@@ -72,7 +72,7 @@ body{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(400px,38%);gr
 <div id="main">
 <section id="pick"></section>
 <section id="edit"><div class="c-title"><b id="title"></b><button id="back">All cards</button></div><div id="fields"></div><div class="mini" id="mini"></div><p id="why" role="status"></p><div id="act"><div class="c-seg"></div><div class="c-go"><button id="go"></button><button id="hide">Hide</button></div></div></section>
-<section id="stream"><h2>On stream now</h2><div class="pre" id="pre"><iframe src="overlay.html#preview" title="What the overlay shows"></iframe></div><div id="look"><h2>Colours on stream</h2><div class="c-chips" id="themes"></div></div><div id="where"><h2>Bottom cards</h2><div class="c-chips"><button data-low="">Above the battle box</button><button data-low="1">At the bottom</button></div><p class="c-note">At the bottom is for when Broadcast Control's battle box is off.</p></div></section>
+<section id="stream"><h2>On stream now</h2><div class="pre" id="pre"><iframe src="overlay.html#preview" title="What the overlay shows"></iframe></div><div id="look"><h2>Colours on stream</h2><div class="c-chips" id="themes"></div></div><div id="where"><h2>Bottom cards</h2><div class="c-chips"><button data-is="low" data-on="">Above the battle box</button><button data-is="low" data-on="1">At the bottom</button></div><p class="c-note">At the bottom is for when Broadcast Control's battle box is off.</p><h2>Timing tower</h2><div class="c-chips"><button data-is="wide" data-on="">Narrow, driver names</button><button data-is="wide" data-on="1">Wide, team names</button></div><p class="c-note">The wide tower pushes the battle box to the right. The bottom cards go along.</p></div></section>
 <section id="ready"><h2>Overlays</h2><div class="c-seg"></div><div class="list" id="list"></div><p class="c-note" id="msg" role="status"></p></section>
 </div>
 <div id="nav"><button data-v="pick">Cards</button><button data-v="ready">Overlays</button><button data-v="stream">Stream view</button></div>
@@ -146,12 +146,14 @@ function driverCard(s) {
   x.append(el('div', 'nm', d.name), el('div', 'pl', 'Rating ' + d.rating + (d.rank ? ' · ' + d.rank : '')), st, rd); return x;
 }
 
+// more than five rows go in two columns, so the card stays above Broadcast Control's track map
+function rows(x, list) { if (list.length < 6) return x.append(...list); const t = el('div', 'ten'); t.style.setProperty('--r', Math.ceil(list.length / 2)); t.append(...list); x.append(t) }
 function standingsCard(s) {
   const c = champ(s.champ), a = c.drivers, x = box('side stand', c.label, c.season), me = s.show === 'near' ? picked(c, s)[0] : null;
   if (s.show === 'near' && !me) return null;
   const n = me ? 5 : +s.show || 5, i = me ? Math.max(0, Math.min(a.indexOf(me) - 2, a.length - n)) : 0, top = me || a[0];
-  a.slice(i, i + n).forEach(d => { const g = me ? d.points - me.points : d.points - a[0].points;
-    x.append(line(d === me ? 'me' : '', [['p', 'P' + d.place], ['n', d.name], ['v', d.points], ['gp', d === top ? '' : g ? (g > 0 ? '+' : '-') + Math.abs(g) : 'level']])) });
+  rows(x, a.slice(i, i + n).map(d => { const g = me ? d.points - me.points : d.points - a[0].points;
+    return line(d === me ? 'me' : '', [['p', 'P' + d.place], ['n', n > 5 ? short(d.name) : d.name], ['v', d.points], ['gp', d === top ? '' : g ? (g > 0 ? '+' : '-') + Math.abs(g) : 'level']]) }));
   return x;
 }
 // Points if a round ends with these places. s.race: 'next' = one more round, 'last' = the latest round again.
@@ -174,7 +176,7 @@ function whatIf(c, s) {
 }
 function whatifCard(s) {
   const c = champ(s.champ), m = whatIf(c, s); if (m.rows.length < 2) return null;
-  const x = box('side what' + (m.top ? '' : ' noplace'), 'If it ends like this', c.label);
+  const x = box('side what' + (m.top ? '' : ' noplace') + (m.rows.length > 4 ? ' tight' : ''), 'If it ends like this', c.label);
   m.rows.forEach((o, i) => x.append(line('', (m.top ? [['p', i + 1]] : []).concat([['n', o.d.name], ['chip', o.place ? 'P' + o.place : 'out'], ['v', o.now.points], ['mv' + (o.move > 0 ? ' ug' : o.move < 0 ? ' dn' : ''), o.move > 0 ? '▲ ' + o.move : o.move < 0 ? '▼ ' + -o.move : '–']]))));
   x.append(el('div', 'foot', 'Points with these places' + (m.drop ? ', worst ' + (m.drop === 1 ? 'round' : m.drop + ' rounds') + ' dropped' : '') + '.' + (c.extra ? ' Bonus points not counted.' : '')));
   return x;
@@ -196,7 +198,8 @@ function formCard(s) {
 }
 function resultCard(s) {
   const c = champ(s.champ), i = Math.min(+s.round || 0, c.rounds.length - 1), x = box('side res', c.rounds[i] + ' · Round ' + (i + 1), c.label);
-  c.drivers.filter(d => d.races[i] && d.races[i] <= (+s.top || 5)).sort((a, b) => a.races[i] - b.races[i]).forEach(d => x.append(line('p' + d.races[i], [['p', 'P' + d.races[i]], ['n', d.name], ['gp', d.quali[i] ? 'qualified P' + d.quali[i] : '']])));
+  const all = c.drivers.filter(d => d.races[i] && d.races[i] <= (+s.top || 5)).sort((a, b) => a.races[i] - b.races[i]);
+  rows(x, all.map(d => line('p' + d.races[i], [['p', 'P' + d.races[i]], ['n', all.length > 5 ? short(d.name) : d.name], ['gp', d.quali[i] ? 'qualified P' + d.quali[i] : '']])));
   return x;
 }
 function tagCard(s) {
@@ -229,8 +232,9 @@ function dress(x, s) { if (s.type === 'text' || s.type === 'curse') return x.cla
 let worn = '';
 function wear(id) { const t = (GL.themes || []).find(t => t.id === id); worn = t ? id : ''; for (const [k, v] of Object.entries(t ? t.colors : GL.colors)) document.documentElement.style.setProperty('--' + k, v);
   document.documentElement.style.setProperty('--font', ((t ? t.font : GL.font) === 'barlow' ? "'GL Barlow','GL Barlow Ext'," : '') + '"Segoe UI",Inter,Roboto,sans-serif') }
-// entries that draw nothing: the colour set, and 'low' = the bottom cards go down to where the battle box would be
-const quiet = s => s.type === 'theme' || s.type === 'low', isLow = state => (state.shown || []).some(s => s.type === 'low');
+// entries that draw nothing: the colour set, 'low' = the bottom cards go down to where the battle box would be, and
+// 'wide' = Broadcast Control's tower is the wide one, with team names, which puts its battle box further right
+const quiet = s => ['theme', 'low', 'wide'].includes(s.type), has = (state, type) => (state.shown || []).some(s => s.type === type);
 const themeOf = state => ((state.shown || []).find(s => s.type === 'theme') || {}).id || '';
 const picture = o => ((o.files || {})[worn] || o.file) + '?t=' + GL.stamp;
 const keyOf = s => s.type ? 'card:' + s.type : s.id;
@@ -404,7 +408,7 @@ function slots() {
 function paint() {
   if (themeOf(state) !== worn) { wear(themeOf(state)); document.querySelectorAll('.o').forEach(n => n.querySelector('img').src = picture(GL.overlays.find(o => o.id === n.dataset.id))) }
   document.querySelectorAll('#themes button').forEach(b => { const on = b.dataset.theme === worn; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) });
-  document.querySelectorAll('#where button').forEach(b => { const on = !!b.dataset.low === isLow(state); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) });
+  document.querySelectorAll('#where button').forEach(b => { const on = !!b.dataset.on === has(state, b.dataset.is); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) });
   slots();
   document.querySelectorAll('.o').forEach(n => { const on = !!now({ id: n.dataset.id }); n.classList.toggle('on', on); n.querySelector('.go').setAttribute('aria-pressed', on); n.querySelector('em').textContent = on ? 'Hide' : 'Show' });
   document.querySelectorAll('#pick button').forEach(b => { b.classList.toggle('on', b.dataset.t === F.tab); b.classList.toggle('live', !!now({ type: b.dataset.t })) });
@@ -423,7 +427,7 @@ $('pick').append(el('p', 'c-note', 'Tap a card to fill it in. A new card replace
 document.querySelectorAll('.c-seg').forEach(g => g.append(el('span', '', 'Hide after'), ...[[0, 'Never'], [8, '8 s'], [12, '12 s'], [20, '20 s']].map(([n, t]) => { const b = el('button', '', t); b.dataset.s = n; b.onclick = () => { F.hide = n; keep(); paint() }; return b })));
 $('msg').textContent = 'Published ' + GL.published;
 $('off').onclick = () => { Object.keys(timers).forEach(stop); send((state.shown || []).filter(quiet)) };
-document.querySelectorAll('#where button').forEach(b => b.onclick = () => send(without({ type: 'low' }).concat(b.dataset.low ? [{ type: 'low' }] : [])));
+document.querySelectorAll('#where button').forEach(b => b.onclick = () => { const s = { type: b.dataset.is }; send(without(s).concat(b.dataset.on ? [s] : [])) });
 // ---- the colour sets, on stream and here at once
 $('look').hidden = !(GL.themes || []).length;
 $('themes').append(...[{ id: '', name: 'Standard', colors: GL.colors }, ...(GL.themes || [])].map(t => { const b = el('button', 'c-theme'), d = el('span', 'c-dots'); b.dataset.theme = t.id; d.style.background = t.colors.bg;

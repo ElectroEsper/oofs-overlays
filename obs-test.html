@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OBS test</title><style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;padding:16px;background:#0d1220;color:#f4f9ff;font:15px/1.45 "Segoe UI",Inter,Roboto,sans-serif;max-width:640px}h1{font-size:20px;margin:0 0 4px}p{margin:6px 0;color:#a5b2c4}
+label{display:block;margin-top:12px;color:#a5b2c4;font-size:14px}input,select,button{display:block;width:100%;min-height:42px;margin-top:4px;padding:6px 12px;font:inherit;color:#f4f9ff;background:#1b212e;border:1px solid #39435a;border-radius:9px}button{margin-top:14px;background:#00ca52;color:#04140a;font-weight:700;border:0;cursor:pointer}button.b{background:#1b212e;color:#f4f9ff;border:1px solid #39435a}:focus-visible{outline:2px solid #00ca52;outline-offset:1px}
+#say{min-height:22px;color:#ffd27a}.big{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}.big div{background:#1b212e;border-radius:10px;padding:10px 14px}.big span{display:block;font-size:13px;color:#a5b2c4}.big b{font-size:24px}.on{color:#00ca52}canvas{width:100%;border-radius:8px;display:block;background:repeating-conic-gradient(#30384a 0 25%,#262d3d 0 50%) 0 0/20px 20px}#info{font-size:13px;overflow-wrap:anywhere}
+</style></head><body><h1>Can OBS see the battle box?</h1><p>On the streaming PC: in OBS, Tools &gt; WebSocket Server Settings, tick "Enable WebSocket server". "Show Connect Info" has the password.</p>
+<form id="f"><label>Port<input id="port" inputmode="numeric" value="4455"></label><label>Password<input id="pw" type="password" autocomplete="off"></label><button>Connect to OBS</button></form>
+<div id="say" role="status"></div>
+<div id="run" hidden><label>Broadcast Control's source<select id="src"></select></label><div class="big"><div><span>Battle box</span><b id="box">...</b></div><div><span>Timing tower</span><b id="tow">...</b></div></div><canvas id="c" width="480" height="270"></canvas><p>Switch the battle box on and off in Broadcast Control. The answer here should follow within a second or two.</p><button class="b" id="copy" type="button">Copy the details</button></div><p id="info"></p>
+<script>
+'use strict';
+const $ = i => document.getElementById(i), W = 480, H = 270; let ws = null, n = 0, wait = {}, turn = 0, took = [], last = '';
+const b64 = async t => { const h = new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t))); return btoa(String.fromCharCode(...h)) };
+const ask = (type, data) => new Promise((ok, no) => { const id = String(++n); wait[id] = [ok, no]; ws.send(JSON.stringify({ op: 6, d: { requestType: type, requestId: id, requestData: data || {} } })) });
+const say = t => $('say').textContent = t;
+// on a 1920 x 1080 stream, right with the narrow and the wide tower: inside the battle box, where there is never anything, and the end of the wide tower
+const BOX = [[700, 1034], [850, 1034], [1000, 1034], [1090, 1034], [1300, 1034], [1500, 1034]], EMPTY = [[1000, 300], [1150, 400], [900, 600], [1200, 700]], TOWER = [[455, 60], [455, 84], [440, 60]];
+$('f').onsubmit = async e => {
+  e.preventDefault(); if (ws) { ws.onclose = null; ws.close() } wait = {}; const mine = ++turn; $('run').hidden = true; say('Connecting...'); let open = false, s;
+  if (!window.crypto || !crypto.subtle) return say('This page cannot work from this address: use the https link or the file itself.');
+  try { s = ws = new WebSocket('ws://127.0.0.1:' + (+$('port').value || 4455)) } catch (x) { return say('This browser does not let the page talk to OBS: ' + x.message) }
+  s.onclose = c => { if (mine !== turn) return; turn++; $('run').hidden = true; say(c.code === 4009 ? 'OBS says the password is wrong.' : open ? 'OBS closed the connection (' + c.code + ').' : 'No answer. Is the WebSocket server on in OBS, on this PC, with this port? If it is, this page is not allowed to reach OBS from here: tell whoever sent you this page.') };
+  s.onmessage = async m => { const { op, d } = JSON.parse(m.data);
+    if (op === 0) { open = true; const id = { rpcVersion: 1, eventSubscriptions: 0 }; if (d.authentication) id.authentication = await b64(await b64($('pw').value + d.authentication.salt) + d.authentication.challenge); s.send(JSON.stringify({ op: 1, d: id })) }
+    if (op === 2) { $('pw').value = ''; start(mine) }
+    if (op === 7 && wait[d.requestId]) { const [ok, no] = wait[d.requestId]; delete wait[d.requestId]; d.requestStatus.result ? ok(d.responseData || {}) : no(new Error(d.requestStatus.comment || 'error ' + d.requestStatus.code)) } };
+};
+async function start(mine) {
+  try { const { inputs } = await ask('GetInputList'), rank = i => (/broadcast|lmu/i.test(i.inputName) ? 0 : 2) + (i.inputKind === 'browser_source' ? 0 : 1);
+    if (!inputs.length) return say('Connected, but OBS has no sources.');
+    $('src').replaceChildren(...inputs.sort((a, b) => rank(a) - rank(b)).map(i => { const o = document.createElement('option'); o.value = o.textContent = i.inputName; return o })); $('run').hidden = false; say('Connected to OBS.');
+  } catch (x) { return say(x.message) }
+  while (mine === turn) { try { await look() } catch (x) { $('box').textContent = $('tow').textContent = '?'; $('box').className = ''; say(x.message) } await new Promise(r => setTimeout(r, 1000)) }
+}
+async function look() {
+  const name = $('src').value, t = performance.now(), { imageData } = await ask('GetSourceScreenshot', { sourceName: name, imageFormat: 'png', imageWidth: W, imageHeight: H }), ms = Math.round(performance.now() - t);
+  const i = new Image(); i.src = imageData; await i.decode(); if (name !== $('src').value) return; const g = $('c').getContext('2d', { willReadFrequently: true }); g.clearRect(0, 0, W, H); g.drawImage(i, 0, 0, W, H);
+  const at = p => [...g.getImageData(Math.round(p[0] / 4), Math.round(p[1] / 4), 1, 1).data], solid = p => at(p)[3] > 127, count = l => l.filter(solid).length;
+  const box = count(BOX), none = count(EMPTY), tow = count(TOWER), shades = BOX.map(p => at(p).join()), empty = EMPTY.map(p => at(p).join());
+  took = took.concat(ms).slice(-20); const clear = none < 2, on = box >= 4;
+  $('box').textContent = !clear ? '?' : on ? 'ON' : 'off'; $('box').className = clear && on ? 'on' : ''; $('tow').textContent = !clear ? '?' : tow >= 2 ? 'wide' : 'narrow or off';
+  say(clear ? 'Connected to OBS.' : 'This source is not see-through where it should be empty. Pick the one with only Broadcast Control in it.');
+  for (const [l, c] of [[BOX, '#00ca52'], [EMPTY, '#ffd27a'], [TOWER, '#5ab4ff']]) { g.strokeStyle = c; l.forEach(p => { g.beginPath(); g.arc(p[0] / 4, p[1] / 4, 3, 0, 7); g.stroke() }) }
+  last = 'box ' + box + '/6, empty ' + none + '/4, tower ' + tow + '/3, picture ' + i.naturalWidth + 'x' + i.naturalHeight + ', ' + Math.round(took.reduce((a, b) => a + b, 0) / took.length) + ' ms'; $('info').textContent = last;
+  last += ' | box ' + shades.join(' ') + ' | empty ' + empty.join(' ') + ' | ' + location.protocol + ' ' + (window.obsstudio ? 'inside OBS ' + window.obsstudio.pluginVersion : 'browser') + ' ' + (navigator.userAgent.match(/Chrome\/\d+/) || ['?'])[0];
+}
+$('copy').onclick = () => { const a = document.createElement('textarea'); a.value = last; document.body.append(a); a.select(); document.execCommand('copy'); a.remove(); $('copy').textContent = 'Copied'; setTimeout(() => $('copy').textContent = 'Copy the details', 1500) };
+</script></body></html>
