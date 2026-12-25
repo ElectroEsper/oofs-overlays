@@ -13,7 +13,8 @@ input::placeholder{color:var(--muted);opacity:.75}h2{font-size:13px;font-weight:
 #main{padding:4px 14px 90px}.c-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px}.c-pick button{padding:4px 8px;font-size:15px;line-height:1.15}.c-pick .live::before{content:'';display:inline-block;width:8px;height:8px;border-radius:8px;background:var(--accent);margin-right:8px;vertical-align:1px}
 .c-title{display:flex;align-items:center;gap:10px;margin:0 0 10px}.c-title b{flex:1;font-size:19px}#back{min-height:38px;font-size:14px}
 #fields{display:grid;gap:12px}#fields label,.c-lab{display:grid;gap:6px;font-size:13px;color:var(--muted)}#fields label select,#fields label input{font-size:16px;color:var(--text);width:100%}
-.c-drv{display:grid;gap:7px}.c-dr{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:auto;gap:7px}.c-dr>select{width:100%}.c-x{background:none;border-color:transparent;color:var(--muted);width:40px;padding:0}.c-slot.wide{grid-column:1/-1}.more{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:700}.c-slot .more{min-width:76px;font-size:17px}.c-curse{display:grid;grid-template-columns:auto 1fr auto;gap:8px}.c-curse button{min-height:64px}.c-curse .more{font-size:21px;touch-action:manipulation}#act.stays .c-seg{display:none}.c-add{justify-self:start}.c-chips{display:flex;flex-wrap:wrap;gap:7px}.c-chips button{font-size:15px;padding:0 12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#look h2,#where h2{margin-top:16px}.c-theme{display:flex;align-items:center;gap:9px}.c-dots{display:flex;gap:3px;padding:5px 6px;border-radius:7px;border:1px solid color-mix(in srgb,var(--text) 25%,transparent)}.c-dots i{width:10px;height:10px;border-radius:10px}.c-chips .own{border-style:dashed;border-color:color-mix(in srgb,var(--text) 33%,transparent)}.c-chips .on{border-color:var(--accent);color:var(--accent)}
+.c-drv{display:grid;gap:7px}.c-dr{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:auto;gap:7px}.c-dr>select{width:100%}.c-x{background:none;border-color:transparent;color:var(--muted);width:40px;padding:0}.c-slot.wide{grid-column:1/-1}.more{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:700}.c-slot .more{min-width:76px;font-size:17px}.c-curse{display:grid;grid-template-columns:auto 1fr auto;gap:8px}.c-curse button{min-height:64px}.c-curse .more{font-size:21px;touch-action:manipulation}#act.stays .c-seg{display:none}.c-add{justify-self:start}.c-chips{display:flex;flex-wrap:wrap;gap:7px}.c-tick{display:flex;align-items:center;gap:10px}.c-tick input{width:22px;min-height:22px;margin:0;flex:none}#obs{display:grid;gap:10px;max-width:460px}#obs[hidden]{display:none}#obs label:not(.c-tick){display:grid;gap:5px;font-size:14px;color:var(--muted)}#obs input:not([type=checkbox]),#obs select{width:100%}#obs button,#set{justify-self:start}#try,#use{min-width:170px}#pickbc:not([hidden]){display:grid;gap:10px}
+.c-chips button{font-size:15px;padding:0 12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#look h2,#where h2{margin-top:16px}.c-theme{display:flex;align-items:center;gap:9px}.c-dots{display:flex;gap:3px;padding:5px 6px;border-radius:7px;border:1px solid color-mix(in srgb,var(--text) 25%,transparent)}.c-dots i{width:10px;height:10px;border-radius:10px}.c-chips .own{border-style:dashed;border-color:color-mix(in srgb,var(--text) 33%,transparent)}.c-chips .on{border-color:var(--accent);color:var(--accent)}
 .c-step{display:grid;grid-template-columns:42px 50px 42px;background:var(--panel);border:1px solid color-mix(in srgb,var(--text) 12%,transparent);border-radius:10px;overflow:hidden}.c-step>*{border:0;border-radius:0;background:none;min-height:42px;padding:0}.c-step button{color:var(--accent);font-size:14px}.c-step select{text-align:center;text-align-last:center;font-weight:700}
 .mini{position:relative;border-radius:10px;background:#56635c;overflow:hidden;margin:14px auto 0}.mini .box{left:0;right:auto;top:0;bottom:auto;transform-origin:0 0}#why{color:var(--warn);margin:10px 0 0}#why:empty{display:none}
 #act{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,var(--text));border-top:1px solid color-mix(in srgb,var(--text) 11%,transparent);padding:10px 14px calc(12px + env(safe-area-inset-bottom));display:grid;gap:9px}
@@ -72,7 +73,11 @@ body{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(400px,38%);gr
 <div id="main">
 <section id="pick"></section>
 <section id="edit"><div class="c-title"><b id="title"></b><button id="back">All cards</button></div><div id="fields"></div><div class="mini" id="mini"></div><p id="why" role="status"></p><div id="act"><div class="c-seg"></div><div class="c-go"><button id="go"></button><button id="hide">Hide</button></div></div></section>
-<section id="stream"><h2>On stream now</h2><div class="pre" id="pre"><iframe src="overlay.html#preview" title="What the overlay shows"></iframe></div><div id="look"><h2>Colours on stream</h2><div class="c-chips" id="themes"></div></div><div id="where"><h2>Bottom cards</h2><div class="c-chips"><button data-is="low" data-on="">Above the battle box</button><button data-is="low" data-on="1">At the bottom</button></div><p class="c-note">At the bottom is for when Broadcast Control's battle box is off.</p><h2>Timing tower</h2><div class="c-chips"><button data-is="wide" data-on="">Narrow, driver names</button><button data-is="wide" data-on="1">Wide, team names</button></div><p class="c-note">The wide tower pushes the battle box to the right. The bottom cards go along.</p></div></section>
+<section id="stream"><h2>On stream now</h2><div class="pre" id="pre"><iframe src="overlay.html#preview" title="What the overlay shows"></iframe></div><div id="look"><h2>Colours on stream</h2><div class="c-chips" id="themes"></div></div><div id="where"><h2>Size</h2><div class="c-chips"><button data-is="size" data-on="s">Small</button><button data-is="size" data-on="">Medium</button><button data-is="size" data-on="l">Large</button></div>
+<h2>Making room for Broadcast Control</h2><div class="c-chips"><button data-is="auto" data-on="1">Automatic</button><button data-is="auto" data-on="">By hand</button></div>
+<div id="auto"><p class="c-note" id="eye" role="status"></p><button id="set">Set up</button><form id="obs" hidden><p class="c-note">In OBS on this PC: Tools &gt; WebSocket Server Settings, tick "Enable WebSocket server". "Show Connect Info" has the password.</p><label>Port<input id="port" inputmode="numeric" value="4455"></label><label>Password<input id="pw" type="password" autocomplete="off"></label><label class="c-tick"><input id="save-pw" type="checkbox">Remember it on this PC, in this browser only</label><button id="try">Connect</button>
+<div id="pickbc" hidden><label>Broadcast Control's source<select id="src"></select></label><button type="button" id="use" class="more">Use this source</button></div><p class="c-note" id="obsay" role="status"></p><button type="button" id="forget">Forget the connection</button></form></div>
+<div id="hand"><h2>Bottom cards</h2><div class="c-chips"><button data-is="low" data-on="">Above the battle box</button><button data-is="low" data-on="1">At the bottom</button></div><p class="c-note">At the bottom is for when Broadcast Control's battle box is off.</p><h2>Timing tower</h2><div class="c-chips"><button data-is="wide" data-on="">Narrow, driver names</button><button data-is="wide" data-on="1">Wide, team names</button></div><p class="c-note">The wide tower pushes the battle box to the right. The bottom cards go along.</p></div></div></section>
 <section id="ready"><h2>Overlays</h2><div class="c-seg"></div><div class="list" id="list"></div><p class="c-note" id="msg" role="status"></p></section>
 </div>
 <div id="nav"><button data-v="pick">Cards</button><button data-v="ready">Overlays</button><button data-v="stream">Stream view</button></div>
@@ -234,7 +239,44 @@ function wear(id) { const t = (GL.themes || []).find(t => t.id === id); worn = t
   document.documentElement.style.setProperty('--font', ((t ? t.font : GL.font) === 'barlow' ? "'GL Barlow','GL Barlow Ext'," : '') + '"Segoe UI",Inter,Roboto,sans-serif') }
 // entries that draw nothing: the colour set, 'low' = the bottom cards go down to where the battle box would be, and
 // 'wide' = Broadcast Control's tower is the wide one, with team names, which puts its battle box further right
-const quiet = s => ['theme', 'low', 'wide'].includes(s.type), has = (state, type) => (state.shown || []).some(s => s.type === type);
+// 'auto' = what OBS shows decides those two; 'size' = how big, v: 's' or 'l' (without it: medium)
+const quiet = s => ['theme', 'low', 'wide', 'auto', 'size'].includes(s.type), has = (state, type) => (state.shown || []).some(s => s.type === type);
+const sizeOf = state => ({ s: .7, l: 1 })[((state.shown || []).find(s => s.type === 'size') || {}).v] || .8;
+// Where things go. eye: what Broadcast Control shows (look()), null = not known: then the bottom cards stay up
+function layout(state, eye) {
+  const auto = has(state, 'auto'), e = auto && eye || {}, k = sizeOf(state), wide = auto && eye ? e.wide : has(state, 'wide');
+  const up = auto ? !eye || e.box || e.one || (e.corner && e.wide && k === 1) : !has(state, 'low');
+  // the bottom cards' middle is 1048 + x: over the battle box, over the single driver, or between the tower and the lap timer
+  const x = e.box ? (wide ? 113 : 0) : e.one || e.panel ? -88 : e.corner ? (wide && k < 1 ? -44 : wide ? 113 : -88) : wide ? 113 : 0;
+  return { '--x': x + 'px', '--y': up ? '0px' : '224px', '--k': k, '--sx': e.gauges ? '-310px' : '0px', '--sk': e.panel ? Math.min(k, .72) : k, '--cy': e.corner ? '-171px' : '0px' };
+}
+// ---- what Broadcast Control shows, from OBS itself (its WebSocket server, on the same PC; read only)
+const OBS = KEY + '-obs';
+const b64 = async t => btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))));
+// on: ready(), closed(why): 'password', 'none' = never answered, 'lost'
+function obsLine(cfg, on) {
+  let ws, n = 0, wait = {}, met = false, over = false; const end = why => { if (over) return; over = true; clearTimeout(slow); Object.values(wait).forEach(w => w[1](new Error('closed'))); try { ws.close() } catch (e) {} on.closed(why) };
+  const slow = setTimeout(() => { if (!met) end('none') }, 6000);
+  try { ws = new WebSocket('ws://127.0.0.1:' + (+cfg.port || 4455)) } catch (e) { setTimeout(() => end('none')); return { ask: () => Promise.reject(e), close() { over = true } } }
+  ws.onclose = c => end(c.code === 4009 ? 'password' : met ? 'lost' : 'none');
+  ws.onmessage = async m => { const { op, d } = JSON.parse(m.data);
+    if (op === 0) { met = true; const id = { rpcVersion: 1, eventSubscriptions: 0 }; if (d.authentication) id.authentication = await b64(await b64(cfg.pw + d.authentication.salt) + d.authentication.challenge); if (!over) ws.send(JSON.stringify({ op: 1, d: id })) }
+    if (op === 2 && !over) on.ready();
+    if (op === 7 && wait[d.requestId]) { const [ok, no] = wait[d.requestId]; delete wait[d.requestId]; d.requestStatus.result ? ok(d.responseData || {}) : no(new Error(d.requestStatus.comment || 'OBS error ' + d.requestStatus.code)) } };
+  return { ask: (type, data) => new Promise((ok, no) => { if (over || ws.readyState !== 1) return no(new Error('closed')); const id = String(++n), t = setTimeout(() => { delete wait[id]; no(new Error('slow')) }, 4000), done = f => v => { clearTimeout(t); f(v) }; wait[id] = [done(ok), done(no)]; ws.send(JSON.stringify({ op: 6, d: { requestType: type, requestId: id, requestData: data || {} } })) }), close() { over = true; clearTimeout(slow); ws.onclose = ws.onmessage = null; ws.close() } };
+}
+let pad = null;
+// a small see-through picture of Broadcast Control's source, and whether it is there at a few points of a 1920 x 1080 stream
+async function look(line, src) {
+  const { imageData } = await line.ask('GetSourceScreenshot', { sourceName: src, imageFormat: 'png', imageWidth: 480, imageHeight: 270 }), i = new Image(); i.src = imageData; await i.decode();
+  pad = pad || Object.assign(el('canvas'), { width: 480, height: 270 }).getContext('2d', { willReadFrequently: true }); pad.clearRect(0, 0, 480, 270); pad.drawImage(i, 0, 0, 480, 270); const px = pad.getImageData(0, 0, 480, 270).data;
+  const a = (x, y) => px[(Math.round(y / 4) * 480 + Math.round(x / 4)) * 4 + 3], all = (min, ...p) => p.every(q => a(...q) > min), none = (...p) => p.every(q => a(...q) < 12);
+  if (![[600, 1070], [960, 1070], [1400, 1070], [1908, 700], [1908, 1000]].some(q => a(...q) < 128)) return null;   // nothing is ever there: another source, with the game in it
+  const mid = all(127, [850, 1034], [1000, 1034], [1090, 1034]), sides = all(127, [700, 1034], [1300, 1034]);
+  return { box: mid && sides, one: mid && !sides, corner: all(127, [1760, 1034], [1810, 1034], [1866, 1034], [1810, 888]), wide: all(127, [455, 60], [440, 60], [455, 76]),
+    panel: all(127, [1000, 152], [520, 300], [1000, 236], [1400, 300], [1400, 700], [520, 700]),
+    gauges: all(20, [1699, 196], [1764, 300], [1742, 700], [1697, 764]) && none([1740, 196], [1800, 300], [1780, 700], [1660, 196 + 604]) };
+}
 const themeOf = state => ((state.shown || []).find(s => s.type === 'theme') || {}).id || '';
 const picture = o => ((o.files || {})[worn] || o.file) + '?t=' + GL.stamp;
 const keyOf = s => s.type ? 'card:' + s.type : s.id;
@@ -408,7 +450,8 @@ function slots() {
 function paint() {
   if (themeOf(state) !== worn) { wear(themeOf(state)); document.querySelectorAll('.o').forEach(n => n.querySelector('img').src = picture(GL.overlays.find(o => o.id === n.dataset.id))) }
   document.querySelectorAll('#themes button').forEach(b => { const on = b.dataset.theme === worn; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) });
-  document.querySelectorAll('#where button').forEach(b => { const on = !!b.dataset.on === has(state, b.dataset.is); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) });
+  document.querySelectorAll('#where [data-is]').forEach(b => { const s = now({ type: b.dataset.is }), on = b.dataset.on === (s ? s.v || '1' : ''); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) });
+  eyeLine();
   slots();
   document.querySelectorAll('.o').forEach(n => { const on = !!now({ id: n.dataset.id }); n.classList.toggle('on', on); n.querySelector('.go').setAttribute('aria-pressed', on); n.querySelector('em').textContent = on ? 'Hide' : 'Show' });
   document.querySelectorAll('#pick button').forEach(b => { b.classList.toggle('on', b.dataset.t === F.tab); b.classList.toggle('live', !!now({ type: b.dataset.t })) });
@@ -427,7 +470,23 @@ $('pick').append(el('p', 'c-note', 'Tap a card to fill it in. A new card replace
 document.querySelectorAll('.c-seg').forEach(g => g.append(el('span', '', 'Hide after'), ...[[0, 'Never'], [8, '8 s'], [12, '12 s'], [20, '20 s']].map(([n, t]) => { const b = el('button', '', t); b.dataset.s = n; b.onclick = () => { F.hide = n; keep(); paint() }; return b })));
 $('msg').textContent = 'Published ' + GL.published;
 $('off').onclick = () => { Object.keys(timers).forEach(stop); send((state.shown || []).filter(quiet)) };
-document.querySelectorAll('#where button').forEach(b => b.onclick = () => { const s = { type: b.dataset.is }; send(without(s).concat(b.dataset.on ? [s] : [])) });
+document.querySelectorAll('#where [data-is]').forEach(b => b.onclick = () => { const s = { type: b.dataset.is }; if (s.type === 'size') s.v = b.dataset.on; send(without(s).concat(b.dataset.on ? [s] : [])) });
+// ---- the connection to OBS: typed here, used by the overlay page in the same OBS
+let heard = null, memo = null, tryer = null, bus = null; const SEES = { box: 'battle box', one: 'single driver', corner: 'lap timer', gauges: 'onboard gauges', panel: 'full panel', wide: 'wide tower' };
+function eyeLine() {
+  const auto = has(state, 'auto'), h = heard && Date.now() - heard.at < 1e9 ? heard : null, see = h && h.eye ? Object.keys(SEES).filter(k => h.eye[k]).map(k => SEES[k]) : []; $('auto').hidden = !auto; $('hand').hidden = auto;
+  const t = !h ? 'The overlay in OBS does this on the streaming PC. Set it up once there, on this page as a dock in OBS. Until then the bottom cards stay up.' : { ok: 'Connected to OBS. Broadcast Control shows: ' + (see.join(', ') || 'nothing in the way') + '.', setup: 'Not set up on this PC yet. Until then the bottom cards stay up.', password: 'OBS says the password is wrong. Set it up again.', none: 'OBS does not answer. Is its WebSocket server on? Trying again...', lost: 'Lost OBS. Trying again...', source: 'That source is not there, or has more in it than Broadcast Control. Set it up again.' }[h.said] || 'Connecting to OBS...';
+  if ($('eye').textContent !== t) $('eye').textContent = t; $('set').hidden = !$('obs').hidden; const saved = localStorage.getItem(OBS); $('forget').hidden = !saved && !memo;
+}
+try { bus = new BroadcastChannel(OBS); bus.onmessage = ({ data: m }) => { if ('said' in m) { heard = { ...m, at: Date.now() }; eyeLine() } if (m.need && memo) bus.postMessage({ cfg: memo }) }; bus.postMessage({ hello: true }) } catch (e) {}
+const leave = () => { if (tryer) tryer.close(); tryer = null; $('pickbc').hidden = true };
+$('set').onclick = () => { $('obs').hidden = false; eyeLine(); $('pw').focus() };
+$('obs').onsubmit = e => { e.preventDefault(); leave(); if (!window.crypto || !crypto.subtle) return $('obsay').textContent = 'Not possible from this address: use the https link, or the files themselves.'; $('obsay').textContent = 'Connecting...'; const c = { port: +$('port').value || 4455, pw: $('pw').value };
+  const mine = tryer = obsLine(c, { closed: why => { if (tryer !== mine) return; leave(); $('obsay').textContent = why === 'password' ? 'OBS says the password is wrong.' : why === 'lost' ? 'OBS closed the connection.' : 'No answer. This works only on the PC where OBS runs, with its WebSocket server on and this port.' },
+    ready: async () => { try { const { inputs } = await mine.ask('GetInputList'), rank = i => (/broadcast|lmu/i.test(i.inputName) ? 0 : 2) + (i.inputKind === 'browser_source' ? 0 : 1); $('src').replaceChildren(...inputs.sort((a, b) => rank(a) - rank(b)).map(i => option(i.inputName, i.inputName))); $('pickbc').hidden = !inputs.length; $('obsay').textContent = inputs.length ? 'Connected. Pick the source with only Broadcast Control in it.' : 'Connected, but OBS has no sources.' } catch (x) { $('obsay').textContent = x.message } } });
+  $('use').onclick = async () => { let e; try { e = await look(mine, $('src').value) } catch (x) { return $('obsay').textContent = x.message } if (!e) return $('obsay').textContent = 'This source is not see-through where it should be empty. Pick the one with only Broadcast Control in it.';
+    memo = { ...c, src: $('src').value }; try { if ($('save-pw').checked) localStorage.setItem(OBS, JSON.stringify(memo)); else localStorage.removeItem(OBS) } catch (x) {} if (bus) bus.postMessage({ cfg: memo }); leave(); $('pw').value = ''; $('obsay').textContent = ''; $('obs').hidden = true; eyeLine() } };
+$('forget').onclick = () => { leave(); memo = null; localStorage.removeItem(OBS); if (bus) bus.postMessage({ cfg: null }); $('obsay').textContent = 'Forgotten.'; eyeLine() };
 // ---- the colour sets, on stream and here at once
 $('look').hidden = !(GL.themes || []).length;
 $('themes').append(...[{ id: '', name: 'Standard', colors: GL.colors }, ...(GL.themes || [])].map(t => { const b = el('button', 'c-theme'), d = el('span', 'c-dots'); b.dataset.theme = t.id; d.style.background = t.colors.bg;
