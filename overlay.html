@@ -1,7 +1,8 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="data:,"><title>Grid Ledger overlay</title><style>
 html,body{margin:0;background:transparent;overflow:hidden}
 body{width:1920px;height:1080px;font-family:var(--font);color:var(--text);position:relative}
-.low,.side,.corner,.pic img{transition:transform .5s ease}.low{transform:translate(var(--x,0),var(--y,0)) scale(var(--k,.8));transform-origin:536px 100%}
+.low,.side,.corner,.pic img{transition:transform .35s ease}.low{transform:translate(var(--x,0),var(--y,0)) scale(var(--k,.8));transform-origin:536px 100%}
+.it .small{left:1048px;transform:translate(calc(-50% + var(--x,0px)),var(--y,0)) scale(var(--k,.8));transform-origin:50% 100%}
 .side{transform:translateX(var(--sx,0)) scale(var(--sk,.8));transform-origin:100% 0}.corner{transform:translateY(var(--cy,0))}
 .pic img{transform:translate(var(--mx,0),var(--my,0)) scale(min(var(--fit,1),var(--mk,var(--k,.8))))}.lowpic{--mx:var(--x);--my:var(--y)}.sidepic{--mx:var(--sx);--mk:var(--sk,.8)}.cornerpic{--my:var(--cy)}
 .it{position:absolute;inset:0;opacity:0;transform:translate(var(--dx,0),var(--dy,0));transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
@@ -41,7 +42,7 @@ body{width:1920px;height:1080px;font-family:var(--font);color:var(--text);positi
 .form .row,.hd{grid-template-columns:1fr repeat(var(--n),58px);column-gap:6px}.hd{display:grid;padding:0 14px;color:var(--muted);font-size:15px;text-align:center}
 .sq{text-align:center;border-radius:6px;padding:3px 0;font-size:21px;background:color-mix(in srgb,var(--text) 7%,transparent)}.sq.w{background:var(--accent);color:var(--ink)}.sq.pod{background:color-mix(in srgb,var(--accent) 30%,transparent)}.sq.no{color:var(--muted)}
 .res .row{grid-template-columns:52px 1fr auto}.res>.row.p1{font-size:32px}.ten{display:grid;grid-template-rows:repeat(var(--r),auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:8px}.ten .row{font-size:22px;padding:7px 12px;column-gap:8px;grid-template-columns:42px minmax(0,1fr) auto}.ten .gp{display:none}.tight .row{padding:3px 14px;margin-top:4px;font-size:22px}
-.tag{width:auto;max-width:1072px;padding:12px 26px 14px;display:flex;gap:26px;align-items:center}.tag>div{min-width:0}.big{font-size:52px;font-weight:800;color:var(--accent);line-height:1}
+.small{width:max-content;max-width:1072px}.tag{padding:12px 26px 14px;display:flex;gap:26px;align-items:center}.tag>div{min-width:0}.big{font-size:52px;font-weight:800;color:var(--accent);line-height:1}
 .say{font-size:38px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
 </style></head><body><script>document.write('<script src="data.js?t=' + Date.now() + '"><\/script>')</script><script>
 
@@ -171,11 +172,11 @@ function resultCard(s) {
 }
 function tagCard(s) {
   const c = champ(s.champ), [d] = picked(c, s); if (!d) return null;
-  const x = el('div', 'box low tag'), m = el('div');
+  const x = el('div', 'box low small tag'), m = el('div');
   m.append(el('div', 'nm', d.name), el('div', 'pl', s.line || c.label + ' · ' + many(d.points, 'pt') + (d.wins ? ' · ' + many(d.wins, 'win') : '') + (d.pod ? ' · ' + many(d.pod, 'podium') : '')));
   x.append(el('div', 'big', 'P' + d.place), m); return x;
 }
-function textCard(s) { if (!s.say) return null; const x = box('low', s.title || ''); if (!s.title) x.firstChild.remove(); x.append(el('div', 'say', s.say)); if (s.line) x.append(el('div', 'pl', s.line)); return x }
+function textCard(s) { if (!s.say) return null; const x = box('low small', s.title || ''); if (!s.title) x.firstChild.remove(); x.append(el('div', 'say', s.say)); if (s.line) x.append(el('div', 'pl', s.line)); return x }
 // the commentator's curse: how often somebody got into trouble just as he was being talked about
 const MIC = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 64" width="48" height="64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="4" width="20" height="34" rx="10"/><path d="M6 28v2a18 18 0 0 0 36 0v-2M24 48v12M14 60h20"/><path d="M27 10l-7 10h8l-7 11" stroke-width="3"/></svg>';
 function curseCard(s) {
@@ -202,7 +203,8 @@ function wear(id) { const t = (GL.themes || []).find(t => t.id === id); worn = t
 // entries that draw nothing: the colour set, 'low' = the bottom cards go down to where the battle box would be, and
 // 'wide' = Broadcast Control's tower is the wide one, with team names, which puts its battle box further right
 // 'auto' = what OBS shows decides those two; 'size' = how big, v: 's' or 'l' (without it: medium)
-const quiet = s => ['theme', 'low', 'wide', 'auto', 'size'].includes(s.type), has = (state, type) => (state.shown || []).some(s => s.type === type);
+// 'ready' = the broadcaster's prepared cards, so every control page has the same list
+const quiet = s => ['theme', 'low', 'wide', 'auto', 'size', 'ready'].includes(s.type), has = (state, type) => (state.shown || []).some(s => s.type === type);
 const sizeOf = state => ({ s: .7, l: 1 })[((state.shown || []).find(s => s.type === 'size') || {}).v] || .8;
 // Where things go. eye: what Broadcast Control shows (look()), null = not known: then the bottom cards stay up
 function layout(state, eye) {
@@ -210,7 +212,7 @@ function layout(state, eye) {
   const up = auto ? !eye || e.box || e.one || (e.corner && e.wide && k === 1) : !has(state, 'low');
   // the bottom cards' middle is 1048 + x: over the battle box, over the single driver, or between the tower and the lap timer
   const x = e.box ? (wide ? 113 : 0) : e.one || e.panel ? -88 : e.corner ? (wide && k < 1 ? -44 : wide ? 113 : -88) : wide ? 113 : 0;
-  return { '--x': x + 'px', '--y': up ? '0px' : '224px', '--k': k, '--sx': e.gauges ? '-310px' : '0px', '--sk': e.panel ? Math.min(k, .72) : k, '--cy': e.corner ? '-171px' : '0px' };
+  return { '--x': x + 'px', '--y': up ? '0px' : '224px', '--k': k, '--sx': e.gauges ? '-310px' : '0px', '--sk': e.panel ? Math.min(k, .72) : k, '--cy': e.corner ? (e.target ? '-206px' : '-171px') : '0px' };   // above the lap timer, which is higher with a target time
 }
 // ---- what Broadcast Control shows, from OBS itself (its WebSocket server, on the same PC; read only)
 const OBS = KEY + '-obs';
@@ -236,11 +238,14 @@ async function look(line, src) {
   const { imageData } = await line.ask('GetSourceScreenshot', { sourceName: src, imageFormat: 'png', imageWidth: 480, imageHeight: 270 }), i = new Image(); i.src = imageData; await i.decode();
   pad = pad || Object.assign(el('canvas'), { width: 480, height: 270 }).getContext('2d', { willReadFrequently: true }); pad.clearRect(0, 0, 480, 270); pad.drawImage(i, 0, 0, 480, 270); const px = pad.getImageData(0, 0, 480, 270).data;
   const a = (x, y) => px[(Math.round(y / 4) * 480 + Math.round(x / 4)) * 4 + 3], all = (min, ...p) => p.every(q => a(...q) > min), none = (...p) => p.every(q => a(...q) < 12);
+  // an arc of the onboard gauges: something, however faint, at each of these points; each arc can be on without the others
+  const near = (x, y) => [-4, 0, 4].some(i => [-8, -4, 0, 4, 8].some(j => a(x + i, y + j) > 20)), arc = (...p) => p.every(q => near(...q)) && none([1645, 300], [1652, 420], [1600, 260]);
   if (![[600, 1070], [960, 1070], [1400, 1070], [1908, 700], [1908, 1000]].some(q => a(...q) < 128)) return null;   // nothing is ever there: another source, with the game in it
   const mid = all(127, [850, 1034], [1000, 1034], [1090, 1034]), sides = all(127, [700, 1034], [1300, 1034]);
   return { box: mid && sides, one: mid && !sides, corner: all(127, [1760, 1034], [1810, 1034], [1866, 1034], [1810, 888]), wide: all(127, [455, 60], [440, 60], [455, 76]),
     panel: all(127, [1000, 152], [520, 300], [1000, 236], [1400, 300], [1400, 700], [520, 700]),
-    gauges: all(20, [1699, 196], [1764, 300], [1742, 700], [1697, 764]) && none([1740, 196], [1800, 300], [1780, 700], [1660, 196 + 604]) };
+    target: all(127, [1700, 862], [1560, 852], [1866, 868]),
+    gauges: arc([1638, 224], [1675, 300], [1707, 380], [1716, 430]) || arc([1664, 196], [1723, 300], [1757, 420], [1743, 600]) || arc([1699, 196], [1764, 300], [1798, 420], [1784, 600]) };
 }
 const themeOf = state => ((state.shown || []).find(s => s.type === 'theme') || {}).id || '';
 const picture = o => ((o.files || {})[worn] || o.file) + '?t=' + GL.stamp;
@@ -252,7 +257,11 @@ const from = { left: ['-60px', 0], right: ['60px', 0], top: [0, '-50px'], bottom
 const nodes = {};
 // ---- making room for Broadcast Control: this page asks OBS itself, as it is always there while streaming
 let drawn = {}, eye = null, tap = null, cfg = null, again = 0, said = '', bus = null; const real = !only && location.hash !== '#preview';
-const arrange = () => { for (const [k, v] of Object.entries(layout(only ? {} : drawn, eye))) document.body.style.setProperty(k, v) };
+const arrange = () => { for (const [k, v] of Object.entries(layout(only ? {} : drawn, eye))) document.body.style.setProperty(k, v); beside() };
+// a small card (name tag, short text) stands beside Broadcast Control's single driver card instead of on top of its car
+const BESIDE = [1194, 1716];
+function beside() { const free = !only && has(drawn, 'auto') && eye && eye.one && !eye.box, k = sizeOf(drawn);
+  document.querySelectorAll('.it .small').forEach(n => { const w = n.offsetWidth * k, next = free && w <= BESIDE[1] - BESIDE[0]; if (next) { n.style.setProperty('--x', BESIDE[0] - 1048 + w / 2 + 'px'); n.style.setProperty('--y', '224px') } else { n.style.removeProperty('--x'); n.style.removeProperty('--y') } }) }
 const tell = s => { said = s || said; if (bus) bus.postMessage({ said, eye, obs: !!window.obsstudio }) };
 const given = () => unpack((location.hash.match(/obs=([\w-]+)/) || [])[1] || '');
 if (!only) try { bus = new BroadcastChannel(OBS); bus.onmessage = ({ data: m }) => {
@@ -267,10 +276,10 @@ function watchObs() {
       while (tap === mine) { const t = Date.now();
         try { const e = await look(mine, cfg.src); if (tap !== mine) return; bad = e ? 0 : bad + 1;
           // something new makes room at once; something gone has to be gone for a moment, so a blink moves nothing
-          const next = e && Object.fromEntries(Object.entries(e).map(([k, v]) => { gone[k] = v ? 0 : (gone[k] || 0) + 1; return [k, v || !!(eye && eye[k] && gone[k] < 4)] }));
-          if (next || bad > 3) { const was = JSON.stringify(eye); eye = next; if (was !== JSON.stringify(eye) || said !== (eye ? 'ok' : 'source')) { arrange(); tell(eye ? 'ok' : 'source') } }
-        } catch (x) { if (tap !== mine) return; if (++bad > 3) { eye = null; arrange(); tell('source') } }
-        await new Promise(r => setTimeout(r, Math.max(50, 250 - (Date.now() - t)))) } } });
+          const next = e && Object.fromEntries(Object.entries(e).map(([k, v]) => { gone[k] = v ? 0 : (gone[k] || 0) + 1; return [k, v || !!(eye && eye[k] && gone[k] < 6)] }));
+          if (next || bad > 8) { const was = JSON.stringify(eye); eye = next; if (was !== JSON.stringify(eye) || said !== (eye ? 'ok' : 'source')) { arrange(); tell(eye ? 'ok' : 'source') } }
+        } catch (x) { if (tap !== mine) return; if (++bad > 8) { eye = null; arrange(); tell('source') } }
+        await new Promise(r => setTimeout(r, Math.max(30, 100 - (Date.now() - t)))) } } });
 }
 if (real) setInterval(watchObs, 1000);
 function make(s) {
@@ -293,8 +302,8 @@ function draw(state) {
   for (const k in nodes) if (!keys.includes(k)) out(k);
   want.forEach((s, i) => { const k = keys[i], json = JSON.stringify(s), was = nodes[k]; if (was && was.json === json) return;
     const n = make(s); if (!n) { if (was) out(k); return }
-    if (was) { if (s.type === 'curse' && s.n > JSON.parse(was.json).n) n.firstChild.classList.add('tick'); was.n.replaceChildren(...n.childNodes); was.json = json; return }   // the same card with other choices: changes where it stands
-    nodes[k] = { n, json }; document.body.append(n); const im = n.querySelector('img');
+    if (was) { if (s.type === 'curse' && s.n > JSON.parse(was.json).n) n.firstChild.classList.add('tick'); was.n.replaceChildren(...n.childNodes); was.json = json; return beside() }   // the same card with other choices: changes where it stands
+    nodes[k] = { n, json }; document.body.append(n); beside(); const im = n.querySelector('img');
     const go = () => { void n.offsetWidth; n.classList.add('on') };   // no waiting for a frame: OBS may not draw a hidden source
     im && !im.complete ? im.onload = go : go() });
 }
@@ -302,7 +311,7 @@ let last = '';
 // the storage can lag behind the direct message for a moment: an older state read there is not drawn again
 let seen = 0;
 const tick = () => { const s = localStorage.getItem(KEY) || '{}'; if (s === last) return; const w = read(); if ((w.at || 0) < seen) return; last = s; seen = w.at || 0; draw(w) };
-draw(read()); last = localStorage.getItem(KEY) || '{}';
+draw(read()); last = localStorage.getItem(KEY) || '{}'; if (document.fonts) document.fonts.addEventListener('loadingdone', beside);
 if (!only) { addEventListener('storage', tick); setInterval(tick, 300); try { new BroadcastChannel(KEY).onmessage = e => { last = JSON.stringify(e.data); seen = e.data.at || 0; draw(e.data) } } catch (e) {} }
 if (GL.relay && !only && location.hash !== '#preview') relay('overlay', '', { state: s => { try { localStorage.setItem(KEY, JSON.stringify(s)); last = localStorage.getItem(KEY) } catch (e) {} seen = s.at || 0; draw(s) } });
 watch(() => true);

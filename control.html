@@ -5,33 +5,35 @@ button{cursor:pointer;font-weight:600;touch-action:manipulation}:focus-visible{o
 select{appearance:none;-webkit-appearance:none;padding-right:34px;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(-45deg,transparent 50%,var(--muted) 50%);background-size:6px 6px;background-position:right 19px center,right 13px center;background-repeat:no-repeat}select option{background:var(--panel);color:var(--text)}
 input::placeholder{color:var(--muted);opacity:.75}h2{font-size:13px;font-weight:400;color:var(--muted);margin:16px 0 7px}h2:first-child{margin-top:0}.c-note{color:var(--muted);font-size:14px;margin:12px 0 0}
 #head{position:sticky;top:0;z-index:5;background:var(--bg)}.c-top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid color-mix(in srgb,var(--text) 8%,transparent)}
-#link{flex:1;min-width:0}#link b{display:block;line-height:1.2}#link small{display:block;font-size:13px;color:var(--muted)}#dot{width:9px;height:9px;border-radius:9px;background:var(--dn);flex:none}#dot.ok{background:var(--up)}#dot.half{background:var(--warn)}
-#off{color:var(--dn);border-color:color-mix(in srgb,var(--dn) 40%,transparent);background:none}
-#slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px 14px}.c-slot{border:1px dashed color-mix(in srgb,var(--text) 17%,transparent);border-radius:10px;min-height:56px;padding:5px;display:flex;align-items:center;gap:4px;color:var(--muted)}
-.c-slot .c-what{flex:1;text-align:left;border:0;background:none;padding:0 6px;font-weight:400;overflow:hidden;opacity:1}.c-what small{display:block;white-space:nowrap;font-size:12px;color:var(--muted)}.c-what span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
-.c-slot.on{border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent)}.c-slot.on span{color:var(--text);font-weight:700}.c-slot>button:last-child:not(.c-what){padding:0 11px;font-size:14px}
-#main{padding:4px 14px 90px}.c-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px}.c-pick button{padding:4px 8px;font-size:15px;line-height:1.15}.c-pick .live::before{content:'';display:inline-block;width:8px;height:8px;border-radius:8px;background:var(--accent);margin-right:8px;vertical-align:1px}
+#series{max-width:46%;font-weight:700}#series.one{pointer-events:none;border-color:transparent;background:none;padding:0}#link{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:14px;color:var(--muted);text-align:right}#gear{padding:0;width:46px;flex:none;display:grid;place-items:center}#gear.on{border-color:var(--accent);color:var(--accent)}#dot{width:9px;height:9px;border-radius:9px;background:var(--dn);flex:none}#dot.ok{background:var(--up)}#dot.half{background:var(--warn)}
+#off{color:var(--dn);border-color:color-mix(in srgb,var(--dn) 40%,transparent);background:none;width:100%;min-height:40px;font-size:14px}
+#live,#slots,.items{grid-template-columns:minmax(0,1fr)}#live{padding:10px 14px;display:grid;gap:6px;border-bottom:1px solid color-mix(in srgb,var(--text) 8%,transparent)}#slots{display:grid;gap:6px}.c-slot{display:flex;align-items:center;gap:6px;min-height:52px;padding:4px 5px 4px 8px;border-radius:10px;border:1px dashed color-mix(in srgb,var(--text) 17%,transparent);color:var(--muted);font-size:15px}
+.c-slot .c-what{flex:1;text-align:left;border:0;background:none;padding:0 4px;min-height:42px;font-weight:700;overflow:hidden}.c-what small{display:block;white-space:nowrap;font-size:12px;font-weight:400;color:var(--muted)}.c-what span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+.c-slot.on{border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,transparent);color:var(--text)}.c-slot>button:not(.c-what){padding:0 12px;font-size:14px;min-height:40px}
+body{overflow-anchor:none}#main{padding:12px 14px 40px}.c-bar{display:flex;align-items:center;justify-content:space-between}.c-bar button{min-height:38px;font-size:14px;border:0;background:none;color:var(--accent);padding:0 6px}#first{border:1px solid color-mix(in srgb,var(--warn) 45%,transparent);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px}#first span{flex:1}#first button{font-size:14px}
+.items{display:grid;gap:7px}.item{display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid color-mix(in srgb,var(--text) 11%,transparent);border-radius:12px;padding:5px 7px 5px 5px;min-height:58px}.item.on{border-color:var(--accent)}.item .c-what{flex:1;display:flex;align-items:center;gap:10px;text-align:left;border:0;background:none;padding:0 8px;min-height:46px;overflow:hidden;font-weight:700}.item .c-what>div{min-width:0}.item .c-what small{white-space:normal;font-size:13px;line-height:1.25}.item .c-what span{font-size:15.5px}.item img{width:64px;aspect-ratio:16/9;border-radius:5px;background:#56635c;flex:none}.item .go{min-width:72px;background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:700}.item.on .go{background:none;color:var(--accent)}.item .c-x{width:44px;flex:none}
+#picker{position:fixed;inset:0;z-index:20;background:color-mix(in srgb,var(--bg) 70%,transparent);display:grid;justify-items:center}#picker>div{background:var(--bg);width:100%;max-width:520px;height:100dvh;display:flex;flex-direction:column;padding:12px 14px 0}#picker .c-title{margin-bottom:10px}#find{width:100%;font-size:17px;border-color:var(--accent);flex:none}#names{overflow:auto;flex:1;padding:4px 0 24px;overscroll-behavior:contain}#names h2{margin:14px 0 4px}#names button{display:flex;justify-content:space-between;gap:10px;align-items:center;width:100%;border:0;border-bottom:1px solid color-mix(in srgb,var(--text) 9%,transparent);border-radius:0;background:none;text-align:left}#names button em{font-style:normal;font-weight:400;font-size:14px;color:var(--muted);white-space:nowrap}#names button[aria-current=true]{color:var(--accent)}
+.c-who{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;width:100%;overflow:hidden}.c-who span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.c-who em{font-style:normal;font-weight:400;font-size:14px;color:var(--muted);flex:none}
+.step{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--text) 9%,transparent)}.step>i{font-style:normal;font-weight:700;width:32px;height:32px;border-radius:32px;border:1px solid color-mix(in srgb,var(--text) 25%,transparent);display:grid;place-items:center;flex:none}.step.done>i{border-color:var(--up);color:var(--up)}.step>div{flex:1;min-width:0;display:grid;gap:9px;justify-items:start}.step .c-note{margin:0}#qr:not([hidden]){display:block;background:#fff;padding:14px;border-radius:10px;width:min(100%,260px);image-rendering:pixelated}details{margin-top:18px}summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--muted);font-size:15px}summary::before{content:'›';margin-right:9px;font-size:19px}details[open] summary::before{transform:rotate(90deg)}.c-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:7px}.c-pick button{padding:4px 8px;font-size:15px;line-height:1.15}.c-pick .live::before{content:'';display:inline-block;width:8px;height:8px;border-radius:8px;background:var(--accent);margin-right:8px;vertical-align:1px}
 .c-title{display:flex;align-items:center;gap:10px;margin:0 0 10px}.c-title b{flex:1;font-size:19px}#back{min-height:38px;font-size:14px}
 #fields{display:grid;gap:12px}#fields label,.c-lab{display:grid;gap:6px;font-size:13px;color:var(--muted)}#fields label select,#fields label input{font-size:16px;color:var(--text);width:100%}
-.c-drv{display:grid;gap:7px}.c-dr{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:auto;gap:7px}.c-dr>select{width:100%}.c-x{background:none;border-color:transparent;color:var(--muted);width:40px;padding:0}.c-slot.wide{grid-column:1/-1}.more{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:700}.c-slot .more{min-width:76px;font-size:17px}.c-curse{display:grid;grid-template-columns:auto 1fr auto;gap:8px}.c-curse button{min-height:64px}.c-curse .more{font-size:21px;touch-action:manipulation}#act.stays .c-seg{display:none}.c-add{justify-self:start}.c-chips{display:flex;flex-wrap:wrap;gap:7px}.c-tick{display:flex;align-items:center;gap:10px}.c-tick input{width:22px;min-height:22px;margin:0;flex:none}#obs{display:grid;gap:10px;max-width:460px}#obs[hidden]{display:none}#obs label:not(.c-tick){display:grid;gap:5px;font-size:14px;color:var(--muted)}#obs input:not([type=checkbox]),#obs select{width:100%}#obs button,#set{justify-self:start}#try,#use{min-width:170px}#pickbc:not([hidden]){display:grid;gap:10px}
+.c-drv{display:grid;gap:7px}.c-dr{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:auto;gap:7px}.c-dr>select{width:100%}.c-x{background:none;border-color:transparent;color:var(--muted);width:40px;padding:0}.more{background:var(--accent);color:var(--ink);border-color:var(--accent);font-weight:700}.c-slot>.more:not(.c-what){min-width:64px;font-size:17px}.c-curse{display:grid;grid-template-columns:auto 1fr auto;gap:8px}.c-curse button{min-height:64px}.c-curse .more{font-size:21px;touch-action:manipulation}#act.stays :is(.c-seg,#keep){display:none}.c-add{justify-self:start}.c-chips{display:flex;flex-wrap:wrap;gap:7px}.c-tick{display:flex;align-items:center;gap:10px}.c-tick input{width:22px;min-height:22px;margin:0;flex:none}#obs{display:grid;gap:10px;max-width:460px}#obs[hidden]{display:none}#obs label:not(.c-tick){display:grid;gap:5px;font-size:14px;color:var(--muted)}#obs input:not([type=checkbox]),#obs select{width:100%}#obs button,#set{justify-self:start}#try,#use{min-width:170px}#pickbc:not([hidden]){display:grid;gap:10px}
 .c-chips button{font-size:15px;padding:0 12px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#look h2,#where h2{margin-top:16px}.c-theme{display:flex;align-items:center;gap:9px}.c-dots{display:flex;gap:3px;padding:5px 6px;border-radius:7px;border:1px solid color-mix(in srgb,var(--text) 25%,transparent)}.c-dots i{width:10px;height:10px;border-radius:10px}.c-chips .own{border-style:dashed;border-color:color-mix(in srgb,var(--text) 33%,transparent)}.c-chips .on{border-color:var(--accent);color:var(--accent)}
 .c-step{display:grid;grid-template-columns:42px 50px 42px;background:var(--panel);border:1px solid color-mix(in srgb,var(--text) 12%,transparent);border-radius:10px;overflow:hidden}.c-step>*{border:0;border-radius:0;background:none;min-height:42px;padding:0}.c-step button{color:var(--accent);font-size:14px}.c-step select{text-align:center;text-align-last:center;font-weight:700}
 .mini{position:relative;border-radius:10px;background:#56635c;overflow:hidden;margin:14px auto 0}.mini .box{left:0;right:auto;top:0;bottom:auto;transform-origin:0 0}#why{color:var(--warn);margin:10px 0 0}#why:empty{display:none}
 #act{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,var(--text));border-top:1px solid color-mix(in srgb,var(--text) 11%,transparent);padding:10px 14px calc(12px + env(safe-area-inset-bottom));display:grid;gap:9px}
 .c-seg{display:flex;align-items:center;font-size:14px;border:0;padding:0;margin:0;color:var(--muted)}.c-seg span{margin-right:10px;white-space:nowrap}.c-seg button{flex:1;min-height:38px;padding:0 4px;border-radius:0;margin-left:-1px;font-weight:400;background:none;color:var(--text)}.c-seg button:nth-of-type(1){border-radius:9px 0 0 9px}.c-seg button:last-child{border-radius:0 9px 9px 0}.c-seg .on{background:color-mix(in srgb,var(--text) 14%,transparent);font-weight:700}
-.c-go{display:flex;gap:8px}#go{flex:1;min-height:50px;font-size:17px;font-weight:700;background:var(--accent);color:var(--ink);border-color:var(--accent)}#hide{min-height:50px}#go.on{opacity:1;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}#go.on::before{content:'';display:inline-block;width:10px;height:10px;border-radius:10px;background:var(--accent);margin-right:9px}
-#nav{position:fixed;left:0;right:0;bottom:0;z-index:4;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg);border-top:1px solid color-mix(in srgb,var(--text) 11%,transparent);padding-bottom:env(safe-area-inset-bottom)}#nav button{border:0;border-radius:0;background:none;min-height:52px;font-size:14px;color:var(--muted)}#nav .on{color:var(--accent);box-shadow:inset 0 2px var(--accent)}
-.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:10px;margin-top:12px}.o{position:relative}.o .go{display:block;width:100%;padding:0;border:2px solid transparent;overflow:hidden;text-align:left}.o.on .go{border-color:var(--accent)}.o img{display:block;width:100%;aspect-ratio:16/9;background:#56635c}
-.o .go span{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:9px 11px;font-size:15px}.o .go b{font-weight:600;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.o em{font-style:normal;font-size:13px;color:var(--muted)}.o.on em{color:var(--accent)}.link{display:none;position:absolute;left:7px;top:7px;min-height:28px;font-size:12px;padding:0 9px}
+.c-go{display:flex;gap:8px}#keep{min-height:50px;padding:0 12px;font-size:15px}#go{flex:1;min-height:50px;padding:0 8px;font-size:17px;font-weight:700;background:var(--accent);color:var(--ink);border-color:var(--accent)}#hide{min-height:50px}#go.on{opacity:1;background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)}#go.on::before{content:'';display:inline-block;width:10px;height:10px;border-radius:10px;background:var(--accent);margin-right:9px}
 .pre{position:relative;aspect-ratio:16/9;background:#56635c;border-radius:10px;overflow:hidden}.pre iframe{border:0;width:1920px;height:1080px;transform-origin:0 0;position:absolute}
 /* a phone or a narrow dock shows one part at a time */
-@media (max-width:979px){[data-view=pick] :is(#edit,#stream,#ready),[data-view=edit] :is(#pick,#stream,#ready),[data-view=ready] :is(#pick,#edit,#stream),[data-view=stream] :is(#pick,#edit,#ready){display:none}[data-view=edit] #nav{display:none}body:not([data-view=edit]) #act{display:none}[data-view=edit] #main{padding-bottom:150px}}
-@media (max-width:359px){.c-step{grid-template-columns:32px 42px 32px}.c-x{width:28px}#main,#slots{padding-left:10px;padding-right:10px}.c-dr{gap:4px}.c-dr>select{padding-left:9px;padding-right:24px}}
-@media (min-width:980px){button,select,input{min-height:40px}#head{display:contents}.c-top{position:sticky;top:0;z-index:5;background:var(--bg);grid-column:1/-1;padding:10px 16px}
-body{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(400px,38%);grid-template-rows:auto auto auto 1fr;grid-template-areas:'top top top' 'pick edit stream' 'pick edit slots' 'pick edit ready';min-height:100vh}#main{display:contents}
-.c-top{grid-area:top}#pick{grid-area:pick;padding:16px;border-right:1px solid color-mix(in srgb,var(--text) 8%,transparent)}#edit{grid-area:edit;padding:16px;border-right:1px solid color-mix(in srgb,var(--text) 8%,transparent)}#stream{grid-area:stream;padding:16px 16px 0}#slots{grid-area:slots;padding:10px 16px}#ready{grid-area:ready;padding:6px 16px 24px}
-.c-pick{grid-template-columns:1fr}.c-pick button{text-align:left;padding:4px 14px}.c-pick .on{box-shadow:inset 0 0 0 1px var(--accent);border-color:var(--accent);color:var(--accent)}#pick .c-note,#back,#nav,#ready .c-seg{display:none}#fields,#act{max-width:640px}.mini{margin-left:0}
-#act{position:sticky;background:var(--bg);border:0;padding:12px 0}.link{display:block;opacity:0}.o:hover .link,.link:focus-visible{opacity:1}.list{margin-top:0}}
+@media (max-width:979px){[data-view=home] :is(#edit,#setup),[data-view=edit] :is(#home,#setup,#stream,#live),[data-view=setup] :is(#home,#edit,#stream,#live){display:none}body:not([data-view=edit]) #act{display:none}[data-view=edit] #main{padding-bottom:160px}#stream{margin-top:22px}}
+@media (max-width:359px){.c-step{grid-template-columns:32px 42px 32px}.c-x{width:28px}#main,#live{padding-left:10px;padding-right:10px}.c-dr{gap:4px}#pick .c-pick{grid-template-columns:repeat(2,1fr)}.c-go{flex-wrap:wrap}#go{flex-basis:100%;order:-1}#keep,#hide{flex:1}[data-view=edit] #main{padding-bottom:215px}}
+#pick h2,#pics h2{margin-top:20px}#pick .c-pick{grid-template-columns:repeat(3,minmax(0,1fr))}#pick .c-pick button{min-height:52px;padding:4px 6px}
+@media (min-width:980px){button,select,input{min-height:40px}#head,#main{display:contents}.c-top{grid-area:top;position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 16px}
+body{display:grid;grid-template-columns:370px minmax(0,1fr) minmax(360px,34%);grid-template-rows:auto auto 1fr;grid-template-areas:'top top top' 'home mid live' 'home mid stream';min-height:100vh}
+#home{grid-area:home;padding:16px;border-right:1px solid color-mix(in srgb,var(--text) 8%,transparent)}#edit,#setup{grid-area:mid;padding:16px}#live{grid-area:live;padding:16px 16px 6px;border:0}#stream{grid-area:stream;padding:10px 16px}#live,#stream{border-left:1px solid color-mix(in srgb,var(--text) 8%,transparent)}
+[data-view=setup] #edit,body:not([data-view=setup]) #setup,#back{display:none}#fields,#act,#setup>*{max-width:640px}.mini{margin-left:0}
+#act{position:sticky;background:var(--bg);border:0;padding:12px 0}#picker{align-items:start;padding-top:8vh}#picker>div{height:auto;max-height:80vh;border-radius:14px;border:1px solid color-mix(in srgb,var(--text) 18%,transparent)}}
 @font-face{font-family:'GL Barlow';font-weight:400 500;font-display:swap;src:url(fonts/barlow-400.woff2) format('woff2')}
 @font-face{font-family:'GL Barlow Ext';font-weight:400 500;font-display:swap;src:url(fonts/barlow-400-ext.woff2) format('woff2')}
 @font-face{font-family:'GL Barlow';font-weight:600 700;font-display:swap;src:url(fonts/barlow-700.woff2) format('woff2')}
@@ -66,21 +68,26 @@ body{display:grid;grid-template-columns:220px minmax(0,1fr) minmax(400px,38%);gr
 .form .row,.hd{grid-template-columns:1fr repeat(var(--n),58px);column-gap:6px}.hd{display:grid;padding:0 14px;color:var(--muted);font-size:15px;text-align:center}
 .sq{text-align:center;border-radius:6px;padding:3px 0;font-size:21px;background:color-mix(in srgb,var(--text) 7%,transparent)}.sq.w{background:var(--accent);color:var(--ink)}.sq.pod{background:color-mix(in srgb,var(--accent) 30%,transparent)}.sq.no{color:var(--muted)}
 .res .row{grid-template-columns:52px 1fr auto}.res>.row.p1{font-size:32px}.ten{display:grid;grid-template-rows:repeat(var(--r),auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:8px}.ten .row{font-size:22px;padding:7px 12px;column-gap:8px;grid-template-columns:42px minmax(0,1fr) auto}.ten .gp{display:none}.tight .row{padding:3px 14px;margin-top:4px;font-size:22px}
-.tag{width:auto;max-width:1072px;padding:12px 26px 14px;display:flex;gap:26px;align-items:center}.tag>div{min-width:0}.big{font-size:52px;font-weight:800;color:var(--accent);line-height:1}
+.small{width:max-content;max-width:1072px}.tag{padding:12px 26px 14px;display:flex;gap:26px;align-items:center}.tag>div{min-width:0}.big{font-size:52px;font-weight:800;color:var(--accent);line-height:1}
 .say{font-size:38px;font-weight:800;line-height:1.15;overflow-wrap:anywhere}
 </style></head><body><script>document.write('<script src="data.js?t=' + Date.now() + '"><\/script>')</script>
-<div id="head"><div class="c-top"><i id="dot"></i><div id="link" role="status"><b></b><small></small></div><button id="off">Hide all</button></div><div id="slots"></div></div>
+<div id="head"><div class="c-top"><select id="series" aria-label="Series"></select><div id="link" role="status"><i id="dot"></i><span></span></div><button id="gear" aria-label="Setup" title="Setup"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg></button></div><div id="live"><div id="slots"></div><button id="off" hidden>Hide all</button></div></div>
 <div id="main">
-<section id="pick"></section>
-<section id="edit"><div class="c-title"><b id="title"></b><button id="back">All cards</button></div><div id="fields"></div><div class="mini" id="mini"></div><p id="why" role="status"></p><div id="act"><div class="c-seg"></div><div class="c-go"><button id="go"></button><button id="hide">Hide</button></div></div></section>
-<section id="stream"><h2>On stream now</h2><div class="pre" id="pre"><iframe src="overlay.html#preview" title="What the overlay shows"></iframe></div><div id="look"><h2>Colours on stream</h2><div class="c-chips" id="themes"></div></div><div id="where"><h2>Size</h2><div class="c-chips"><button data-is="size" data-on="s">Small</button><button data-is="size" data-on="">Medium</button><button data-is="size" data-on="l">Large</button></div>
+<section id="home"><div id="first" hidden><span></span><button>Set up</button></div><div class="c-bar"><h2>Prepared</h2><button id="tidy">Edit</button></div><div class="items" id="items"></div><section id="pick"><h2>New card</h2></section><div id="pics"><h2>Pictures</h2><div class="items"></div></div></section>
+<section id="edit"><div class="c-title"><b id="title"></b><button id="back">Close</button></div><div id="fields"></div><div class="mini" id="mini"></div><p id="why" role="status"></p><div id="act"><div class="c-seg"></div><div class="c-go"><button id="keep">Prepare</button><button id="go"></button><button id="hide">Hide</button></div></div></section>
+<section id="stream"><h2>What the stream shows</h2><div class="pre" id="pre"><iframe src="overlay.html#preview" title="What the overlay shows"></iframe></div></section>
+<section id="setup"><div class="c-title"><b>Setup</b><button id="done">Close</button></div><p class="c-note">Once per streaming PC. The steps tick themselves.</p>
+<div class="step" id="st1"><i>1</i><div><b>Connect to OBS</b><p class="c-note" id="eye" role="status"></p><button id="set">Connect</button><form id="obs" hidden><p class="c-note">In OBS on this PC: Tools &gt; WebSocket Server Settings, tick "Enable WebSocket server". "Show Connect Info" has the password.</p><label>Password<input id="pw" type="password" autocomplete="off"></label><label>Port (4455 unless changed in OBS)<input id="port" inputmode="numeric" value="4455"></label><button id="try">Connect</button>
+<div id="pickbc" hidden><label>Broadcast Control's source<select id="src"></select></label><button type="button" id="use" class="more">Use this source</button></div><p class="c-note" id="obsay" role="status"></p><button type="button" id="forget">Forget the connection</button></form></div></div>
+<div class="step" id="st2"><i>2</i><div><b>Add the overlay to OBS</b><p class="c-note">Sources &gt; + &gt; Browser, width 1920, height 1080, above Broadcast Control. Paste this as the URL. Already there? Open its properties and replace the URL.</p><p class="c-note" id="secret">It has your OBS password in it: keep it to yourself and off the stream.</p><button id="cplink" class="more">Copy the address</button></div></div>
+<div class="step" id="st3"><i>3</i><div><b>Test it</b><p class="c-note">Shows a card at the bottom for five seconds.</p><button id="test">Show a test card</button></div></div>
+<div class="step" id="st4"><i>4</i><div><b>Use a phone (optional)</b><p class="c-note" id="phone"></p><button id="qrb">Show the code</button><canvas id="qr" hidden></canvas></div></div>
+<div id="look"><h2>Colours on stream</h2><div class="c-chips" id="themes"></div></div><div id="where"><h2>Size</h2><div class="c-chips"><button data-is="size" data-on="s">Small</button><button data-is="size" data-on="">Medium</button><button data-is="size" data-on="l">Large</button></div>
 <h2>Making room for Broadcast Control</h2><div class="c-chips"><button data-is="auto" data-on="1">Automatic</button><button data-is="auto" data-on="">By hand</button></div>
-<div id="auto"><p class="c-note" id="eye" role="status"></p><div id="apart" hidden><p class="c-note"><b>One more step.</b> This page is not in the same browser as the overlay in OBS, so the overlay cannot be told from here. Copy its new address, and in OBS open the overlay's browser source and paste it over the old URL. It has the password in it: keep it to yourself. Once pasted it works by itself, though this page cannot see that and keeps showing this step.</p><button type="button" id="cplink" class="more">Copy the new overlay address</button></div><button id="set">Set up</button><form id="obs" hidden><p class="c-note">In OBS on this PC: Tools &gt; WebSocket Server Settings, tick "Enable WebSocket server". "Show Connect Info" has the password.</p><label>Port<input id="port" inputmode="numeric" value="4455"></label><label>Password<input id="pw" type="password" autocomplete="off"></label><label class="c-tick"><input id="save-pw" type="checkbox">Remember it on this PC, in this browser only</label><button id="try">Connect</button>
-<div id="pickbc" hidden><label>Broadcast Control's source<select id="src"></select></label><button type="button" id="use" class="more">Use this source</button></div><p class="c-note" id="obsay" role="status"></p><button type="button" id="forget">Forget the connection</button></form></div>
-<div id="hand"><h2>Bottom cards</h2><div class="c-chips"><button data-is="low" data-on="">Above the battle box</button><button data-is="low" data-on="1">At the bottom</button></div><p class="c-note">At the bottom is for when Broadcast Control's battle box is off.</p><h2>Timing tower</h2><div class="c-chips"><button data-is="wide" data-on="">Narrow, driver names</button><button data-is="wide" data-on="1">Wide, team names</button></div><p class="c-note">The wide tower pushes the battle box to the right. The bottom cards go along.</p></div></div></section>
-<section id="ready"><h2>Overlays</h2><div class="c-seg"></div><div class="list" id="list"></div><p class="c-note" id="msg" role="status"></p></section>
+<div id="hand"><h2>Bottom cards</h2><div class="c-chips"><button data-is="low" data-on="">Above the battle box</button><button data-is="low" data-on="1">At the bottom</button></div><p class="c-note">At the bottom is for when Broadcast Control's battle box is off.</p><h2>Timing tower</h2><div class="c-chips"><button data-is="wide" data-on="">Narrow, driver names</button><button data-is="wide" data-on="1">Wide, team names</button></div><p class="c-note">The wide tower pushes the battle box to the right. The bottom cards go along.</p></div></div>
+<details id="own"><summary>One picture as its own OBS source</summary><p class="c-note">A link that always shows only that picture. Use OBS's own show and hide.</p><div class="c-chips" id="links"></div></details><p class="c-note" id="msg" role="status"></p></section>
 </div>
-<div id="nav"><button data-v="pick">Cards</button><button data-v="ready">Overlays</button><button data-v="stream">Stream view</button></div>
+<div id="picker" hidden role="dialog" aria-modal="true" aria-label="Pick a driver"><div><div class="c-title"><b>Pick a driver</b><button id="nobody">Close</button></div><input id="find" type="search" placeholder="Type a few letters" aria-label="Find a driver" autocomplete="off" autocapitalize="off" spellcheck="false"><div id="names"></div></div></div>
 <script>
 
 const KEY = 'grid-ledger-overlay';
@@ -209,11 +216,11 @@ function resultCard(s) {
 }
 function tagCard(s) {
   const c = champ(s.champ), [d] = picked(c, s); if (!d) return null;
-  const x = el('div', 'box low tag'), m = el('div');
+  const x = el('div', 'box low small tag'), m = el('div');
   m.append(el('div', 'nm', d.name), el('div', 'pl', s.line || c.label + ' · ' + many(d.points, 'pt') + (d.wins ? ' · ' + many(d.wins, 'win') : '') + (d.pod ? ' · ' + many(d.pod, 'podium') : '')));
   x.append(el('div', 'big', 'P' + d.place), m); return x;
 }
-function textCard(s) { if (!s.say) return null; const x = box('low', s.title || ''); if (!s.title) x.firstChild.remove(); x.append(el('div', 'say', s.say)); if (s.line) x.append(el('div', 'pl', s.line)); return x }
+function textCard(s) { if (!s.say) return null; const x = box('low small', s.title || ''); if (!s.title) x.firstChild.remove(); x.append(el('div', 'say', s.say)); if (s.line) x.append(el('div', 'pl', s.line)); return x }
 // the commentator's curse: how often somebody got into trouble just as he was being talked about
 const MIC = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 64" width="48" height="64" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="14" y="4" width="20" height="34" rx="10"/><path d="M6 28v2a18 18 0 0 0 36 0v-2M24 48v12M14 60h20"/><path d="M27 10l-7 10h8l-7 11" stroke-width="3"/></svg>';
 function curseCard(s) {
@@ -240,7 +247,8 @@ function wear(id) { const t = (GL.themes || []).find(t => t.id === id); worn = t
 // entries that draw nothing: the colour set, 'low' = the bottom cards go down to where the battle box would be, and
 // 'wide' = Broadcast Control's tower is the wide one, with team names, which puts its battle box further right
 // 'auto' = what OBS shows decides those two; 'size' = how big, v: 's' or 'l' (without it: medium)
-const quiet = s => ['theme', 'low', 'wide', 'auto', 'size'].includes(s.type), has = (state, type) => (state.shown || []).some(s => s.type === type);
+// 'ready' = the broadcaster's prepared cards, so every control page has the same list
+const quiet = s => ['theme', 'low', 'wide', 'auto', 'size', 'ready'].includes(s.type), has = (state, type) => (state.shown || []).some(s => s.type === type);
 const sizeOf = state => ({ s: .7, l: 1 })[((state.shown || []).find(s => s.type === 'size') || {}).v] || .8;
 // Where things go. eye: what Broadcast Control shows (look()), null = not known: then the bottom cards stay up
 function layout(state, eye) {
@@ -248,7 +256,7 @@ function layout(state, eye) {
   const up = auto ? !eye || e.box || e.one || (e.corner && e.wide && k === 1) : !has(state, 'low');
   // the bottom cards' middle is 1048 + x: over the battle box, over the single driver, or between the tower and the lap timer
   const x = e.box ? (wide ? 113 : 0) : e.one || e.panel ? -88 : e.corner ? (wide && k < 1 ? -44 : wide ? 113 : -88) : wide ? 113 : 0;
-  return { '--x': x + 'px', '--y': up ? '0px' : '224px', '--k': k, '--sx': e.gauges ? '-310px' : '0px', '--sk': e.panel ? Math.min(k, .72) : k, '--cy': e.corner ? '-171px' : '0px' };
+  return { '--x': x + 'px', '--y': up ? '0px' : '224px', '--k': k, '--sx': e.gauges ? '-310px' : '0px', '--sk': e.panel ? Math.min(k, .72) : k, '--cy': e.corner ? (e.target ? '-206px' : '-171px') : '0px' };   // above the lap timer, which is higher with a target time
 }
 // ---- what Broadcast Control shows, from OBS itself (its WebSocket server, on the same PC; read only)
 const OBS = KEY + '-obs';
@@ -274,11 +282,14 @@ async function look(line, src) {
   const { imageData } = await line.ask('GetSourceScreenshot', { sourceName: src, imageFormat: 'png', imageWidth: 480, imageHeight: 270 }), i = new Image(); i.src = imageData; await i.decode();
   pad = pad || Object.assign(el('canvas'), { width: 480, height: 270 }).getContext('2d', { willReadFrequently: true }); pad.clearRect(0, 0, 480, 270); pad.drawImage(i, 0, 0, 480, 270); const px = pad.getImageData(0, 0, 480, 270).data;
   const a = (x, y) => px[(Math.round(y / 4) * 480 + Math.round(x / 4)) * 4 + 3], all = (min, ...p) => p.every(q => a(...q) > min), none = (...p) => p.every(q => a(...q) < 12);
+  // an arc of the onboard gauges: something, however faint, at each of these points; each arc can be on without the others
+  const near = (x, y) => [-4, 0, 4].some(i => [-8, -4, 0, 4, 8].some(j => a(x + i, y + j) > 20)), arc = (...p) => p.every(q => near(...q)) && none([1645, 300], [1652, 420], [1600, 260]);
   if (![[600, 1070], [960, 1070], [1400, 1070], [1908, 700], [1908, 1000]].some(q => a(...q) < 128)) return null;   // nothing is ever there: another source, with the game in it
   const mid = all(127, [850, 1034], [1000, 1034], [1090, 1034]), sides = all(127, [700, 1034], [1300, 1034]);
   return { box: mid && sides, one: mid && !sides, corner: all(127, [1760, 1034], [1810, 1034], [1866, 1034], [1810, 888]), wide: all(127, [455, 60], [440, 60], [455, 76]),
     panel: all(127, [1000, 152], [520, 300], [1000, 236], [1400, 300], [1400, 700], [520, 700]),
-    gauges: all(20, [1699, 196], [1764, 300], [1742, 700], [1697, 764]) && none([1740, 196], [1800, 300], [1780, 700], [1660, 196 + 604]) };
+    target: all(127, [1700, 862], [1560, 852], [1866, 868]),
+    gauges: arc([1638, 224], [1675, 300], [1707, 380], [1716, 430]) || arc([1664, 196], [1723, 300], [1757, 420], [1743, 600]) || arc([1699, 196], [1764, 300], [1798, 420], [1784, 600]) };
 }
 const themeOf = state => ((state.shown || []).find(s => s.type === 'theme') || {}).id || '';
 const picture = o => ((o.files || {})[worn] || o.file) + '?t=' + GL.stamp;
@@ -286,56 +297,84 @@ const keyOf = s => s.type ? 'card:' + s.type : s.id;
 
 wear('');
 const $ = id => document.getElementById(id); let ch = null; try { ch = new BroadcastChannel(KEY) } catch (e) {}
-let timers = {}, pending = 0, state = read();
+let timers = {}, ends = {}, pending = 0, state = read();
+// the same card, whatever the order its choices are written in
+const canon = s => JSON.stringify(s, (k, v) => v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort((a, b) => a[0] < b[0] ? -1 : 1)) : v);
 const place = s => s.type ? (CARDS[s.type] || {}).place : (GL.overlays.find(o => o.id === s.id) || {}).place;
 const store = () => { try { localStorage.setItem(KEY, JSON.stringify(state)) } catch (e) { $('msg').textContent = 'This browser blocks storage, so the overlay cannot hear this page.' } if (ch) ch.postMessage(state) };
 // hide: seconds per card or overlay, for the relay, which then does the hiding (0 = stays)
-function send(shown, hide) { state = { shown, at: Math.max(Date.now(), (state.at || 0) + 1) }; store(); if (far) unsent = !(mayControl && far.send({ shown, hide: hide || {} })); paint() }
+function send(shown, hide) { shown = withReady(shown); state = { shown, at: Math.max(Date.now(), (state.at || 0) + 1) }; store(); if (far) unsent = !(mayControl && far.send({ shown, hide: hide || {} })); paint() }
 // ---- the relay: this page controls an overlay on another device
 let far = null, unsent = false, mayControl = false, up = false, streams = 0, refused = false;
 const KEYS = KEY + '-key', given = (location.hash.match(/key=([0-9a-f]+)/) || [])[1]; let key = given || ''; try { if (given) localStorage.setItem(KEYS, given); else key = localStorage.getItem(KEYS) || '' } catch (e) {}
+const nearby = () => heard && Date.now() - heard.at < 13000 ? heard : null;   // an overlay in this same browser (or OBS)
+const ready = () => (up && mayControl && streams > 0) || (!GL.relay || !key ? !!nearby() : false);
 function linkLine() {
-  const ok = up && mayControl, many = streams > 1 ? streams + ' overlays open' : 'Overlay open in OBS';
-  const [cls, title, small] = !GL.relay ? ['', GL.name || 'Overlays', 'Same browser as the overlay'] : !key ? ['', 'Not linked', 'This link has no key. Ask for the full control link.'] : refused ? ['', 'Out of date', 'This control link no longer works. Ask for the new one.']
-    : !ok ? ['', 'Connecting...', 'Looking for the stream'] : streams ? ['ok', 'Connected', many] : ['half', 'Connected', 'The overlay is not open in OBS'];
-  $('dot').hidden = !GL.relay; $('dot').className = cls; const [b, s] = $('link').children; if (b.textContent !== title) b.textContent = title; if (s.textContent !== small) s.textContent = small;
+  const [cls, text] = GL.relay && refused ? ['', 'This link is out of date'] : GL.relay && key && !(up && mayControl) ? ['', 'Connecting...'] : ready() ? ['ok', 'Ready'] : GL.relay && !key && !nearby() ? ['', 'This link has no key'] : ['half', 'Overlay not open'];
+  $('dot').className = cls; const t = $('link').querySelector('span'); if (t.textContent !== text) t.textContent = text;
+  const help = refused ? 'Ask for the new control link.' : text === 'This link has no key' ? 'Ask for the full control link, or open this page as a dock in OBS.' : text === 'Overlay not open' ? 'The overlay is not open in OBS.' : ''; $('first').hidden = !help; $('first').querySelector('span').textContent = help; $('first').querySelector('button').hidden = refused; steps();
 }
 function connect() {
   linkLine(); if (!GL.relay || !key) return;
   far = relay('control', key, { up: v => { up = v; if (!v) mayControl = false; linkLine() }, overlays: n => { streams = n; linkLine() },
-    control: ok => { mayControl = ok; refused = !ok; linkLine(); if (ok && unsent) { Object.keys(timers).forEach(stop); unsent = !far.send({ shown: state.shown || [], hide: {} }) } },
-    state: s => { if (unsent) return; state = s; store(); follow() } });
+    control: ok => { mayControl = ok; refused = !ok; linkLine(); if (ok) share(); if (ok && unsent) { Object.keys(timers).forEach(stop); unsent = !far.send({ shown: state.shown || [], hide: {} }) } },
+    state: s => { if (unsent) return; state = s; ends = {}; for (const [k, t] of Object.entries(s.until || {})) ends[k] = Date.now() + Math.max(0, Math.min(t - Date.now(), t - (s.at || 0))); store(); share(); follow() } });
 }
 const now = s => (state.shown || []).find(x => keyOf(x) === keyOf(s)), without = s => (state.shown || []).filter(x => keyOf(x) !== keyOf(s));
-function stop(k) { if (timers[k]) { clearTimeout(timers[k]); delete timers[k]; pending-- } }
-function show(s) {
-  const k = keyOf(s); stop(k); if (s.type) { F.of[s.type].mine = false; keep() }
-  const n = CARDS[s.type] && CARDS[s.type].stays ? 0 : +F.hide || 0;
-  send(without(s).filter(x => place(x) !== place(s)).concat([s]), { [k]: n });   // one overlay a place
-  if (n && !(far && !unsent)) { pending++; timers[k] = setTimeout(() => { delete timers[k]; pending--; if (now(s)) send(without(s)) }, n * 1000) }
+function stop(k) { delete ends[k]; if (timers[k]) { clearTimeout(timers[k]); delete timers[k]; pending-- } }
+// how long a card stays: what was picked for its kind; those that are looked at for longer stay until hidden
+const SECONDS = { standings: 0, whatif: 0, curse: 0, pic: 20 }, lasts = t => { const n = (F.hides || {})[t]; return n === undefined ? (t in SECONDS ? SECONDS[t] : 12) : n };
+function show(s, secs, test) {
+  const k = keyOf(s); stop(k); if (s.type) { choices(s.type).mine = !!test; keep() }
+  const n = secs !== undefined ? secs : lasts(s.type || 'pic');
+  if (n) ends[k] = Date.now() + n * 1000;
+  send(without(s).filter(x => place(x) !== place(s)).concat([s]), { [k]: n });   // one card or picture a place
+  if (n && !(far && !unsent)) { pending++; timers[k] = setTimeout(() => { delete timers[k]; delete ends[k]; pending--; if (now(s)) send(without(s)) }, n * 1000) }
 }
+const stay = s => { const k = keyOf(s); stop(k); send(state.shown, { [k]: 0 }) };
 function hide(s) { stop(keyOf(s)); send(without(s)) }
 // ---- live cards: what is filled in is kept in this browser, so publishing again loses nothing
 const FORM = KEY + '-form'; let F = {}; try { F = JSON.parse(localStorage.getItem(FORM)) || {} } catch (e) {}
-F.of = F.of || {}; if (!CARDS[F.tab]) F.tab = 'rivalry';
+F.of = F.of || {}; F.hides = F.hides || {}; if (!CARDS[F.tab]) F.tab = 'rivalry';
 const keep = () => { try { localStorage.setItem(FORM, JSON.stringify(F)) } catch (e) {} };
 const option = (v, t) => { const o = el('option', '', t); o.value = v; return o };
 function select(title, list, value, change) { const s = el('select'); s.append(...list.map(x => option(x[0], x[1]))); s.value = value; s.setAttribute('aria-label', title); s.onchange = () => { change(s.value); edited(); form() }; return s }
 const optgroup = (name, list) => { const g = el('optgroup'); g.label = name; g.append(...list.map(x => option(x[0], x[1]))); return g };
 // the championships of the series the form is about, one per class
 const mates = c => GL.champs.filter(x => x.series === c.series);
-// every driver of the series, class by class and by name
-function driverSelect(title, c, w, i, plain) {
-  const s = el('select'), all = mates(c), id = w.d[i]; s.setAttribute('aria-label', title);
-  const list = x => [...x.drivers].sort((a, b) => a.name.localeCompare(b.name)).map(d => [x.key + '|' + d.id, d.name + (plain ? '' : ' · P' + d.place)]);
-  s.append(...(all.length > 1 ? all.map(x => optgroup(x.class, list(x))) : list(c).map(x => option(x[0], x[1])))); s.value = c.key + '|' + id;
-  s.onchange = () => { const at = s.value.lastIndexOf('|'), key = s.value.slice(0, at), to = s.value.slice(at + 1);
-    if (key === c.key) change(w, i, to); else {   // the card is about one class: it goes along, with those closest to him in the points
-      const x = GL.champs.find(x => x.key === key), me = x.drivers.find(d => d.id === to), near = x.drivers.filter(d => d !== me).sort((a, b) => Math.abs(a.place - me.place) - Math.abs(b.place - me.place) || a.place - b.place).map(d => d.id);
-      near.length = Math.min(near.length, w.d.length - 1); near.splice(Math.min(i, near.length), 0, to); w.d = near; w.p = {}; F.champ = key }
-    edited(); form() };
-  return s;
+const last = n => n.split(' ').slice(1).join(' ') || n, plainText = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+// a driver of the series in row i of the card (i = one more than there are: added)
+function setDriver(c, w, i, key, to) {
+  if (i >= w.d.length) { if (key === c.key) w.d.push(to); else { w.d.push(c.drivers.find(d => !w.d.includes(d.id)).id) } }
+  if (key === c.key) { if (w.d[i] !== to) change(w, i, to) } else {   // the card is about one class: it goes along, with those closest to him in the points
+    const x = GL.champs.find(x => x.key === key), me = x.drivers.find(d => d.id === to), near = close(x, me).map(d => d.id);
+    near.length = Math.min(near.length, w.d.length - 1); near.splice(Math.min(i, near.length), 0, to); w.d = near; w.p = {}; F.champ = key }
+  F.recent = [key + '|' + to].concat((F.recent || []).filter(x => x !== key + '|' + to)).slice(0, 5); edited(); form();
 }
+const close = (c, me) => c.drivers.filter(d => d !== me).sort((a, b) => Math.abs(a.place - me.place) - Math.abs(b.place - me.place) || a.place - b.place);
+// ---- picking a driver: type a few letters, or tap a likely one; a name of another class takes the card to that class
+let picking = null;
+function driverButton(title, c, w, i) {
+  const b = el('button', 'c-who'), d = c.drivers.find(d => d.id === w.d[i]); b.append(el('span', '', d.name)); if (F.tab !== 'whatif') b.append(el('em', '', 'P' + d.place)); else if (innerWidth < 480) b.firstChild.textContent = short(d.name); b.setAttribute('aria-label', title); b.title = d.name; b.dataset.v = c.key + '|' + d.id;
+  b.onclick = () => pickDriver(title, c, w, i); return b;
+}
+function pickDriver(title, c, w, i) {
+  picking = { c, w, i, title }; $('find').value = ''; $('picker').hidden = false; document.documentElement.style.overflow = 'hidden'; names(); $('names').scrollTop = 0; if (matchMedia('(pointer:fine)').matches) $('find').focus(); else $('nobody').focus();
+}
+function closePicker() { if (!picking) return; const t = picking.title; picking = null; $('picker').hidden = true; document.documentElement.style.overflow = ''; const b = [...document.querySelectorAll('#fields [aria-label]')].find(e => e.getAttribute('aria-label') === t); if (b) b.focus({ preventScroll: true }) }
+function names() {
+  const { c, w, i } = picking, q = plainText($('find').value.trim()), adding = i >= w.d.length, all = mates(c), hit = d => plainText(d.name).split(' ').some(p => p.startsWith(q)) || plainText(d.name).includes(q), free = (x, d) => !adding || x.key !== c.key || !w.d.includes(d.id);
+  const row = (x, d, note) => { const b = el('button', '', d.name); b.append(el('em', '', note)); b.dataset.v = x.key + '|' + d.id; if (!adding && x.key === c.key && w.d[i] === d.id) b.setAttribute('aria-current', true); b.onclick = () => { closePicker(); setDriver(c, w, i, x.key, d.id) }; return b }, out = [];
+  if (!q) { const id = w.d.find((d, j) => j !== i), me = id && c.drivers.find(d => d.id === id);
+    if (me) { const n = close(c, me).filter(d => free(c, d) && !w.d.includes(d.id)).slice(0, 4), gap = d => d.points === me.points ? 'level' : Math.abs(d.points - me.points) + (d.points < me.points ? ' behind' : ' ahead'); if (n.length) out.push(el('h2', '', 'Close to ' + last(me.name) + ' in the points'), ...n.map(d => row(c, d, 'P' + d.place + ' · ' + gap(d)))) }
+    else { const r = (F.recent || []).map(v => { const at = v.lastIndexOf('|'), x = all.find(x => x.key === v.slice(0, at)), d = x && x.drivers.find(d => d.id === v.slice(at + 1)); return d && [x, d] }).filter(Boolean); if (r.length) out.push(el('h2', '', 'Picked recently'), ...r.map(([x, d]) => row(x, d, (all.length > 1 ? x.class + ' · ' : '') + 'P' + d.place))) } }
+  for (const x of all) { const n = [...x.drivers].filter(d => free(x, d) && (!q || hit(d))).sort((a, b) => a.name.localeCompare(b.name)); if (n.length) out.push(el('h2', '', all.length > 1 ? x.class : 'All drivers'), ...n.map(d => row(x, d, 'P' + d.place))) }
+  $('names').replaceChildren(...(out.length ? out : [el('p', 'c-note', 'Nobody with that name in ' + c.series + '.')]));
+}
+$('find').oninput = () => { names(); $('names').scrollTop = 0 };
+$('picker').onkeydown = e => { if (e.key === 'Escape') { e.preventDefault(); closePicker() } else if (e.key === 'Enter' && e.target === $('find')) { e.preventDefault(); const b = $('names').querySelector('button'); if (b && $('find').value.trim()) b.click() }
+  else if (e.key === 'Tab') { const f = [...$('picker').querySelectorAll('button,input')]; if (e.shiftKey ? document.activeElement === f[0] : document.activeElement === f[f.length - 1]) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus() } } };
+$('nobody').onclick = closePicker; $('picker').onclick = e => { if (e.target === $('picker')) closePicker() };
 const labelled = (t, e) => { const l = el('label', '', t); l.append(e); return l };
 function typed(title, w, k, hint) { const i = el('input'); i.value = w[k] || ''; i.placeholder = hint || ''; i.maxLength = 90; i.oninput = () => { w[k] = i.value; edited(); preview() }; return labelled(title, i) }
 // the choices of a card, made to fit the championship: drivers who are in it, as many as it takes
@@ -416,22 +455,21 @@ function form() {
   if (t === 'text') box.append(presets(w), typed('Small title', w, 'title', 'Race control'), typed('Text', w, 'say', 'Contact at Turn 4 under investigation'), typed('Second line', w, 'line', 'can stay empty'));
   else if (t === 'curse') box.append(...curseForm(w));
   else if (c) {
-    const all = mates(c), series = [...new Set(GL.champs.map(x => x.series))], own = k.min || w.show === 'near';
-    box.append(labelled('Series', select('Series', series.map(x => [x, x + ' · ' + c.season]), c.series, v => { const of = GL.champs.filter(x => x.series === v); F.champ = (of.find(x => x.cls === c.cls) || of[0]).key })));
+    const all = mates(c), own = k.min || w.show === 'near';
     if (!own && all.length > 1) box.append(labelled('Class', select('Class', all.map(x => [x.key, x.class]), c.key, v => F.champ = v)));
     if (t === 'standings') box.append(labelled('Show', select('Show', [['5', 'Top 5'], ['10', 'Top 10'], ['near', 'Around a driver']], w.show, v => w.show = v)));
     if (t === 'result') box.append(labelled('Race', select('Race', c.rounds.map((r, i) => [String(i), 'Round ' + (i + 1) + ' · ' + r]), w.round, v => w.round = v)), labelled('Show', select('Show', [['3', 'Podium'], ['5', 'Top 5'], ['10', 'Top 10']], w.top, v => w.top = v)));
-    if (t === 'whatif') { const last = ['last', 'Round ' + c.rounds.length + ' again · ' + c.rounds[c.rounds.length - 1]]; box.append(labelled('Race on now', select('Race on now', !c.total || c.rounds.length < c.total ? [['next', 'Round ' + (c.rounds.length + 1) + (c.total ? ' of ' + c.total : '')], last] : [last], w.race, v => w.race = v))) }
+    if (t === 'whatif') { const again = ['last', 'Round ' + c.rounds.length + ' again · ' + c.rounds[c.rounds.length - 1]]; box.append(labelled('Race on now', select('Race on now', !c.total || c.rounds.length < c.total ? [['next', 'Round ' + (c.rounds.length + 1) + (c.total ? ' of ' + c.total : '')], again] : [again], w.race, v => w.race = v))) }
     if (k.min || w.show === 'near') {
-      const all = el('div', 'c-drv'), last = Math.max(c.drivers.length, 20); all.append(el('div', 'c-lab', (t === 'whatif' ? 'Drivers and where they are running' : k.max > 1 ? 'Drivers' : 'Driver') + (mates(c).length > 1 ? ' · ' + c.class : '')));
+      const all = el('div', 'c-drv'), final = Math.max(c.drivers.length, 20); all.append(el('div', 'c-lab', (t === 'whatif' ? 'Drivers and where they are running' : k.max > 1 ? 'Drivers' : 'Driver') + (mates(c).length > 1 ? ' · ' + c.class : '')));
       const go = (id, to) => { move(w, id, to); edited(); form(); const s = spec(t); if (now(s) && !wrong(s)) { w.mine = false; keep(); send(state.shown.map(x => keyOf(x) === keyOf(s) ? s : x)) } };
-      w.d.forEach((id, i) => { const r = el('div', 'c-dr'), name = c.drivers.find(d => d.id === id).name; r.append(driverSelect('Driver ' + (i + 1), c, w, i, t === 'whatif'));
+      w.d.forEach((id, i) => { const r = el('div', 'c-dr'), name = c.drivers.find(d => d.id === id).name; r.append(driverButton('Driver ' + (i + 1), c, w, i));
         if (t === 'whatif') { const q = el('div', 'c-step'), at = +w.p[id], up = el('button', '', '▲'), down = el('button', '', '▼'), s = el('select');
           up.setAttribute('aria-label', name + ' up a place'); down.setAttribute('aria-label', name + ' down a place'); s.setAttribute('aria-label', 'Place of driver ' + (i + 1));
-          s.append(...Array.from({ length: last }, (_, n) => option(String(n + 1), 'P' + (n + 1))), option('0', 'out')); s.value = w.p[id]; s.onchange = () => go(id, +s.value);
-          up.disabled = at === 1; down.disabled = !at || at === last; up.onclick = () => go(id, at ? at - 1 : free(w, 1, id)); down.onclick = () => go(id, at + 1); q.append(up, s, down); r.append(q) }
+          s.append(...Array.from({ length: final }, (_, n) => option(String(n + 1), 'P' + (n + 1))), option('0', 'out')); s.value = w.p[id]; s.onchange = () => go(id, +s.value);
+          up.disabled = at === 1; down.disabled = !at || at === final; up.onclick = () => go(id, at ? at - 1 : free(w, 1, id)); down.onclick = () => go(id, at + 1); q.append(up, s, down); r.append(q) }
         if (w.d.length > k.min && k.max > 1) { const x = el('button', 'c-x', '✕'); x.setAttribute('aria-label', 'Take ' + name + ' out'); x.onclick = () => { if (w.p) delete w.p[id]; w.d.splice(i, 1); edited(); form() }; r.append(x) } all.append(r) });
-      if (w.d.length < Math.min(k.max, c.drivers.length)) { const x = el('button', 'c-add', '+ Driver'); x.onclick = () => { w.d.push(c.drivers.find(d => !w.d.includes(d.id)).id); edited(); form() }; all.append(x) }
+      if (w.d.length < Math.min(k.max, c.drivers.length)) { const x = el('button', 'c-add', '+ Driver'); x.setAttribute('aria-label', 'Add a driver'); x.onclick = () => pickDriver('Add a driver', c, w, w.d.length); all.append(x) }
       box.append(all);
     }
     if (t === 'tag') box.append(typed('Line under the name', w, 'line', 'empty: championship, points, wins'));
@@ -444,66 +482,128 @@ function preview() {
   if (x) { m.style.width = ''; m.append(x); const w = Math.min($('edit').clientWidth - (wide.matches ? 32 : 0), 640) - 20; if (w > 0) { const z = Math.min(w / x.offsetWidth, wide.matches ? .75 : .52 * Math.max(1, x.offsetWidth / 700)); x.style.transform = 'translate(10px,10px) scale(' + z + ')'; m.style.height = x.offsetHeight * z + 20 + 'px'; m.style.width = x.offsetWidth * z + 20 + 'px' } }
   presetState(); $('why').textContent = bad; paint();
 }
+// ---- cards in words
 const SPOT = { top_left: 'Top left', top: 'Top centre', top_right: 'Top right', left: 'Left', center: 'Middle', right: 'Right', bottom_left: 'Bottom left', bottom: 'Bottom', bottom_right: 'Bottom right', battle: 'Bottom centre', full: 'Whole screen' };
-function slots() {
-  const list = (state.shown || []).filter(s => !quiet(s)), spots = ['top_right', 'battle'].concat(list.map(place).filter(p => p && p !== 'top_right' && p !== 'battle')), json = JSON.stringify([spots, list]); if ($('slots').dataset.is === json) return; $('slots').dataset.is = json;
-  $('slots').replaceChildren(...[...new Set(spots)].map(p => { const s = list.find(x => place(x) === p), n = el('div', 'c-slot' + (s ? ' on' : '') + (s && s.type === 'curse' ? ' wide' : '')), w = el('button', 'c-what'), name = !s ? 'empty' : s.type === 'curse' ? 'Curses: ' + s.n : s.type ? CARDS[s.type].name : GL.overlays.find(o => o.id === s.id).name;
-    w.append(el('small', '', SPOT[p] || p), el('span', '', name)); w.disabled = !s; n.append(w); if (s) { w.onclick = () => s.type ? open(s.type) : view('ready'); if (s.type === 'curse') { const m = el('button', 'more', '+1'); m.setAttribute('aria-label', 'One more curse'); m.onclick = jinx; n.append(m) } const h = el('button', '', 'Hide'); h.setAttribute('aria-label', 'Hide ' + name); h.onclick = () => hide(s); n.append(h) } return n }));
+function words(s) {
+  if (!s.type) { const o = GL.overlays.find(o => o.id === s.id); return [o ? o.name : 'Picture', o && SPOT[o.place] || ''] } if (s.type === 'text') return ['“' + s.say + '”', s.title || 'Text']; if (s.type === 'curse') return ['Curses: ' + s.n, 'Curse counter'];
+  const c = champ(s.champ), who = (s.d || []).map(id => (c.drivers.find(d => d.id === id) || {}).name).filter(Boolean), cls = mates(c).length > 1 ? c.class + ' ' : '', cap = t => t[0].toUpperCase() + t.slice(1), n = CARDS[s.type].name;
+  if (s.type === 'standings') return [cap(cls + 'standings'), s.show === 'near' ? 'Around ' + who[0] : 'Top ' + s.show]; if (s.type === 'result') return [cap(cls + 'result'), (c.rounds[+s.round] || '') + ' · ' + (s.top === '3' ? 'podium' : 'top ' + s.top)];
+  return [n, who.length === 1 ? who[0] : who.map(last).join(who.length === 2 ? ' vs ' : ', ')];
 }
+function slots() {
+  const list = (state.shown || []).filter(s => !quiet(s)), json = JSON.stringify([list, Object.keys(ends)]); if ($('slots').dataset.is === json) return clock(); $('slots').dataset.is = json; const tall = $('live').offsetHeight;
+  $('slots').replaceChildren(...(list.length ? list.map(s => { const n = el('div', 'c-slot on'), w = el('button', 'c-what'), [a, b] = words(s), name = s.type ? CARDS[s.type].name : a; n.dataset.k = keyOf(s); w.append(el('span', '', s.type && s.type !== 'text' && s.type !== 'curse' ? a + ': ' + b : a), el('small', '', '')); w.setAttribute('aria-label', 'On stream: ' + name); w.disabled = !s.type; w.onclick = () => open(s.type); n.append(w);
+    const add = (t, label, f, cls) => { const x = el('button', cls || '', t); x.setAttribute('aria-label', label); x.onclick = f; n.append(x) }; if (s.type === 'curse') add('+1', 'One more curse', jinx, 'more'); if (ends[keyOf(s)]) add('Keep', 'Keep ' + name + ' on stream', () => stay(s)); add('Hide', 'Hide ' + name, () => hide(s)); return n }) : [el('div', 'c-slot', 'Nothing on stream')]));
+  $('off').hidden = list.length < 2; clock(); const more = $('live').offsetHeight - tall; if (more && scrollY > 0 && !wide.matches) scrollBy(0, more);   // what is under the thumb stays there
+}
+const clock = () => document.querySelectorAll('.c-slot[data-k]').forEach(n => { const t = ends[n.dataset.k], x = t ? 'Hides in ' + Math.max(0, Math.ceil((t - Date.now()) / 1000)) + ' s' : 'On stream', m = n.querySelector('small'); if (m.textContent !== x) m.textContent = x }); setInterval(clock, 500);
+// ---- prepared cards: his own and those published with the overlays, the same list on every control page
+let tidying = false, from = ''; F.ready = F.ready || { list: [], seen: [], at: 0 };
+const allReady = () => F.ready.list, gone = s => s.champ && (!GL.champs.some(c => c.key === s.champ) || (s.d || []).some(id => !champ(s.champ).drivers.some(d => d.id === id)));
+function setReady(list, seen) { F.ready = { list: list.slice(0, 30), seen: seen || F.ready.seen, at: Math.max(Date.now(), (F.ready.at || 0) + 1) }; keep(); send(state.shown || []) }
+// the newest list wins; it travels with what is on stream
+const withReady = shown => shown.filter(s => s.type !== 'ready').concat(F.ready.at ? [{ type: 'ready', ...F.ready }] : []);
+function share() { const s = now({ type: 'ready' }); if (s && s.at > F.ready.at) { const { type, ...r } = s; F.ready = r; keep(); home() } else if (F.ready.at > (s ? s.at : 0) && (!GL.relay || !key || mayControl)) send(state.shown || []) }
+function fromApp() {   // what the league prepared: new ones come in, those it took out go
+  const app = GL.ready || [], keys = app.map(canon), had = F.ready.seen || []; if (JSON.stringify(keys) === JSON.stringify(had)) return;
+  const list = F.ready.list.filter(x => !x.app || keys.includes(canon(x.s))), own = list.map(x => canon(x.s)); setReady(app.filter((s, i) => !had.includes(keys[i]) && !own.includes(keys[i])).map(s => ({ s, app: 1 })).concat(list), keys);
+}
+function home() {
+  const on = s => { const x = now(s); return !!x && canon(x) === canon(s) }, here = x => !x.s.champ || champ(x.s.champ).series === F.series || gone(x.s), list = allReady(), other = list.filter(x => !here(x));
+  const item = (s, i) => { const n = el('div', 'item' + (on(s) ? ' on' : '')), w = el('button', 'c-what'), d = el('div'), [a, b] = words(s), bad = i !== undefined && (gone(s) ? 'Not in this season any more' : wrong(s)), go = el('button', 'go', on(s) ? 'Hide' : 'Show'); d.append(el('span', '', a), el('small', '', bad || b));
+    if (!s.type) { const m = el('img'); m.src = picture(GL.overlays.find(o => o.id === s.id)); m.alt = ''; w.append(m); n.dataset.id = s.id; w.onclick = () => go.click() } else w.onclick = () => load(s); w.append(d); w.setAttribute('aria-label', (s.type ? 'Open ' : '') + a + ', ' + b); w.disabled = !!(s.type && gone(s));
+    go.setAttribute('aria-label', (on(s) ? 'Hide ' : 'Show ') + a + ', ' + b); go.disabled = !!bad; go.onclick = () => on(s) ? hide(s) : show(s); n.append(w);
+    if (tidying && i !== undefined) { const u = el('button', 'c-x', '▲'), x = el('button', 'c-x', '✕'); u.setAttribute('aria-label', 'Move ' + a + ' up'); x.setAttribute('aria-label', 'Take out ' + a + ', ' + b); u.disabled = !i; u.onclick = () => { const l = [...list]; [l[i - 1], l[i]] = [l[i], l[i - 1]]; setReady(l) }; x.onclick = () => setReady(list.filter((y, j) => j !== i)); n.append(u, x) } else n.append(go); return n };
+  const cards = list.map((x, i) => here(x) ? item(x.s, i) : null).filter(Boolean), pics = GL.overlays.map(o => item({ id: o.id }));
+  $('items').replaceChildren(...cards, ...(cards.length ? [] : [el('p', 'c-note', 'Nothing prepared yet. Make a card below and tap Prepare: during the race it is one tap away here.')]));
+  $('pics').hidden = !pics.length; $('pics').querySelector('.items').replaceChildren(...pics);
+  if (other.length) { const names = [...new Set(other.map(x => champ(x.s.champ).series))], b = el('button', '', other.length + ' more for ' + names.join(', ')); b.onclick = () => setSeries(names[0]); $('items').append(b) }
+  $('tidy').hidden = !list.length; $('tidy').textContent = tidying ? 'Done' : 'Edit';
+}
+$('tidy').onclick = () => { tidying = !tidying; home() };
+// a prepared card in the form
+function load(s) { const { type, champ: c, ...rest } = JSON.parse(JSON.stringify(s)); if (c) F.champ = c; F.of[type] = { ...(F.of[type] || {}), ...rest, mine: true }; F.tab = type; from = canon(s); keep(); view('edit'); form() }
+$('keep').onclick = () => { const s = spec(F.tab), list = allReady(), i = from ? list.findIndex(x => canon(x.s) === from) : -1; setReady(i >= 0 ? list.map((x, j) => j === i ? { s } : x) : list.concat([{ s }])); from = canon(s); if (!wide.matches) view('home'); else paint() };
+// ---- the series of the night
+const seriesList = [...new Set(GL.champs.map(c => c.series))];
+function setSeries(v) { F.series = v; const c = champ(F.champ), of = GL.champs.filter(x => x.series === v); if (c && c.series !== v) F.champ = (of.find(x => x.cls === c.cls) || of[0]).key; keep(); $('series').value = v; tidying = false; form() }
 function paint() {
-  if (themeOf(state) !== worn) { wear(themeOf(state)); document.querySelectorAll('.o').forEach(n => n.querySelector('img').src = picture(GL.overlays.find(o => o.id === n.dataset.id))) }
+  if (themeOf(state) !== worn) { wear(themeOf(state)); $('items').dataset.is = '' }
   document.querySelectorAll('#themes button').forEach(b => { const on = b.dataset.theme === worn; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) });
   document.querySelectorAll('#where [data-is]').forEach(b => { const s = now({ type: b.dataset.is }), on = b.dataset.on === (s ? s.v || '1' : ''); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) });
   eyeLine();
-  slots();
-  document.querySelectorAll('.o').forEach(n => { const on = !!now({ id: n.dataset.id }); n.classList.toggle('on', on); n.querySelector('.go').setAttribute('aria-pressed', on); n.querySelector('em').textContent = on ? 'Hide' : 'Show' });
+  slots(); { const is = canon([state.shown, F.series, tidying, F.ready.at]); if ($('items').dataset.is !== is) { $('items').dataset.is = is; home() } }
   document.querySelectorAll('#pick button').forEach(b => { b.classList.toggle('on', b.dataset.t === F.tab); b.classList.toggle('live', !!now({ type: b.dataset.t })) });
-  document.querySelectorAll('.c-seg button').forEach(b => { const on = +b.dataset.s === (+F.hide || 0); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) });
-  const s = spec(F.tab), on = now(s), same = on && JSON.stringify(on) === JSON.stringify(s);
-  $('go').textContent = !on ? 'Show on stream' : same ? 'On stream' : 'Update on stream'; $('go').classList.toggle('on', !!same); $('go').disabled = !!same || !!wrong(s); $('hide').disabled = !on;
+  document.querySelectorAll('.c-seg button').forEach(b => { const on = +b.dataset.s === lasts(F.tab); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on) });
+  const s = spec(F.tab), on = now(s), same = on && canon(on) === canon(s), mine = allReady().map(x => canon(x.s)), is = canon(s), had = mine.includes(is), was = from && mine.includes(from);
+  $('keep').textContent = had ? 'Prepared' : was ? 'Save change' : 'Prepare'; $('keep').disabled = had || !!wrong(s);
+  $('go').textContent = !on ? 'Show' : same ? 'On stream' : 'Update'; $('go').classList.toggle('on', !!same); $('go').disabled = !!same || !!wrong(s); $('hide').disabled = !on;
 }
 $('go').onclick = () => show(spec(F.tab)); $('hide').onclick = () => hide({ type: F.tab });
 // ---- one part at a time on a phone, all of them side by side on a wide screen
 const wide = matchMedia('(min-width:980px)');
-function view(v) { F.view = document.body.dataset.view = v; keep(); document.querySelectorAll('#nav button').forEach(b => { b.classList.toggle('on', b.dataset.v === v); b.setAttribute('aria-current', b.dataset.v === v) }); if (!wide.matches) scrollTo(0, 0); fit(); preview() }
-function open(t) { F.tab = t; adopt(t); view('edit'); form() }
-document.querySelectorAll('#nav button').forEach(b => b.onclick = () => view(b.dataset.v)); $('back').onclick = () => view('pick');
-[['top_right', 'Top right'], ['battle', 'Bottom centre'], ['bottom_right', 'Bottom right']].forEach(([p, t]) => { const l = el('div', 'c-pick'); l.append(...Object.keys(CARDS).filter(k => CARDS[k].place === p).map(k => { const b = el('button', '', CARDS[k].name); b.dataset.t = k; b.onclick = () => open(k); return b })); $('pick').append(el('h2', '', t), l) });
-$('pick').append(el('p', 'c-note', 'Tap a card to fill it in. A new card replaces the one in the same place.'));
-document.querySelectorAll('.c-seg').forEach(g => g.append(el('span', '', 'Hide after'), ...[[0, 'Never'], [8, '8 s'], [12, '12 s'], [20, '20 s']].map(([n, t]) => { const b = el('button', '', t); b.dataset.s = n; b.onclick = () => { F.hide = n; keep(); paint() }; return b })));
+function view(v) { F.view = document.body.dataset.view = v; keep(); $('gear').classList.toggle('on', v === 'setup'); $('gear').setAttribute('aria-pressed', v === 'setup'); if (!wide.matches) scrollTo(0, 0); fit(); preview() }
+function open(t) { const c = champ(F.champ), seen = now({ type: t }); F.tab = t; from = ''; if (c && c.series !== F.series && !seen) setSeries(F.series); adopt(t); view('edit'); form() }
+$('back').onclick = () => view('home'); $('gear').onclick = () => view(F.view === 'setup' ? (wide.matches ? 'edit' : 'home') : 'setup'); $('done').onclick = () => $('gear').onclick(); $('first').querySelector('button').onclick = () => view('setup');
+{ const l = el('div', 'c-pick'); l.append(...['driver', 'rivalry', 'battle', 'standings', 'form', 'result', 'whatif', 'tag', 'text', 'curse'].map(k => { const b = el('button', '', CARDS[k].name); b.dataset.t = k; b.onclick = () => open(k); return b })); $('pick').append(l) }
+document.querySelectorAll('.c-seg').forEach(g => g.append(el('span', '', 'Hide after'), ...[[0, 'Never'], [8, '8 s'], [12, '12 s'], [20, '20 s']].map(([n, t]) => { const b = el('button', '', t); b.dataset.s = n; b.onclick = () => { F.hides[F.tab] = n; keep(); paint() }; return b })));
 $('msg').textContent = 'Published ' + GL.published;
 $('off').onclick = () => { Object.keys(timers).forEach(stop); send((state.shown || []).filter(quiet)) };
 document.querySelectorAll('#where [data-is]').forEach(b => b.onclick = () => { const s = { type: b.dataset.is }; if (s.type === 'size') s.v = b.dataset.on; send(without(s).concat(b.dataset.on ? [s] : [])) });
 // ---- the connection to OBS: typed here, used by the overlay page in the same OBS
-let heard = null, memo = null, asked = 0, tryer = null, bus = null; const SEES = { box: 'battle box', one: 'single driver', corner: 'lap timer', gauges: 'onboard gauges', panel: 'full panel', wide: 'wide tower' };
+let heard = null, memo = null, tryer = null, bus = null; const SEES = { box: 'battle box', one: 'single driver', corner: 'lap timer', gauges: 'onboard gauges', panel: 'full panel', wide: 'wide tower' };
 const stored = () => { try { return JSON.parse(localStorage.getItem(OBS)) } catch (e) { return null } };
 function eyeLine() {
-  const auto = has(state, 'auto'), h = heard && Date.now() - heard.at < 1e9 ? heard : null, see = h && h.eye ? Object.keys(SEES).filter(k => h.eye[k]).map(k => SEES[k]) : []; $('auto').hidden = !auto; $('hand').hidden = auto;
-  const have = memo || stored(), apart = auto && !!have && !(h && h.obs) && Date.now() - asked > 1500; $('apart').hidden = !apart;
-  const t = !h || (apart && !h.obs) ? (apart ? 'OBS answers this page, but the overlay in OBS has not been heard from.' : 'The overlay in OBS does this on the streaming PC, and has to be set up there once. Until then the bottom cards stay up.') : { ok: 'Connected to OBS. Broadcast Control shows: ' + (see.join(', ') || 'nothing in the way') + '.', setup: 'Not set up on this PC yet. Until then the bottom cards stay up.', password: 'OBS says the password is wrong. Set it up again.', none: 'OBS does not answer. Is its WebSocket server on? Trying again...', lost: 'Lost OBS. Trying again...', source: 'That source is not there, or has more in it than Broadcast Control. Set it up again.' }[h.said] || 'Connecting to OBS...';
-  if ($('eye').textContent !== t) $('eye').textContent = t; $('set').hidden = !$('obs').hidden; $('forget').hidden = !have;
+  const auto = has(state, 'auto'), h = nearby(), see = h && h.eye ? Object.keys(SEES).filter(k => h.eye[k]).map(k => SEES[k]) : [], have = memo || stored(); $('hand').hidden = auto;
+  const t = !auto && have ? 'Connected before. "By hand" is picked below, so OBS is left alone.' : h && have && h.said !== 'setup' ? ({ ok: 'Connected. Broadcast Control shows: ' + (see.join(', ') || 'nothing in the way') + '.', password: 'OBS says the password is wrong. Connect again.', none: 'OBS does not answer. Is its WebSocket server on? Trying again...', lost: 'Lost OBS. Trying again...', source: 'That source is not there, or has more in it than Broadcast Control. Connect again.' }[h.said] || 'Connecting to OBS...')
+    : memo ? 'Connected. Now give the overlay its address in step 2.' : F.linked ? 'Done before on this device. Connect again only for a new address or when the cards do not make room.' : 'So the cards can make room for what Broadcast Control shows. Do this on the streaming PC.';
+  if ($('eye').textContent !== t) $('eye').textContent = t; $('set').hidden = !$('obs').hidden; $('set').textContent = have || F.linked ? 'Connect again' : 'Connect'; $('forget').hidden = !have;
 }
-try { bus = new BroadcastChannel(OBS); bus.onmessage = ({ data: m }) => { if ('said' in m && (m.obs || !(heard && heard.obs))) { heard = { ...m, at: Date.now() }; eyeLine() } if (m.need && memo) bus.postMessage({ cfg: memo }) }; bus.postMessage({ hello: true }) } catch (e) {}
+function steps() {
+  const ok = ready(), tick = (id, n, done) => { $(id).classList.toggle('done', done); const i = $(id).querySelector('i'), t = done ? '✓' : n; if (i.textContent !== t) i.textContent = t };
+  tick('st1', '1', !!(memo || stored() || F.linked)); tick('st2', '2', ok); tick('st3', '3', !!F.tested && ok); tick('st4', '4', !!(GL.relay && key && matchMedia('(pointer:coarse)').matches));
+  $('secret').hidden = !(memo || stored()); $('qrb').hidden = !(GL.relay && key); const p = GL.relay ? key ? 'Scan it with the camera of your phone. Whoever has this code can control the overlay: keep it off the stream.' : 'This page was opened without a key. Ask for the full control link.' : 'Not set up. In Grid Ledger: Overlays > Phone remote.'; if ($('phone').textContent !== p) $('phone').textContent = p;
+}
+$('test').onclick = () => { F.tested = 1; keep(); show({ type: 'text', title: 'Test', say: 'The overlay works', line: '' }, 5, true) };
+setInterval(() => { if (bus) bus.postMessage({ hello: true }); linkLine(); eyeLine() }, 4000);
+try { bus = new BroadcastChannel(OBS); bus.onmessage = ({ data: m }) => { if ('said' in m && (m.obs || !(nearby() && heard.obs))) { heard = { ...m, at: Date.now() }; eyeLine(); linkLine() } if (m.need && memo) bus.postMessage({ cfg: memo }) }; bus.postMessage({ hello: true }) } catch (e) {}
 const leave = () => { if (tryer) tryer.close(); tryer = null; $('pickbc').hidden = true };
 $('set').onclick = () => { $('obs').hidden = false; eyeLine(); $('pw').focus() };
 $('obs').onsubmit = e => { e.preventDefault(); leave(); if (!window.crypto || !crypto.subtle) return $('obsay').textContent = 'Not possible from this address: use the https link, or the files themselves.'; $('obsay').textContent = 'Connecting...'; const c = { port: +$('port').value || 4455, pw: $('pw').value };
   const mine = tryer = obsLine(c, { closed: why => { if (tryer !== mine) return; leave(); $('obsay').textContent = why === 'password' ? 'OBS says the password is wrong.' : why === 'lost' ? 'OBS closed the connection.' : 'No answer. This works only on the PC where OBS runs, with its WebSocket server on and this port.' },
     ready: async () => { try { const { inputs } = await mine.ask('GetInputList'), rank = i => (/broadcast|lmu/i.test(i.inputName) ? 0 : 2) + (i.inputKind === 'browser_source' ? 0 : 1); $('src').replaceChildren(...inputs.sort((a, b) => rank(a) - rank(b)).map(i => option(i.inputName, i.inputName))); $('pickbc').hidden = !inputs.length; $('obsay').textContent = inputs.length ? 'Connected. Pick the source with only Broadcast Control in it.' : 'Connected, but OBS has no sources.' } catch (x) { $('obsay').textContent = x.message } } });
   $('use').onclick = async () => { let e; try { e = await look(mine, $('src').value) } catch (x) { return $('obsay').textContent = x.message } if (!e) return $('obsay').textContent = 'This source is not see-through where it should be empty. Pick the one with only Broadcast Control in it.';
-    memo = { ...c, src: $('src').value }; try { if ($('save-pw').checked) localStorage.setItem(OBS, JSON.stringify(memo)); else localStorage.removeItem(OBS) } catch (x) {} asked = Date.now(); setTimeout(eyeLine, 1700); if (bus) bus.postMessage({ cfg: memo }); leave(); $('pw').value = ''; $('obsay').textContent = ''; $('obs').hidden = true; eyeLine() } };
-$('cplink').onclick = async () => { const u = new URL('overlay.html#obs=' + pack(memo || stored()), location.href).href; try { await navigator.clipboard.writeText(u); $('cplink').textContent = 'Copied'; setTimeout(() => $('cplink').textContent = 'Copy the new overlay address', 2000) } catch (e) { prompt('Copy this address', u) } };
-$('forget').onclick = () => { leave(); memo = null; localStorage.removeItem(OBS); if (bus) bus.postMessage({ cfg: null }); $('obsay').textContent = 'Forgotten.'; eyeLine() };
+    memo = { ...c, src: $('src').value }; try { localStorage.removeItem(OBS) } catch (x) {} F.linked = 1; keep(); if (!has(state, 'auto')) send((state.shown || []).concat([{ type: 'auto' }])); if (bus) bus.postMessage({ cfg: memo }); leave(); $('pw').value = ''; $('obsay').textContent = ''; $('obs').hidden = true; eyeLine(); steps() } };
+$('cplink').onclick = async () => { const c = memo || stored(), u = new URL('overlay.html' + (c ? '#obs=' + pack(c) : ''), location.href).href; try { await navigator.clipboard.writeText(u); $('cplink').textContent = 'Copied'; setTimeout(() => $('cplink').textContent = 'Copy the address', 2000) } catch (e) { prompt('Copy this address', u) } };
+$('forget').onclick = () => { leave(); memo = null; F.linked = 0; keep(); localStorage.removeItem(OBS); if (bus) bus.postMessage({ cfg: null }); $('obsay').textContent = 'Forgotten.'; eyeLine() };
 // ---- the colour sets, on stream and here at once
 $('look').hidden = !(GL.themes || []).length;
 $('themes').append(...[{ id: '', name: 'Standard', colors: GL.colors }, ...(GL.themes || [])].map(t => { const b = el('button', 'c-theme'), d = el('span', 'c-dots'); b.dataset.theme = t.id; d.style.background = t.colors.bg;
   d.append(...['accent', 'head', 'text'].map(k => { const i = el('i'); i.style.background = t.colors[k]; return i })); b.append(d, t.name);
   b.onclick = () => send(without({ type: 'theme' }).concat(t.id ? [{ type: 'theme', id: t.id }] : [])); return b }));
-GL.overlays.forEach(o => { const n = el('div', 'o'), go = el('button', 'go'), i = el('img'), t = el('span'); n.dataset.id = o.id; i.src = picture(o); i.alt = ''; t.append(el('b', '', o.name), el('em', '', 'Show')); go.append(i, t);
-  go.onclick = () => now({ id: o.id }) ? hide({ id: o.id }) : show({ id: o.id }); const cp = el('button', 'link', 'Copy link'); cp.title = 'A link that always shows only this overlay, for its own OBS source';
-  cp.onclick = async () => { const u = new URL('overlay.html#show=' + encodeURIComponent(o.id), location.href).href; try { await navigator.clipboard.writeText(u); $('msg').textContent = 'Link copied: ' + o.name } catch (e) { prompt('Copy this link', u) } };
-  n.append(go, cp); $('list').append(n) });
-if (!GL.overlays.length) $('list').append(el('p', 'c-note', 'No overlays published yet: make one in Grid Ledger, Overlays.'));
-const fit = () => { document.querySelector('.pre iframe').style.transform = 'scale(' + $('pre').clientWidth / 1920 + ')' }; addEventListener('resize', () => { fit(); preview() }); adopt(F.tab); form(); view(['pick', 'edit', 'ready', 'stream'].includes(F.view) ? F.view : 'pick'); connect();
-addEventListener('storage', e => { if (e.key !== KEY) return; state = read(); follow() });
+$('links').append(...GL.overlays.map(o => { const b = el('button', '', o.name); b.setAttribute('aria-label', 'Copy the link of ' + o.name); b.onclick = async () => { const u = new URL('overlay.html#show=' + encodeURIComponent(o.id), location.href).href; try { await navigator.clipboard.writeText(u); $('msg').textContent = 'Link copied: ' + o.name } catch (e) { prompt('Copy this link', u) } }; return b })); $('own').hidden = !GL.overlays.length;
+// a QR code of a link: byte mode, low correction, up to 230 characters; rows of true (dark) and false
+function qr(text) {
+  const data = [...new TextEncoder().encode(text)], EC = [7, 10, 15, 20, 26, 18, 20, 24, 30], BL = [1, 1, 1, 1, 1, 2, 2, 2, 2], raw = v => { let r = (16 * v + 128) * v + 64; if (v > 1) { const a = Math.floor(v / 7) + 2; r -= (25 * a - 10) * a - 55; if (v > 6) r -= 36 } return r >> 3 };
+  let v = 1; while (v < 10 && raw(v) - EC[v - 1] * BL[v - 1] < data.length + 2) v++; if (v > 9) throw new Error('too long');
+  const all = raw(v), ec = EC[v - 1], nb = BL[v - 1], cap = all - ec * nb, bits = []; const put = (x, n) => { for (let i = n - 1; i >= 0; i--) bits.push(x >> i & 1) };
+  put(4, 4); put(data.length, 8); data.forEach(b => put(b, 8)); put(0, Math.min(4, cap * 8 - bits.length)); while (bits.length % 8) bits.push(0); const cw = []; for (let i = 0; i < bits.length; i += 8) cw.push(parseInt(bits.slice(i, i + 8).join(''), 2)); for (let p = 236; cw.length < cap; p ^= 253) cw.push(p);
+  const mul = (x, y) => { let z = 0; for (let i = 7; i >= 0; i--) { z = z << 1 ^ (z >> 7) * 285; z ^= (y >> i & 1) * x } return z }; const gen = Array(ec).fill(0); gen[ec - 1] = 1; for (let i = 0, r = 1; i < ec; i++) { for (let j = 0; j < ec; j++) { gen[j] = mul(gen[j], r); if (j + 1 < ec) gen[j] ^= gen[j + 1] } r = mul(r, 2) }
+  const rem = d => { const r = Array(ec).fill(0); for (const b of d) { const f = b ^ r.shift(); r.push(0); gen.forEach((g, i) => r[i] ^= mul(g, f)) } return r };
+  const few = nb - all % nb, len = Math.floor(all / nb), blocks = []; for (let i = 0, k = 0; i < nb; i++) { const d = cw.slice(k, k + len - ec + (i < few ? 0 : 1)); k += d.length; blocks.push([d, rem(d)]) }
+  const out = []; for (let i = 0; i <= len - ec; i++) blocks.forEach(b => { if (i < b[0].length) out.push(b[0][i]) }); for (let i = 0; i < ec; i++) blocks.forEach(b => out.push(b[1][i]));
+  const n = 17 + 4 * v, m = Array.from({ length: n }, () => Array(n).fill(false)), f = Array.from({ length: n }, () => Array(n).fill(false)), set = (x, y, d) => { m[y][x] = !!d; f[y][x] = true };
+  for (let i = 0; i < n; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0) }
+  [[3, 3], [n - 4, 3], [3, n - 4]].forEach(([cx, cy]) => { for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) { const d = Math.max(Math.abs(dx), Math.abs(dy)), x = cx + dx, y = cy + dy; if (x >= 0 && x < n && y >= 0 && y < n) set(x, y, d !== 2 && d !== 4) } });
+  const at = v === 1 ? [] : v < 7 ? [6, n - 7] : [6, (n - 1) / 2 + (v === 7 || v === 8 || v === 9 ? 0 : 0), n - 7]; at.forEach((x, i) => at.forEach((y, j) => { const e = at.length - 1; if ((i === 0 && j === 0) || (i === 0 && j === e) || (i === e && j === 0)) return; for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) set(x + dx, y + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1) }));
+  const format = mask => { const d = 1 << 3 | mask; let r = d; for (let i = 0; i < 10; i++) r = r << 1 ^ (r >> 9) * 1335; const b = (d << 10 | r) ^ 21522, g = i => b >> i & 1; for (let i = 0; i <= 5; i++) set(8, i, g(i)); set(8, 7, g(6)); set(8, 8, g(7)); set(7, 8, g(8)); for (let i = 9; i < 15; i++) set(14 - i, 8, g(i)); for (let i = 0; i < 8; i++) set(n - 1 - i, 8, g(i)); for (let i = 8; i < 15; i++) set(8, n - 15 + i, g(i)); set(8, n - 8, 1) };
+  format(0); if (v >= 7) { let r = v; for (let i = 0; i < 12; i++) r = r << 1 ^ (r >> 11) * 7973; const b = v << 12 | r; for (let i = 0; i < 18; i++) { const a = n - 11 + i % 3, c = Math.floor(i / 3); set(a, c, b >> i & 1); set(c, a, b >> i & 1) } }
+  let i = 0; for (let right = n - 1; right >= 1; right -= 2) { if (right === 6) right = 5; for (let vert = 0; vert < n; vert++) for (let j = 0; j < 2; j++) { const x = right - j, y = (right + 1 & 2) === 0 ? n - 1 - vert : vert; if (!f[y][x] && i < out.length * 8) { m[y][x] = !!(out[i >> 3] >> 7 - (i & 7) & 1); i++ } } }
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (!f[y][x] && (x + y) % 2 === 0) m[y][x] = !m[y][x]; return m;
+}
+$('qrb').onclick = () => { const c = $('qr'), hid = !c.hidden; c.hidden = hid; $('qrb').textContent = hid ? 'Show the code' : 'Hide the code'; if (hid) return; const u = new URL('control.html#key=' + key, location.href).href, m = qr(u), n = m.length; c.width = c.height = n; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, n, n); g.fillStyle = '#000'; m.forEach((r, y) => r.forEach((v, x) => { if (v) g.fillRect(x, y, 1, 1) })); c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Code with the control link') };
+$('series').append(...seriesList.map(x => option(x, x))); $('series').hidden = !seriesList.length; $('series').classList.toggle('one', seriesList.length < 2); if (!seriesList.includes(F.series)) F.series = champ(F.champ) ? champ(F.champ).series : ''; $('series').value = F.series; $('series').onchange = () => setSeries($('series').value);
+const fit = () => { document.querySelector('.pre iframe').style.transform = 'scale(' + $('pre').clientWidth / 1920 + ')' }; addEventListener('resize', () => { fit(); preview() }); fromApp(); share(); adopt(F.tab); form(); view(['home', 'edit', 'setup'].includes(F.view) ? F.view : 'home'); connect();
+addEventListener('storage', e => { if (e.key !== KEY) return; state = read(); share(); follow() });
 watch(() => !pending);   // not while an overlay waits to be hidden: its timer would be lost
 </script></body></html>
